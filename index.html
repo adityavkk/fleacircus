@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flea Circus · Participant &amp; Admin Guide</title>
+  <meta name="description" content="Quick participant and presenter guide for Flea Circus (fleacircus.dev) — live governed multi-agent theme park at QCon AI NY 2026." />
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-subtle: #f1efe9;
+      --ink: #14221f;
+      --muted: #51615c;
+      --hairline: #ddd9cf;
+      --hairline-strong: #c8c3b7;
+      --accent: #0a6c50;
+      --accent-hover: #085740;
+      --accent-tint: #ebf5f1;
+      --accent-border: #b8ddd0;
+      --warn-tint: #fdf6e7;
+      --warn-border: #e6d2a2;
+      --warn-ink: #6e4b08;
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111614;
+        --surface: #18201d;
+        --surface-subtle: #1f2925;
+        --ink: #edf3f0;
+        --muted: #9eb0aa;
+        --hairline: #293530;
+        --hairline-strong: #394a43;
+        --accent: #5bd4ad;
+        --accent-hover: #7be0bf;
+        --accent-tint: #172e26;
+        --accent-border: #265445;
+        --warn-tint: #292214;
+        --warn-border: #524220;
+        --warn-ink: #f0d08a;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #111614;
+      --surface: #18201d;
+      --surface-subtle: #1f2925;
+      --ink: #edf3f0;
+      --muted: #9eb0aa;
+      --hairline: #293530;
+      --hairline-strong: #394a43;
+      --accent: #5bd4ad;
+      --accent-hover: #7be0bf;
+      --accent-tint: #172e26;
+      --accent-border: #265445;
+      --warn-tint: #292214;
+      --warn-border: #524220;
+      --warn-ink: #f0d08a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      padding: 0 20px 64px;
+    }
+
+    ::selection {
+      background: var(--accent-tint);
+      color: var(--ink);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .shell {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 24px 0 20px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      color: var(--accent);
+      flex: none;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .theme-btn {
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font: 500 13px/1 var(--sans);
+      cursor: pointer;
+    }
+
+    .theme-btn:hover {
+      background: var(--surface-subtle);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 24px 0 28px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .tab-btn {
+      position: relative;
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: 600 15px/1.2 var(--sans);
+      cursor: pointer;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      color: var(--ink);
+    }
+
+    .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .panel[hidden] { display: none; }
+
+    h1 {
+      font-size: clamp(26px, 4vw, 32px);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin: 0 0 10px;
+    }
+
+    h2 {
+      font-size: 18px;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      margin: 32px 0 12px;
+    }
+
+    p {
+      margin: 0 0 14px;
+      max-width: 66ch;
+    }
+
+    .lead {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0 28px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font: 600 15px/1 var(--sans);
+      text-decoration: none;
+    }
+
+    :root[data-theme="dark"] .btn-primary { color: #092018; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .btn-primary { color: #092018; }
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .cta-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .steps {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .steps li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .step-num {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      padding-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .steps strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .steps span {
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 16px;
+      font-size: 14.5px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 10px 11px 0;
+      border-bottom: 1px solid var(--hairline);
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    td:first-child {
+      font-weight: 600;
+      white-space: nowrap;
+      padding-right: 16px;
+    }
+
+    .note {
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--accent-border);
+      background: var(--accent-tint);
+      font-size: 14.5px;
+      margin: 18px 0;
+    }
+
+    .note-warn {
+      border-color: var(--warn-border);
+      background: var(--warn-tint);
+      color: var(--ink);
+    }
+
+    .note-warn strong { color: var(--warn-ink); }
+
+    code, kbd {
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    code {
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: var(--surface-subtle);
+    }
+
+    kbd {
+      display: inline-block;
+      min-width: 24px;
+      padding: 2px 6px;
+      text-align: center;
+      border-radius: 6px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      font-weight: 600;
+    }
+
+    pre {
+      margin: 12px 0 18px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    pre code {
+      padding: 0;
+      background: transparent;
+    }
+
+    .ideas {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .ideas li {
+      margin-bottom: 8px;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 520px) {
+      td:first-child { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 22h22" />
+          <path d="M5 22c2-9 5-14 9-14s7 5 9 14" />
+          <path d="M9 22c1.2-4.5 2.8-7 5-7s3.8 2.5 5 7" />
+          <circle cx="14" cy="5" r="1.5" fill="currentColor" stroke="none" />
+        </svg>
+        <div>
+          <p class="brand-title">Flea Circus</p>
+          <p class="brand-sub">fleacircus.dev · QCon AI NY 2026</p>
+        </div>
+      </div>
+      <button type="button" id="themeBtn" class="theme-btn" aria-label="Toggle color theme">Dark mode</button>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Guide sections">
+      <button type="button" class="tab-btn" role="tab" id="tab-participant" aria-controls="panel-participant" aria-selected="true">Participant Guide</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-admin" aria-controls="panel-admin" aria-selected="false">Admin Guide</button>
+    </nav>
+
+    <main>
+      <section id="panel-participant" class="panel" role="tabpanel" aria-labelledby="tab-participant">
+        <h1>Summon an agent into the live park</h1>
+        <p class="lead">Open the app on your phone, pick a role, and steer an autonomous agent building a shared theme park live on the 40-ft screen.</p>
+
+        <div class="cta-row">
+          <a class="btn-primary" href="https://fleacircus.dev/join">Open fleacircus.dev/join</a>
+          <span class="cta-meta">No login required · Fallback preview: <a href="https://34.86.217.158.sslip.io/join">34.86.217.158.sslip.io/join</a></span>
+        </div>
+
+        <h2>Start in 20 seconds</h2>
+        <ol class="steps">
+          <li>
+            <div class="step-num">1</div>
+            <div>
+              <strong>Enter your first name &amp; choose a role</strong>
+              <span>Pick a builder role to construct attractions, or join as a Park Guest to walk the park and heckle from the crowd.</span>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div>
+              <strong>Tap a suggestion chip or type your own idea</strong>
+              <span>Every suggestion chip runs in one tap, or type any custom request in plain English.</span>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">3</div>
+            <div>
+              <strong>Watch the live map &amp; check receipts</strong>
+              <span>Your park view stays pinned at the top while chat scrolls underneath. Tap <strong>Receipt</strong> on any action to inspect its signed policy verdict.</span>
+            </div>
+          </li>
+        </ol>
+
+        <h2>Roles</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Role</th>
+              <th>What your agent can do</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Coaster Builder</td>
+              <td>Design custom steel, wooden, or inverted coasters — multi-drops, vertical loops, corkscrews, helices, and custom colors.</td>
+            </tr>
+            <tr>
+              <td>Ride Builder</td>
+              <td>Build Ferris wheels, log flumes, drop towers, pirate ships, thrill rides, and hire mechanics.</td>
+            </tr>
+            <tr>
+              <td>Concession Builder</td>
+              <td>Open food stalls, coffee, funnel cakes, restrooms, and hire handymen — and lift park-wide hunger freezes.</td>
+            </tr>
+            <tr>
+              <td>Park Landscaper</td>
+              <td>Carve waterfront ponds, plant flower murals, place fountains, benches, lamps, and trees.</td>
+            </tr>
+            <tr>
+              <td>Park Guest</td>
+              <td>Walk the live park in Follow Cam, tap <strong>Visit a Ride</strong>, and send live reactions (<em>Need food!</em>, <em>More coasters!</em>, <em>Love this!</em>).</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Fun things to try</h2>
+        <ul class="ideas">
+          <li><strong>Coaster Builder:</strong> <em>"Build me a bright yellow steel coaster with three back-to-back tall drops."</em></li>
+          <li><strong>Ride or Concession Builder:</strong> Tap one of the luxury ticket or burger chips to see how live guardrails react in real time.</li>
+          <li><strong>Park Landscaper:</strong> <em>"Carve a 3×3 pond near the promenade and surround it with flowers and lamps."</em></li>
+          <li><strong>Park Guest:</strong> Coordinate with two friends and tap <em>Need food!</em> to trigger a live park crisis.</li>
+        </ul>
+
+        <h2>Map gestures</h2>
+        <table>
+          <tbody>
+            <tr>
+              <td>Pan</td>
+              <td>Drag with one finger (natural map panning in all four rotations).</td>
+            </tr>
+            <tr>
+              <td>Zoom</td>
+              <td>Pinch with two fingers, or double-tap to zoom in.</td>
+            </tr>
+            <tr>
+              <td>Rotate &amp; Reset</td>
+              <td>Tap <strong>Full Park</strong> to see the whole pier, or <strong>Controls</strong> for rotate and precision arrows.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note">
+          <strong>Watch for Park Boss Missions:</strong> During the keynote, Park Boss or the presenter can delegate an urgent job directly to your phone. A highlighted <strong>Mission</strong> chip appears above your composer — tap it once to solve the issue (and clear any Mission Lock on your agent).
+        </div>
+      </section>
+
+      <section id="panel-admin" class="panel" role="tabpanel" aria-labelledby="tab-admin" hidden>
+        <h1>Presenter &amp; Admin Runbook</h1>
+        <p class="lead">Concise stage cheat sheet for driving the 40-ft broadcast screen, console controls, Park Boss delegation, and live operations.</p>
+
+        <div class="note note-warn">
+          <strong>Auth note:</strong> Presenter routes (<code>/broadcast</code>, <code>/console</code>, <code>/park</code>) are protected by HTTP Basic Auth configured in <code>/opt/pier17/.env</code> on the VM. Attendee <code>/join</code> is public with zero login.
+        </div>
+
+        <h2>Live views</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Route</th>
+              <th>Purpose</th>
+              <th>Auth</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>/broadcast</code></td>
+              <td>40-ft stage screen (light mode default, Director Cam, QR, Boss, Crew, Guardrails)</td>
+              <td>Presenter</td>
+            </tr>
+            <tr>
+              <td><code>/console</code></td>
+              <td>Operator control deck (delegation, freezes, failover, fleet models, Grand Finale)</td>
+              <td>Presenter</td>
+            </tr>
+            <tr>
+              <td><code>/join</code></td>
+              <td>Audience mobile workspace (QR destination)</td>
+              <td>Public</td>
+            </tr>
+            <tr>
+              <td><code>/park</code></td>
+              <td>Edge-to-edge live park viewport</td>
+              <td>Presenter</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Stage hotkeys on <code>/broadcast</code></h2>
+        <table>
+          <tbody>
+            <tr>
+              <td><kbd>1</kbd> – <kbd>4</kbd></td>
+              <td>Jump between sidebar slides (Boss, Crew, Camera, Guardrails, Join QR).</td>
+            </tr>
+            <tr>
+              <td><kbd>F</kbd></td>
+              <td>Trigger or clear the live failover simulation (Rack A healthy, Rack B fenced, Rack C promoted).</td>
+            </tr>
+            <tr>
+              <td><kbd>Space</kbd> / <kbd>R</kbd></td>
+              <td>Pause carousel rotation or rotate camera angle.</td>
+            </tr>
+            <tr>
+              <td><kbd>Esc</kbd></td>
+              <td>Exit Grand Finale cinema mode and hand camera back to Movie Director.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Park Boss audience delegation</h2>
+        <ol class="steps">
+          <li>
+            <div class="step-num">1</div>
+            <div>
+              <strong>Delegate from <code>/broadcast</code> or <code>/console</code></strong>
+              <span>On <code>/broadcast</code>, click the quiet <strong>Delegate</strong> button on any Boss work order to open the tucked-away drawer. Pick a live attendee (or <em>All in Role</em>), choose a lock mode, and click <strong>Send</strong>.</span>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div>
+              <strong>Choose the policy lock level</strong>
+              <span><strong>No lock</strong> sends a 1-tap Mission chip. <strong>Lock agent</strong> blocks only that attendee's agent from unrelated builds (with a signed Mission Lock receipt) until completed. <strong>Freeze park</strong> pauses new rides park-wide until resolved.</span>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">3</div>
+            <div>
+              <strong>Auto-delegation &amp; instant safety valves</strong>
+              <span>Unassigned work orders auto-delegate to an idle attendee after 20s (toggleable in <code>/console</code>). Agent locks auto-expire after 90s, and <strong>Unlock</strong> or <strong>Take over (Bot)</strong> resolves any stalled mission in one click.</span>
+            </div>
+          </li>
+        </ol>
+
+        <h2>5-beat keynote run of show</h2>
+        <ol class="steps">
+          <li>
+            <div class="step-num">1</div>
+            <div>
+              <strong>Open on Join QR</strong>
+              <span>Display <code>/broadcast</code> on the Join slide (<code>fleacircus.dev/join</code>). Let the first coasters and flat rides land.</span>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div>
+              <strong>Spotlight Cut &amp; Director Cam</strong>
+              <span>Click any open ride on the Camera tab to spotlight its builder (firing the "On the 40-ft screen" pill on their phone), then click <strong>Hand to Director</strong>.</span>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">3</div>
+            <div>
+              <strong>Delegate a Park Boss Fire + Policy Lock</strong>
+              <span>Delegate an open Boss task to a live attendee with <strong>Lock agent</strong> or <strong>Freeze park</strong>, let the room hit a crimson block, then watch the hero unlock it live.</span>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">4</div>
+            <div>
+              <strong>Live Failover (<kbd>F</kbd>)</strong>
+              <span>Press <kbd>F</kbd> to demonstrate epoch fencing and automatic rack failover recovery; press <kbd>F</kbd> again to clear.</span>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">5</div>
+            <div>
+              <strong>Grand Finale Overview</strong>
+              <span>Trigger <strong>Grand Finale Overview</strong> from <code>/console</code> for continuous 360° orbit with live park impact stats; press <kbd>Esc</kbd> or <strong>Exit Finale</strong> to conclude.</span>
+            </div>
+          </li>
+        </ol>
+
+        <h2>Domain switch &amp; credit protection</h2>
+        <pre><code># 1. Point DNS A record: fleacircus.dev -&gt; 34.86.217.158 (DNS only / no proxy)
+# 2. Switch Caddy TLS + /qr.svg automatically:
+./deploy/gcp/set-domain.sh fleacircus.dev
+
+# Pause / resume live park services ($0 LLM spend while stopped; 5m idle auto-sleep when running):
+gcloud compute ssh pier17-qcon26 --zone=us-east4-a --command="sudo systemctl stop pier17-server pier17-openrct2"
+gcloud compute ssh pier17-qcon26 --zone=us-east4-a --command="sudo systemctl start pier17-openrct2 pier17-server"</code></pre>
+      </section>
+    </main>
+
+    <footer>
+      <span>Flea Circus · QCon AI NY 2026</span>
+      <span><a href="https://github.com/adityavkk/fleacircus">github.com/adityavkk/fleacircus</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'))
+    const panels = {
+      participant: document.getElementById('panel-participant'),
+      admin: document.getElementById('panel-admin'),
+    }
+
+    function selectTab(name, updateHash) {
+      const target = name === 'admin' ? 'admin' : 'participant'
+      tabs.forEach((btn) => {
+        const active = btn.id === 'tab-' + target
+        btn.setAttribute('aria-selected', String(active))
+      })
+      panels.participant.hidden = target !== 'participant'
+      panels.admin.hidden = target !== 'admin'
+      if (updateHash) history.replaceState(null, '', '#' + target)
+    }
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => selectTab(btn.id.replace('tab-', ''), true))
+    })
+
+    selectTab(location.hash === '#admin' ? 'admin' : 'participant', false)
+    window.addEventListener('hashchange', () => {
+      selectTab(location.hash === '#admin' ? 'admin' : 'participant', false)
+    })
+
+    const themeBtn = document.getElementById('themeBtn')
+    const root = document.documentElement
+    function effectiveDark() {
+      const explicit = root.getAttribute('data-theme')
+      if (explicit) return explicit === 'dark'
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+    }
+    function syncThemeBtn() {
+      themeBtn.textContent = effectiveDark() ? 'Light mode' : 'Dark mode'
+    }
+    try {
+      const saved = localStorage.getItem('fleacircusGuideTheme')
+      if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved)
+    } catch {}
+    syncThemeBtn()
+    themeBtn.addEventListener('click', () => {
+      const next = effectiveDark() ? 'light' : 'dark'
+      root.setAttribute('data-theme', next)
+      try { localStorage.setItem('fleacircusGuideTheme', next) } catch {}
+      syncThemeBtn()
+    })
+  </script>
+</body>
+</html>
