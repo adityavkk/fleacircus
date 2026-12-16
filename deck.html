@@ -1723,17 +1723,13 @@
       /* End of Slides 11 to 16 */
 
       /* Round 5: Front 1 Platform Architecture (Slides 17 to 27) */
-      /* Slide 17: a dark mineral breather. The slide takes the dark tokens in either theme, and so does the progress hairline above it. */
-      .slide.is-dark-ground {
-        color-scheme: dark;
-        background: var(--paper);
-        color: var(--ink);
-        print-color-adjust: exact;
-        -webkit-print-color-adjust: exact;
+      /* Slide 17: functional view of an agent platform stack */
+      .fig.is-arch svg {
+        max-height: max(310px, 73cqh);
       }
-      :root:has(#deck > .slide.is-dark-ground.is-active) .progress-track {
-        color-scheme: dark;
-      }
+      .l-dot-exec { fill: none; stroke: var(--data-2); stroke-width: 2; stroke-dasharray: 1 6; stroke-linecap: round; }
+      .o-plat { fill: var(--paper); stroke: var(--ink-2); stroke-width: 1.5; }
+      .o-gw { fill: var(--fig-surface); stroke: var(--data-2); stroke-width: 2.25; }
 
       /* Slides 19 to 23: boundaries, spans, and fences */
       .o-fr-dot { fill: none; stroke: var(--fig-accent-70); stroke-width: 1.5; stroke-dasharray: 0.5 4; stroke-linecap: round; }
@@ -3284,18 +3280,127 @@
         </div>
       </section>
 
-      <!-- Slide 17: Breather. Models eat harnesses, not platforms, on a dark mineral ground -->
+      <!-- Slide 17: Functional view of an agent platform stack -->
       <section
-        class="slide is-wide is-dark-ground"
-        data-part="The Hard Problems"
-        data-title="Models eat harnesses. Not platforms."
-        data-desc="Better models will not solve the systems problems underneath; what follows is what to demand of the platform."
-        data-notes="The reality check (about 1:00). Let the dark slide land. Models will keep eating the harness: prompt scaffolds, planners, retry rituals. They will not eat the platform. Scaling from 1 to 1,000,000 exposes distributed-systems, isolation, identity, and coordination problems (Katelyn Lesse’s thesis on the new problems engineers get to solve), plus one nobody has solved yet: enforcing hard, sequence-aware policy over runtime-flexible agent behavior. Better models will not solve these. Next, what to demand of your agent platform: an always-on brain with lazy hands; bring your own sandbox; runtime policy outside the prompt; a kill switch that also stops late writes; Task as a durable noun; and owning your nouns while you rent the runtime."
+        class="slide is-wide"
+        data-part="Platform Stack"
+        data-title="Functional view of an agent platform"
+        data-desc="Harness runtime and on-demand execution environments enveloped by an agent gateway or mesh, backed by identity, registry, observability, evals, and memory, mediating inputs and external APIs, MCP servers, and other agents."
+        data-notes="Functional architecture (about 2:00). Before diving into each hard problem, here is the functional view of an agent platform stack. Start at the core: a harness runtime holding running agents, with dotted lines out to ephemeral execution environments whenever an agent needs to run untrusted code in a sandbox. Click: enveloping both the harness runtime and the execution environments is an agent gateway or agent mesh that mediates every communication to and from agents. Click: zoom out to the broader agent platform. Above the mesh sit the identity provider, issuing scoped credentials down into the runtime, and the agent registry, where the runtime registers and publishes agents upward. Underneath sit observability, evals, and memory. Click: on the left, inputs call into the platform through the mesh: people, agents, events, and services. On the right, outside the platform box, sit external APIs, MCP servers, and other agents, connected bidirectionally through that same gateway. Now let’s unpack the hardest pieces of this stack."
       >
-        <div class="z-main s0">
-          <h2 class="ch-head a-rise" style="--d:0.1s"><span class="ch-line">Models eat harnesses.</span> <span class="ch-line">Not platforms.</span></h2>
-          <hr class="ch-rule is-steel a-fade" style="--d:0.5s" />
-          <p class="ch-sub a-rise" style="--d:0.6s">Better models will not solve these.</p>
+        <div class="z-main">
+          <h2>Functional view of an agent platform</h2>
+          <figure class="fig is-arch">
+            <svg viewBox="0 0 1120 504" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Functional architecture of an agent platform. At the core, a harness runtime containing agent hexagons connects via dotted lines to execution environments for untrusted code in sandboxes. An agent gateway or mesh envelops both, mediating all traffic. Inside the broader agent platform box sit an identity provider feeding into the runtime, an agent registry updated upward by the runtime, and boxes for observability, evals, and memory. On the left, an Inputs box containing people, agents, events, and services calls into the platform. On the right, outside the platform, a box of APIs, MCP servers, and other agents connects bidirectionally to the platform.">
+<g class="fragment f1"></g><g class="fragment f2"></g><g class="fragment f3"></g>
+<g class="st s2">
+  <rect x="254" y="14" width="612" height="482" class="o-plat a-fade" style="--d:0s;--t:0.45s" />
+  <text x="276" y="42" class="t-h a-fade" style="--d:0.05s">Agent platform</text>
+</g>
+<g class="st s1">
+  <rect x="278" y="148" width="564" height="246" class="o-gw a-fade" style="--d:0s;--t:0.45s" />
+  <text x="296" y="172" class="t-name t-accent a-fade" style="--d:0.1s">Agent gateway / mesh</text>
+  <text x="824" y="172" class="t-note end a-fade" style="--d:0.15s">Mediates all agent traffic</text>
+</g>
+<g class="s0">
+  <g class="a-rise" style="--d:0.05s">
+    <rect x="298" y="186" width="248" height="188" class="o-box-a" />
+    <text x="316" y="211" class="t-name t-accent">Harness runtime</text>
+  </g>
+  <g class="a-pop" style="--d:0.2s"><polygon points="354,248 367.9,256 367.9,272 354,280 340.1,272 340.1,256" class="o-agent" /><circle cx="354" cy="264" r="3.2" class="o-agent-dot" /></g>
+  <g class="a-pop" style="--d:0.3s"><polygon points="424,285 437.9,293 437.9,309 424,317 410.1,309 410.1,293" class="o-agent" /><circle cx="424" cy="301" r="3.2" class="o-agent-dot" /></g>
+  <g class="a-pop" style="--d:0.4s"><polygon points="354,322 367.9,330 367.9,346 354,354 340.1,346 340.1,330" class="o-agent" /><circle cx="354" cy="338" r="3.2" class="o-agent-dot" /></g>
+  <g class="a-rise" style="--d:0.45s">
+    <rect x="594" y="186" width="228" height="188" class="o-sandbox" />
+    <text x="610" y="211" class="t-name">Execution environments</text>
+    <text x="610" y="236" class="t-note">Untrusted code in sandboxes</text>
+    <rect x="612" y="251" width="192" height="26" class="o-sandbox" />
+    <line x1="626" y1="264" x2="692" y2="264" class="o-code-line" />
+    <line x1="704" y1="264" x2="742" y2="264" class="o-code-line" />
+    <rect x="612" y="288" width="192" height="26" class="o-sandbox" />
+    <line x1="626" y1="301" x2="708" y2="301" class="o-code-line" />
+    <line x1="720" y1="301" x2="758" y2="301" class="o-code-line" />
+    <rect x="612" y="325" width="192" height="26" class="o-sandbox" />
+    <line x1="626" y1="338" x2="684" y2="338" class="o-code-line" />
+    <line x1="696" y1="338" x2="748" y2="338" class="o-code-line" />
+  </g>
+  <path d="M374,264 L604,264" class="l-dot-exec a-fade" style="--d:0.6s;--t:0.4s" />
+  <path d="M444,301 L604,301" class="l-dot-exec a-fade" style="--d:0.7s;--t:0.4s" />
+  <path d="M374,338 L604,338" class="l-dot-exec a-fade" style="--d:0.8s;--t:0.4s" />
+  <path d="M601,260 L609,264 L601,268 M601,297 L609,301 L601,305 M601,334 L609,338 L601,342" class="l-route-q a-fade" style="--d:0.85s" />
+</g>
+<g class="st s2">
+  <g class="a-rise" style="--d:0.15s">
+    <rect x="278" y="56" width="262" height="50" class="o-box" />
+    <text x="409" y="87" class="t-name mid">Identity provider</text>
+  </g>
+  <g class="a-rise" style="--d:0.25s">
+    <rect x="580" y="56" width="262" height="50" class="o-box" />
+    <text x="711" y="87" class="t-name mid">Agent registry</text>
+  </g>
+  <path d="M494,106 L494,183 L489.5,174 M494,183 L498.5,174" class="l-route a-draw" pathLength="1" style="--d:0.35s;--t:0.35s" />
+  <path d="M524,186 L524,136 Q524,128 532,128 L703,128 Q711,128 711,120 L711,109 L706.5,118 M711,109 L715.5,118" class="l-route a-draw" pathLength="1" style="--d:0.45s;--t:0.45s" />
+  <g class="a-rise" style="--d:0.4s">
+    <rect x="278" y="426" width="176" height="52" class="o-box" />
+    <text x="366" y="458" class="t-name mid">Observability</text>
+  </g>
+  <g class="a-rise" style="--d:0.48s">
+    <rect x="472" y="426" width="176" height="52" class="o-box" />
+    <text x="560" y="458" class="t-name mid">Evals</text>
+  </g>
+  <g class="a-rise" style="--d:0.56s">
+    <rect x="666" y="426" width="176" height="52" class="o-box" />
+    <text x="754" y="458" class="t-name mid">Memory</text>
+  </g>
+  <path d="M366,394 L366,423 L362,415 M366,423 L370,415" class="l-route-q a-draw" pathLength="1" style="--d:0.55s;--t:0.25s" />
+  <path d="M560,394 L560,423 L556,415 M560,423 L564,415" class="l-route-q a-draw" pathLength="1" style="--d:0.62s;--t:0.25s" />
+  <path d="M754,397 L754,423 M750,405 L754,397 L758,405 M750,415 L754,423 L758,415" class="l-route-q a-draw" pathLength="1" style="--d:0.68s;--t:0.25s" />
+</g>
+<g class="st s3">
+  <g class="a-rise" style="--d:0.05s">
+    <rect x="14" y="136" width="182" height="270" class="o-box" />
+    <text x="32" y="166" class="t-name">Inputs</text>
+    <line x1="32" y1="178" x2="178" y2="178" class="l-rule" />
+    <circle cx="44" cy="208" r="5" class="o-person" />
+    <path d="M34,225 C34,217 54,217 54,225 Z" class="o-person" />
+    <text x="68" y="220" class="t-line">People</text>
+    <polygon points="44,254 53.5,259.5 53.5,270.5 44,276 34.5,270.5 34.5,259.5" class="o-agent" />
+    <circle cx="44" cy="265" r="2.2" class="o-agent-dot" />
+    <text x="68" y="271" class="t-line">Agents</text>
+    <rect x="32" y="307" width="24" height="14" class="o-log-q" />
+    <line x1="40" y1="307" x2="40" y2="321" class="l-edge" />
+    <line x1="48" y1="307" x2="48" y2="321" class="l-edge" />
+    <text x="68" y="320" class="t-line">Events</text>
+    <rect x="34" y="354" width="20" height="20" class="o-doc" />
+    <line x1="38" y1="361" x2="50" y2="361" class="o-code-line" />
+    <line x1="38" y1="367" x2="47" y2="367" class="o-code-line" />
+    <text x="68" y="370" class="t-line">Services</text>
+  </g>
+  <path d="M196,271 L269,271 L260,266.5 M269,271 L260,275.5" class="l-route a-draw" pathLength="1" style="--d:0.25s;--t:0.35s" />
+  <rect x="273" y="266" width="10" height="10" class="o-port a-pop" style="--d:0.45s" />
+  <g class="a-rise" style="--d:0.15s">
+    <rect x="924" y="136" width="182" height="270" class="o-box" />
+    <text x="942" y="166" class="t-name">External</text>
+    <line x1="942" y1="178" x2="1088" y2="178" class="l-rule" />
+    <rect x="944" y="210" width="20" height="20" class="o-doc" />
+    <line x1="948" y1="217" x2="960" y2="217" class="o-code-line" />
+    <line x1="948" y1="223" x2="957" y2="223" class="o-code-line" />
+    <text x="976" y="226" class="t-line">APIs</text>
+    <circle cx="948" cy="278" r="3.5" class="o-node" />
+    <circle cx="961" cy="271" r="3" class="o-node" />
+    <circle cx="961" cy="285" r="3" class="o-node" />
+    <line x1="951" y1="276.5" x2="958" y2="272.5" class="l-ink2" />
+    <line x1="951" y1="279.5" x2="958" y2="283.5" class="l-ink2" />
+    <text x="976" y="284" class="t-line">MCP servers</text>
+    <polygon points="954,325 963.5,330.5 963.5,341.5 954,347 944.5,341.5 944.5,330.5" class="o-agent-o" />
+    <circle cx="954" cy="336" r="2.2" class="o-agent-o-dot" />
+    <text x="976" y="342" class="t-line">Other agents</text>
+  </g>
+  <path d="M851,271 L920,271 M860,266.5 L851,271 L860,275.5 M911,266.5 L920,271 L911,275.5" class="l-route a-draw" pathLength="1" style="--d:0.35s;--t:0.35s" />
+  <rect x="837" y="266" width="10" height="10" class="o-port a-pop" style="--d:0.55s" />
+</g>
+</svg>
+          </figure>
         </div>
       </section>
 
