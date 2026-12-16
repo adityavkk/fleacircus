@@ -1731,8 +1731,70 @@
       .o-plat { fill: var(--paper); stroke: var(--ink-2); stroke-width: 1.5; }
       .o-gw { fill: var(--fig-surface); stroke: var(--data-2); stroke-width: 2.25; }
       .fig.is-arch .o-harness-logo { fill: var(--ink-2); }
-      .fig.is-arch .t-harness { font-size: 15.5px; font-weight: 500; fill: var(--ink); }
       .fig.is-arch .o-sandbox { stroke-linejoin: round; }
+      @keyframes dg-hex-yield {
+        0% {
+          opacity: 0;
+          transform: translate(var(--sx, 0px), var(--sy, 0px)) scale(0.7);
+        }
+        28% {
+          opacity: 1;
+          transform: translate(var(--sx, 0px), var(--sy, 0px)) scale(1);
+        }
+        54% {
+          opacity: 1;
+          transform: translate(var(--sx, 0px), var(--sy, 0px)) scale(1);
+        }
+        100% {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .fig.is-arch .a-hex-yield {
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .slide.is-active:not(.is-settled) .s0 .a-hex-yield {
+        animation: dg-hex-yield var(--t, 0.96s) var(--ease) var(--d, 0s) both;
+      }
+
+      /* Slide 18: active brain, lazy hands and four runtime capabilities */
+      .fig.is-brain svg {
+        max-height: max(250px, 53cqh);
+      }
+      .fig.is-brain .o-sandbox { stroke-linejoin: round; }
+      .runtime-caps {
+        list-style: none;
+        margin: clamp(1rem, 2.8cqh, 1.9rem) 0 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        column-gap: clamp(1.2rem, 2.4cqw, 2.2rem);
+      }
+      .runtime-caps li {
+        padding-top: clamp(0.6rem, 1.4cqh, 0.95rem);
+        border-top: var(--hair);
+      }
+      .rc-name {
+        margin: 0;
+        font-size: max(1.02rem, min(1.38cqw, 2.45cqh));
+        font-weight: var(--w-strong);
+        line-height: 1.25;
+        color: var(--ink);
+      }
+      .rc-def {
+        margin: 0.24em 0 0;
+        font-size: max(0.9rem, min(1.16cqw, 2.06cqh));
+        line-height: 1.36;
+        color: var(--ink-2);
+        text-wrap: pretty;
+      }
+      @container stage (max-width: 900px) {
+        .runtime-caps {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          row-gap: 1rem;
+        }
+      }
 
       /* Slides 19 to 23: boundaries, spans, and fences */
       .o-fr-dot { fill: none; stroke: var(--fig-accent-70); stroke-width: 1.5; stroke-dasharray: 0.5 4; stroke-linecap: round; }
@@ -3288,43 +3350,31 @@
         class="slide is-wide"
         data-part="Platform Stack"
         data-title="Functional view of an agent platform"
-        data-desc="Harness runtime hosting agent harnesses (Codex, Pi, Claude, Antigravity) and on-demand execution environments with distinct sandbox shapes, flanked by ingress and egress agent gateway mesh boxes, backed by identity, registry, memory, observability, and evals, mediating inputs and external APIs, MCP servers, and other agents."
-        data-notes="Functional architecture (about 2:00). Before diving into each hard problem, here is the functional view of an agent platform stack. Start at the core: a harness runtime holding running agents, backed by real harnesses like Codex, Pi, Claude, and Antigravity, with dotted lines out to ephemeral execution environments whenever an agent needs to run untrusted code in different flavors of sandboxes. Click: flanking both sides are agent gateway mesh boxes, one at ingress to the left of the harness runtime and one at egress to the right of the execution environments, mediating all communication into and out of agents without making the runtime or sandboxes part of the mesh. Click: zoom out to the broader agent platform. Above sit the identity provider, feeding scoped credentials down into the runtime, and the agent registry, where the runtime registers agents upward. Click: along the bottom sit observability fed by the runtime and sandboxes, connected to evals on the right and connected to memory on the left, which also backs the harness runtime. Click: outside the platform, inputs on the left (people, agents, events, and services) call in through ingress, and external APIs, MCP servers, and other agents on the right connect bidirectionally through egress. Now let’s unpack the hardest pieces of this stack."
+        data-desc="Harness runtime hosting agent hexagons interspersed with real harness logos and on-demand execution environments with distinct sandbox shapes, flanked by ingress and egress agent gateway mesh boxes, backed by identity, registry, memory, observability, and evals, mediating inputs and external APIs, MCP servers, and other agents."
+        data-notes="Functional architecture (about 2:00). Before diving into each hard problem, here is the functional view of an agent platform stack. Start at the core: a harness runtime holding running agents, making room for real harnesses like Codex, Pi, Claude, and Antigravity, with dotted lines out to ephemeral execution environments whenever an agent needs to run untrusted code in different flavors of sandboxes. Click: flanking both sides are agent gateway mesh boxes, one at ingress to the left of the harness runtime and one at egress to the right of the execution environments, mediating all communication into and out of agents without making the runtime or sandboxes part of the mesh. Click: zoom out to the broader agent platform. Above sit the identity provider, feeding scoped credentials down into the runtime, and the agent registry, where the runtime registers agents upward. Click: along the bottom sit observability fed by the runtime and sandboxes, connected to evals on the right and connected to memory on the left, which also backs the harness runtime. Click: outside the platform, inputs on the left (people, agents, events, and services) call in through ingress, and external APIs, MCP servers, and other agents on the right connect bidirectionally through egress. Now let’s unpack the hardest pieces of this stack."
       >
         <div class="z-main">
           <figure class="fig is-arch">
-            <svg viewBox="0 0 1120 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Functional architecture of an agent platform. At the core, a harness runtime displays four agent hexagons paired with four harnesses (Codex, Pi, Claude, and Antigravity) connected via dotted lines to execution environments holding four distinct sandbox shapes (triangle, square, pentagon, and hexagon) for untrusted code. Two agent gateway mesh boxes flank the core: ingress to the left of the harness runtime and egress to the right of execution environments. Inside the broader agent platform box sit an identity provider feeding into the runtime, an agent registry updated upward by the runtime, and along the bottom memory, observability, and evals with memory connected to observability and observability connected to evals. Outside on the left, an Inputs box containing people, agents, events, and services calls into ingress. Outside on the right, APIs, MCP servers, and other agents connect bidirectionally through egress.">
+            <svg viewBox="0 0 1120 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Functional architecture of an agent platform. At the core, a harness runtime displays four agent hexagons interspersed organically with four monochrome harness logos (Codex, Pi, Claude, and Antigravity), connected via dotted lines to execution environments holding four distinct sandbox shapes (triangle, square, pentagon, and hexagon) for untrusted code. Two agent gateway mesh boxes flank the core: ingress to the left of the harness runtime and egress to the right of execution environments. Inside the broader agent platform box sit an identity provider feeding into the runtime, an agent registry updated upward by the runtime, and along the bottom memory, observability, and evals with memory connected to observability and observability connected to evals. Outside on the left, an Inputs box containing people, agents, events, and services calls into ingress. Outside on the right, APIs, MCP servers, and other agents connect bidirectionally through egress.">
 <g class="fragment f1"></g><g class="fragment f2"></g><g class="fragment f3"></g><g class="fragment f4"></g>
 <g class="st s2">
   <rect x="196" y="6" width="728" height="548" class="o-plat a-fade" style="--d:0s;--t:0.45s" />
   <text x="214" y="34" class="t-h a-fade" style="--d:0.05s">Agent platform</text>
 </g>
 <g class="s0">
-  <g class="a-rise" style="--d:0.04s;--t:0.36s">
+  <g class="a-rise" style="--d:0.04s;--t:0.34s">
     <rect x="320" y="156" width="212" height="280" class="o-box-a" />
     <text x="336" y="180" class="t-name t-accent">Harness runtime</text>
   </g>
-  <g class="a-pop" style="--d:0.10s;--t:0.22s"><polygon points="496,232 509.9,240 509.9,256 496,264 482.1,256 482.1,240" class="o-agent" /><circle cx="496" cy="248" r="3" class="o-agent-dot" /></g>
-  <g class="a-pop" style="--d:0.16s;--t:0.22s"><polygon points="496,281 509.9,289 509.9,305 496,313 482.1,305 482.1,289" class="o-agent" /><circle cx="496" cy="297" r="3" class="o-agent-dot" /></g>
-  <g class="a-pop" style="--d:0.22s;--t:0.22s"><polygon points="496,330 509.9,338 509.9,354 496,362 482.1,354 482.1,338" class="o-agent" /><circle cx="496" cy="346" r="3" class="o-agent-dot" /></g>
-  <g class="a-pop" style="--d:0.28s;--t:0.22s"><polygon points="496,379 509.9,387 509.9,403 496,411 482.1,403 482.1,387" class="o-agent" /><circle cx="496" cy="395" r="3" class="o-agent-dot" /></g>
-  <g class="a-rise" style="--d:0.68s;--t:0.32s">
-    <g class="o-harness-logo" transform="translate(336 238) scale(0.8333)"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" /></g>
-    <text x="366" y="254" class="t-harness">Codex</text>
-  </g>
-  <g class="a-rise" style="--d:0.80s;--t:0.32s">
-    <g class="o-harness-logo" transform="translate(337 288) scale(0.75)"><path d="M17 12H12V7H2V2H17V12ZM22 22H17V12H22V22ZM7 22H2V7H7V12H12V17H7V22Z" /></g>
-    <text x="366" y="303" class="t-harness">Pi</text>
-  </g>
-  <g class="a-rise" style="--d:0.92s;--t:0.32s">
-    <g class="o-harness-logo" transform="translate(336 336) scale(0.8333)"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" /></g>
-    <text x="366" y="352" class="t-harness">Claude</text>
-  </g>
-  <g class="a-rise" style="--d:1.04s;--t:0.32s">
-    <g class="o-harness-logo" transform="translate(336 385) scale(0.8333)"><path d="M19.94 20.59c1.09.82 2.73.27 1.23-1.23C16.67 15 17.62 3 12.03 3S7.39 15 2.89 19.36c-1.64 1.64.14 2.05 1.23 1.23c4.23-2.86 3.95-7.91 7.91-7.91s3.68 5.05 7.91 7.91Z" /></g>
-    <text x="366" y="401" class="t-harness">Antigravity</text>
-  </g>
-  <g class="a-rise" style="--d:1.18s;--t:0.42s">
+  <g class="a-hex-yield" style="--sx:12px;--sy:18px;--d:0.08s;--t:0.96s"><polygon points="414,232 427.9,240 427.9,256 414,264 400.1,256 400.1,240" class="o-agent" /><circle cx="414" cy="248" r="3" class="o-agent-dot" /></g>
+  <g class="a-hex-yield" style="--sx:-22px;--sy:4px;--d:0.13s;--t:0.96s"><polygon points="492,281 505.9,289 505.9,305 492,313 478.1,305 478.1,289" class="o-agent" /><circle cx="492" cy="297" r="3" class="o-agent-dot" /></g>
+  <g class="a-hex-yield" style="--sx:20px;--sy:-8px;--d:0.18s;--t:0.96s"><polygon points="368,330 381.9,338 381.9,354 368,362 354.1,354 354.1,338" class="o-agent" /><circle cx="368" cy="346" r="3" class="o-agent-dot" /></g>
+  <g class="a-hex-yield" style="--sx:-16px;--sy:-18px;--d:0.23s;--t:0.96s"><polygon points="468,379 481.9,387 481.9,403 468,411 454.1,403 454.1,387" class="o-agent" /><circle cx="468" cy="395" r="3" class="o-agent-dot" /></g>
+  <g class="a-pop" style="--d:0.78s;--t:0.34s"><g class="o-harness-logo" transform="translate(343 213) scale(0.9167)"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" /></g></g>
+  <g class="a-pop" style="--d:0.90s;--t:0.34s"><g class="o-harness-logo" transform="translate(471 203) scale(0.9167)"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" /></g></g>
+  <g class="a-pop" style="--d:1.02s;--t:0.34s"><g class="o-harness-logo" transform="translate(418 287) scale(0.8333)"><path d="M17 12H12V7H2V2H17V12ZM22 22H17V12H22V22ZM7 22H2V7H7V12H12V17H7V22Z" /></g></g>
+  <g class="a-pop" style="--d:1.14s;--t:0.34s"><g class="o-harness-logo" transform="translate(387 391) scale(0.9167)"><path d="M19.94 20.59c1.09.82 2.73.27 1.23-1.23C16.67 15 17.62 3 12.03 3S7.39 15 2.89 19.36c-1.64 1.64.14 2.05 1.23 1.23c4.23-2.86 3.95-7.91 7.91-7.91s3.68 5.05 7.91 7.91Z" /></g></g>
+  <g class="a-rise" style="--d:1.28s;--t:0.42s">
     <rect x="564" y="156" width="236" height="280" class="o-sandbox" />
     <text x="578" y="180" class="t-name">Execution environments</text>
     <text x="578" y="206" class="t-note">Untrusted code in sandboxes</text>
@@ -3333,11 +3383,11 @@
     <polygon points="626,323 649.8,340.3 640.7,368.2 611.3,368.2 602.2,340.3" class="o-sandbox" />
     <polygon points="765,395 752.5,416.7 727.5,416.7 715,395 727.5,373.3 752.5,373.3" class="o-sandbox" />
   </g>
-  <path d="M516,248 L603,248" class="l-dot-exec a-fade" style="--d:1.38s;--t:0.28s" />
-  <path d="M516,297 L708,297" class="l-dot-exec a-fade" style="--d:1.45s;--t:0.28s" />
-  <path d="M516,346 L593,346" class="l-dot-exec a-fade" style="--d:1.52s;--t:0.28s" />
-  <path d="M516,395 L704,395" class="l-dot-exec a-fade" style="--d:1.59s;--t:0.28s" />
-  <path d="M600,244 L608,248 L600,252 M705,293 L713,297 L705,301 M590,342 L598,346 L590,350 M701,391 L709,395 L701,399" class="l-route-q a-fade" style="--d:1.68s;--t:0.24s" />
+  <path d="M434,248 L603,248" class="l-dot-exec a-fade" style="--d:1.48s;--t:0.28s" />
+  <path d="M512,297 L708,297" class="l-dot-exec a-fade" style="--d:1.55s;--t:0.28s" />
+  <path d="M388,346 L593,346" class="l-dot-exec a-fade" style="--d:1.62s;--t:0.28s" />
+  <path d="M488,395 L704,395" class="l-dot-exec a-fade" style="--d:1.69s;--t:0.28s" />
+  <path d="M600,244 L608,248 L600,252 M705,293 L713,297 L705,301 M590,342 L598,346 L590,350 M701,391 L709,395 L701,399" class="l-route-q a-fade" style="--d:1.78s;--t:0.24s" />
 </g>
 <g class="st s1">
   <g class="a-rise" style="--d:0.05s">
@@ -3435,25 +3485,113 @@
         </div>
       </section>
 
-      <!-- Slide 18: Always-on brain, lazy hands. The trusted control plane outlives untrusted, on-demand execution -->
+      <!-- Slide 18: Active brain, lazy hands. Decoupled control plane, ephemeral sandbox flavors, egress proxy, and four runtime capabilities -->
       <section
         class="slide is-wide"
         data-part="Brain and Hands"
-        data-title="Always-on brain, lazy hands"
-        data-desc="Demand a runtime that decouples an always-on trusted control plane from lazy, untrusted, secret-free execution."
-        data-notes="Demand 1 (about 2:00). Anthropic’s Scaling Managed Agents made this the canonical pattern, and you should demand it of any agent runtime you buy or build. It decouples two completely different lifecycles. The brain is always on: a trusted control plane with a stateless harness loop, a durable append-only event log, the kill switch, and a tamper-evident trace, cheap to keep alive across hours or weeks of waiting. The hands are lazy: isolated, bounded compute spun up only when an agent actually executes a tool or writes code, torn down when idle, holding zero secrets. Credentials are injected by the proxy and vault on the trust boundary, with default-deny egress. Click: a prompt injection lands in one sandbox. Click: the kill switch stops it from outside, a fresh sandbox takes its place, and the harness and log are untouched. A kill switch inside the sandbox is not a kill switch."
+        data-title="Active brain, lazy hands"
+        data-desc="Demand a runtime that decouples an active brain holding agent definition, harness, and session from lazy, secret-free sandbox hands fronted by an egress proxy and vault."
+        data-notes="Demand 1 (about 2:00). Active brain, lazy hands. Anthropic’s Scaling Managed Agents made this the canonical pattern, and you should demand it of any agent runtime you buy or build. Start on the left with the active brain: the agent definition declaring role, tools, and constraints; the stateless harness loop dispatching tool calls; and the durable append-only session log. Cheap to keep alive across hours or weeks of waiting. Click: when an agent actually needs to execute code or run a tool, the harness reaches out over dotted lines to lazy hands, ephemeral sandboxes spun up on demand in the exact flavor the task needs, from Monty and V8 or WASM up through gVisor and Firecracker, holding zero secrets inside. To the right of the sandboxes sits the proxy and vault: scoped credentials injected only on egress, with default-deny egress policy. Click: this split gives you four foundational runtime capabilities. Logical, virtual agents decoupled from physical compute; a decoupled lifecycle where session, harness, and execution scale independently; no credentials visible inside the sandbox; and a first-class agent identity attached to every action."
       >
         <div class="z-main">
-          <h2>Always-on brain, lazy hands</h2>
-          <figure class="fig is-stage">
-            <svg viewBox="0 14 1100 374" preserveAspectRatio="xMinYMid meet" role="img" aria-label="On the left, the always-on brain: trusted code holding the kill switch and trace, and the harness with its log. A proxy and vault sits on the trust boundary, injecting scoped credentials and denying egress by default. On the right, the lazy hands: ephemeral sandboxes with no secrets inside that reach external tools only through the proxy. First click: one sandbox is hit by prompt injection. Second click: the kill switch stops it from outside, a fresh sandbox takes its place, and the harness and log are untouched.">
+          <h2>Active brain, lazy hands</h2>
+          <figure class="fig is-brain">
+            <svg viewBox="0 0 1120 356" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Left to right architecture of Active brain, lazy hands. On the left, the Active brain solid zone holds Agent definition (role, tools, constraints), Harness (stateless loop and tool dispatch with an agent hexagon), and Session (durable append-only event log with filled and open cells and a cursor). First click: dotted lines connect Harness directly into the Lazy hands dashed zone holding four distinct dashed sandbox shapes for different flavors: triangle for Monty, square for V8 / WASM, pentagon for gVisor, and hexagon for Firecracker, with zero secrets inside. To the right of Lazy hands sits Proxy and vault enforcing scoped credentials and default-deny egress, with an outward egress arrow to the right. Second click: four runtime capabilities appear below the diagram: logical virtual agents, decoupled lifecycle, no visible credentials, and agent identity.">
 <g class="fragment f1"></g><g class="fragment f2"></g>
-<g class="s0"><rect x="0" y="58" width="400" height="310" class="o-zone-s a-fade" style="--d:0s;--t:0.4s" /><text x="0" y="40" class="t-h a-fade" style="--d:0s">Always-on brain</text><g class="a-rise" style="--d:0.1s"><rect x="24" y="76" width="352" height="70" class="o-box-a" /><text x="44" y="117" class="t-name t-accent">Kill switch and trace</text></g><text x="24" y="240" class="t-name a-fade" style="--d:0.2s">Harness and log</text><g class="a-pop" style="--d:0.3s"><polygon points="60,262 84.2,276 84.2,304 60,318 35.8,304 35.8,276" class="o-agent" /><circle cx="60" cy="290" r="4.8" class="o-agent-dot" /></g><line x1="88" y1="290" x2="104" y2="290" class="l-wire" /><g class="a-fade" style="--d:0.35s;--t:0.4s"><rect x="104" y="270" width="272" height="40" class="o-log" /><rect x="111" y="277" width="27.9" height="26" class="o-cell-f" /><rect x="143.9" y="277" width="27.9" height="26" class="o-cell-f" /><rect x="176.8" y="277" width="27.9" height="26" class="o-cell-f" /><rect x="209.6" y="277" width="27.9" height="26" class="o-cell-f" /><rect x="242.5" y="277" width="27.9" height="26" class="o-cell-f" /><rect x="275.4" y="277" width="27.9" height="26" class="o-cell-f" /><rect x="308.3" y="277" width="27.9" height="26" class="o-cell" /><rect x="341.1" y="277" width="27.9" height="26" class="o-cell" /><line x1="305.8" y1="266" x2="305.8" y2="314" class="o-cursor" /><path d="M301.3,259 h9 l-4.5,5.5 z" class="o-cursor-k" /></g><line x1="510" y1="20" x2="510" y2="384" class="l-wall a-fade" style="--d:0.4s;--t:0.4s" /><g class="a-pop" style="--d:0.5s;--t:0.4s"><rect x="424" y="234" width="172" height="112" class="o-box-k" /><text x="510" y="266" class="t-name mid">Proxy and vault</text><text x="510" y="292" class="t-gloss mid">Scoped creds</text><text x="510" y="316" class="t-gloss mid">Default-deny egress</text></g><path d="M376,290 L418,290 L409,294.6 M418,290 L409,285.4" class="l-route-q a-draw" pathLength="1" style="--d:0.6s;--t:0.2s" /><rect x="620" y="58" width="480" height="310" class="o-zone a-fade" style="--d:0.55s;--t:0.4s" /><text x="620" y="40" class="t-h a-fade" style="--d:0.55s">Lazy hands</text><path d="M596,264 L626,264 Q636,264 636,254 L636,208 Q636,198 646,198 L1005,198" class="l-wire a-draw" pathLength="1" style="--d:0.75s;--t:0.5s" /><line x1="713" y1="198" x2="713" y2="170" class="l-wire" /><line x1="859" y1="198" x2="859" y2="170" class="l-wire" /><g class="a-rise" style="--d:0.7s"><rect x="648" y="100" width="130" height="70" class="o-sandbox" /><line x1="664" y1="124" x2="740" y2="124" class="o-code-line" /><line x1="664" y1="136" x2="726" y2="136" class="o-code-line" /><line x1="664" y1="148" x2="712" y2="148" class="o-code-line" /></g><g class="x1"><g><rect x="794" y="100" width="130" height="70" class="o-sandbox" /><line x1="810" y1="124" x2="886" y2="124" class="o-code-line" /><line x1="810" y1="136" x2="872" y2="136" class="o-code-line" /><line x1="810" y1="148" x2="858" y2="148" class="o-code-line" /></g></g><rect x="940" y="100" width="130" height="70" class="o-cell-e a-fade" style="--d:0.8s" /><text x="648" y="240" class="t-name a-fade" style="--d:0.85s">Ephemeral sandboxes</text><g class="a-pop" style="--d:0.95s"><circle cx="656" cy="267" r="8" class="o-no" /><path d="M653,264 L659,270 M659,264 L653,270" class="o-no-mark" /></g><text x="672" y="272" class="t-gloss t-alert a-fade" style="--d:0.95s">No secrets inside</text><path d="M596,324 L844,324 L835,328.6 M844,324 L835,319.4" class="l-route-q a-draw" pathLength="1" style="--d:1s;--t:0.35s" /><g class="a-fade" style="--d:1.05s"><rect x="850" y="294" width="228" height="60" class="o-box" /><text x="964" y="329" class="t-gloss mid">External tools</text></g></g>
-<g class="st s1"><g class="d2"><rect x="794" y="100" width="130" height="70" class="o-box-x a-fade" style="--d:0s;--t:0.3s" /><line x1="810" y1="124" x2="886" y2="124" class="o-code-line-x" /><line x1="810" y1="136" x2="872" y2="136" class="o-code-line-x" /></g><text x="859" y="156" class="t-note t-alert t-strong mid a-fade" style="--d:0.15s">Prompt injection</text></g>
-<g class="st s2"><path d="M376,98 C430,98 452,82 500,82 L849,82 Q859,82 859,92 L859,98 L854.4,89 M859,98 L863.6,89" class="l-route a-draw" pathLength="1" style="--d:0s;--t:0.7s" /><g class="a-pop" style="--d:0.65s"><circle cx="924" cy="100" r="9" class="o-no" /><path d="M920.6,96.6 L927.4,103.4 M927.4,96.6 L920.6,103.4" class="o-no-mark" /></g><line x1="1005" y1="198" x2="1005" y2="170" class="l-wire a-draw" pathLength="1" style="--d:0.75s;--t:0.2s" /><g class="a-pop" style="--d:0.85s"><rect x="940" y="100" width="130" height="70" class="o-sandbox-a" /><line x1="956" y1="124" x2="1032" y2="124" class="o-code-line" /><line x1="956" y1="136" x2="1018" y2="136" class="o-code-line" /><line x1="956" y1="148" x2="1004" y2="148" class="o-code-line" /></g><text x="1005" y="90" class="t-note t-accent mid a-fade" style="--d:0.95s">Fresh sandbox</text></g>
+<g class="s0">
+  <text x="4" y="28" class="t-h a-fade" style="--d:0s">Active brain</text>
+  <rect x="4" y="44" width="392" height="304" class="o-zone-s a-fade" style="--d:0s;--t:0.4s" />
+  <g class="a-rise" style="--d:0.10s">
+    <rect x="26" y="66" width="348" height="68" class="o-box" />
+    <path d="M44,85 L59,85 L66,92 L66,113 L44,113 Z" class="o-doc" />
+    <path d="M59,85 L59,92 L66,92" class="o-doc-fold" />
+    <line x1="49" y1="99" x2="61" y2="99" class="o-code-line" />
+    <line x1="49" y1="105" x2="58" y2="105" class="o-code-line" />
+    <text x="82" y="93" class="t-name">Agent definition</text>
+    <text x="82" y="119" class="t-note">Role, tools, constraints</text>
+  </g>
+  <path d="M200,134 L200,157 L195.5,149 M200,157 L204.5,149" class="l-route-q a-draw" pathLength="1" style="--d:0.26s;--t:0.22s" />
+  <g class="a-rise" style="--d:0.34s">
+    <rect x="26" y="160" width="348" height="68" class="o-box-a" />
+    <polygon points="58,178 71.9,186 71.9,202 58,210 44.1,202 44.1,186" class="o-agent" />
+    <circle cx="58" cy="194" r="3" class="o-agent-dot" />
+    <text x="88" y="191" class="t-name t-accent">Harness</text>
+    <text x="88" y="216" class="t-note">Stateless loop, tool dispatch</text>
+  </g>
+  <path d="M200,231 L200,283 M195.5,239 L200,231 L204.5,239 M195.5,275 L200,283 L204.5,275" class="l-route-q a-draw" pathLength="1" style="--d:0.50s;--t:0.26s" />
+  <g class="a-rise" style="--d:0.60s">
+    <text x="26" y="272" class="t-name">Session</text>
+    <text x="374" y="272" class="t-note end">Append-only log</text>
+    <rect x="26" y="286" width="348" height="40" class="o-log" />
+    <rect x="33" y="293" width="31" height="26" class="o-cell-f" />
+    <rect x="70" y="293" width="31" height="26" class="o-cell-f" />
+    <rect x="107" y="293" width="31" height="26" class="o-cell-f" />
+    <rect x="144" y="293" width="31" height="26" class="o-cell-f" />
+    <rect x="181" y="293" width="31" height="26" class="o-cell-f" />
+    <rect x="218" y="293" width="31" height="26" class="o-cell-f" />
+    <rect x="255" y="293" width="31" height="26" class="o-cell" />
+    <rect x="292" y="293" width="31" height="26" class="o-cell" />
+    <rect x="329" y="293" width="31" height="26" class="o-cell" />
+    <line x1="252" y1="282" x2="252" y2="330" class="o-cursor" />
+    <path d="M247.5,275 h9 l-4.5,5.5 z" class="o-cursor-k" />
+  </g>
+</g>
+<g class="st s1">
+  <text x="456" y="28" class="t-h a-fade" style="--d:0.04s">Lazy hands</text>
+  <rect x="456" y="44" width="380" height="304" class="o-zone a-fade" style="--d:0.04s;--t:0.4s" />
+  <text x="476" y="72" class="t-note a-fade" style="--d:0.10s">Ephemeral sandboxes, zero secrets inside</text>
+  <path d="M378,174 L410,174 Q418,174 418,166 L418,122 Q418,114 426,114 L497,114" class="l-dot-exec a-fade" style="--d:0.16s;--t:0.28s" />
+  <path d="M378,187 L424,187 C432,187 434,176 444,176 L633,176" class="l-dot-exec a-fade" style="--d:0.24s;--t:0.28s" />
+  <path d="M378,201 L426,201 Q434,201 434,209 L434,230 Q434,238 442,238 L488,238" class="l-dot-exec a-fade" style="--d:0.32s;--t:0.28s" />
+  <path d="M378,215 L410,215 Q418,215 418,223 L418,292 Q418,300 426,300 L630,300" class="l-dot-exec a-fade" style="--d:0.40s;--t:0.28s" />
+  <path d="M494,110 L502,114 L494,118 M630,172 L638,176 L630,180 M485,234 L493,238 L485,242 M627,296 L635,300 L627,304" class="l-route-q a-fade" style="--d:0.48s;--t:0.24s" />
+  <g class="a-rise" style="--d:0.24s">
+    <polygon points="520,94 543,134 497,134" class="o-sandbox" />
+    <text x="556" y="120" class="t-line">Monty</text>
+  </g>
+  <g class="a-rise" style="--d:0.32s">
+    <rect x="644" y="156" width="40" height="40" class="o-sandbox" />
+    <text x="698" y="182" class="t-line">V8 / WASM</text>
+  </g>
+  <g class="a-rise" style="--d:0.40s">
+    <polygon points="520,217 541.9,232.9 533.5,258.6 506.5,258.6 498.1,232.9" class="o-sandbox" />
+    <text x="556" y="244" class="t-line">gVisor</text>
+  </g>
+  <g class="a-rise" style="--d:0.48s">
+    <polygon points="687,300 675.5,319.9 652.5,319.9 641,300 652.5,280.1 675.5,280.1" class="o-sandbox" />
+    <text x="698" y="306" class="t-line">Firecracker</text>
+  </g>
+  <path d="M836,196 L867,196 L858,191.5 M867,196 L858,200.5" class="l-route a-draw" pathLength="1" style="--d:0.56s;--t:0.26s" />
+  <g class="a-rise" style="--d:0.64s">
+    <rect x="870" y="132" width="184" height="128" class="o-box-k" />
+    <text x="962" y="168" class="t-name mid">Proxy and vault</text>
+    <line x1="890" y1="184" x2="1034" y2="184" class="l-rule" />
+    <text x="962" y="212" class="t-gloss mid">Scoped credentials</text>
+    <text x="962" y="240" class="t-gloss mid">Default-deny egress</text>
+  </g>
+  <path d="M1054,196 L1112,196 L1103,191.5 M1112,196 L1103,200.5" class="l-route a-draw" pathLength="1" style="--d:0.78s;--t:0.24s" />
+  <text x="1084" y="180" class="t-note mid a-fade" style="--d:0.84s">Egress</text>
+</g>
 </svg>
           </figure>
-          <p class="statement">A kill switch inside the sandbox is not a kill switch.</p>
+          <ul class="runtime-caps st s2">
+            <li class="a-rise" style="--d:0.04s">
+              <p class="rc-name">Logical, virtual agents</p>
+              <p class="rc-def">Decoupled from physical compute.</p>
+            </li>
+            <li class="a-rise" style="--d:0.14s">
+              <p class="rc-name">Decoupled lifecycle</p>
+              <p class="rc-def">Session, harness, and execution scale independently.</p>
+            </li>
+            <li class="a-rise" style="--d:0.24s">
+              <p class="rc-name">No visible credentials</p>
+              <p class="rc-def">Secrets stay inside the egress proxy.</p>
+            </li>
+            <li class="a-rise" style="--d:0.34s">
+              <p class="rc-name">Agent identity</p>
+              <p class="rc-def">Scoped principal attached to every action.</p>
+            </li>
+          </ul>
         </div>
       </section>
 
@@ -3664,7 +3802,7 @@
         data-part="What to Demand"
         data-title="What to demand on Monday"
         data-desc="What engineers and leaders should demand of their platforms and of their products."
-        data-notes="Closing (39:00 to 42:00), then hold through the 8-minute Q&amp;A with fleacircus.dev on screen. Echo the opening promise: whether you are turning tokens into lines of code or hunting company-level leverage, leave with concrete demands. Of your platform: an always-on brain and lazy hands; bring your own sandbox across the execution spectrum; runtime policy outside the prompt, and kill switches outside the sandbox that also stop late writes; Task as a first-class noun across people, agents, and code; own your ontology and tested skills, and delete prompt crutches every quarter. Of your products: software composed of agents, not just built by them; runtime flexibility inside hard policy walls; artifacts and receipts over chat sidebars; and proven paths hardened back into code."
+        data-notes="Closing (39:00 to 42:00), then hold through the 8-minute Q&amp;A with fleacircus.dev on screen. Echo the opening promise: whether you are turning tokens into lines of code or hunting company-level leverage, leave with concrete demands. Of your platform: an active brain and lazy hands; bring your own sandbox across the execution spectrum; runtime policy outside the prompt, and kill switches outside the sandbox that also stop late writes; Task as a first-class noun across people, agents, and code; own your ontology and tested skills, and delete prompt crutches every quarter. Of your products: software composed of agents, not just built by them; runtime flexibility inside hard policy walls; artifacts and receipts over chat sidebars; and proven paths hardened back into code."
       >
         <div class="z-main">
           <h2>What to demand on Monday</h2>
@@ -3672,7 +3810,7 @@
             <div class="a-rise" style="--d:0.1s">
               <h3 class="col-head">Of your platform</h3>
               <ul class="ledger-list is-primary">
-                <li>Always-on brain, lazy hands.</li>
+                <li>Active brain, lazy hands.</li>
                 <li>Bring your own sandbox.</li>
                 <li>Runtime policy, external kill switches.</li>
                 <li><code>Task</code> as a first-class noun.</li>
