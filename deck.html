@@ -2363,6 +2363,47 @@
         font-weight: var(--w-strong);
       }
 
+      /* Quiet corner fullscreen button: visible only outside fullscreen so projected slides stay zero-chrome */
+      .fs-trigger {
+        position: fixed;
+        right: 1rem;
+        bottom: 0.9rem;
+        z-index: 9;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.42em;
+        padding: 0.36rem 0.65rem;
+        border: var(--hair);
+        background: var(--paper);
+        color: var(--ink-2);
+        font: inherit;
+        font-size: 0.85rem;
+        line-height: 1.2;
+        cursor: pointer;
+        opacity: 0.35;
+        transition: opacity 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease);
+      }
+      .fs-trigger:hover,
+      .fs-trigger:focus-visible {
+        opacity: 1;
+        color: var(--signal);
+        border-color: var(--signal);
+      }
+      .fs-trigger svg {
+        width: 0.95em;
+        height: 0.95em;
+        flex: none;
+      }
+      :fullscreen .fs-trigger,
+      :-webkit-full-screen .fs-trigger {
+        display: none;
+      }
+      @media print {
+        .fs-trigger {
+          display: none !important;
+        }
+      }
+
       /* Narrow stages stack the two zones. A container query, so overview miniatures keep the projector layout. */
       @container stage (max-width: 900px) {
         .slide {
@@ -4761,6 +4802,13 @@
       <strong>Speaker notes.</strong> <span id="notesText"></span>
     </aside>
 
+    <button type="button" class="fs-trigger" id="fsTrigger" aria-label="Enter fullscreen" aria-keyshortcuts="f" title="Fullscreen (f)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+        <path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" />
+      </svg>
+      <span>Fullscreen</span><kbd>f</kbd>
+    </button>
+
     <dialog class="overview" id="overview" aria-label="Slide overview">
       <div class="ov-inner">
         <header class="ov-bar">
@@ -4796,6 +4844,7 @@
         const ovFull = document.getElementById('ovFull')
         const ovFullWord = document.getElementById('ovFullWord')
         const ovClose = document.getElementById('ovClose')
+        const fsTrigger = document.getElementById('fsTrigger')
 
         // ?still shows every slide as its settled final frame, with every step in place.
         const still = new URLSearchParams(location.search).has('still')
@@ -5036,9 +5085,22 @@
           setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark')
         }
 
+        function isFullscreen() {
+          return Boolean(document.fullscreenElement || document.webkitFullscreenElement)
+        }
+
         function toggleFullscreen() {
-          if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {})
-          else document.exitFullscreen?.().catch(() => {})
+          const el = document.documentElement
+          if (!isFullscreen()) {
+            if (el.requestFullscreen) {
+              el.requestFullscreen({ navigationUI: 'hide' }).catch(() => el.requestFullscreen().catch(() => {}))
+            } else if (el.webkitRequestFullscreen) {
+              el.webkitRequestFullscreen()
+            }
+          } else {
+            if (document.exitFullscreen) document.exitFullscreen().catch(() => {})
+            else if (document.webkitExitFullscreen) document.webkitExitFullscreen()
+          }
         }
 
         // cause: 'enter' (moved forward onto the slide, or replay), 'step' (a click revealed a step),
@@ -5120,9 +5182,10 @@
         ovTheme.addEventListener('click', toggleTheme)
         ovFull.addEventListener('click', toggleFullscreen)
         ovClose.addEventListener('click', () => setOverview(false))
+        fsTrigger.addEventListener('click', toggleFullscreen)
 
-        document.addEventListener('fullscreenchange', () => {
-          ovFullWord.textContent = document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen'
+        function onFullscreenChange() {
+          ovFullWord.textContent = isFullscreen() ? 'Exit fullscreen' : 'Fullscreen'
           // Fullscreen joins the top layer above an open dialog; reopen the overview so it stays in front.
           if (overview.open) {
             const focused = document.activeElement
@@ -5131,7 +5194,9 @@
             if (overview.contains(focused)) focused.focus()
             layoutOverview()
           }
-        })
+        }
+        document.addEventListener('fullscreenchange', onFullscreenChange)
+        document.addEventListener('webkitfullscreenchange', onFullscreenChange)
 
         new ResizeObserver(layoutOverview).observe(ovGrid)
         window.addEventListener('resize', layoutOverview)
