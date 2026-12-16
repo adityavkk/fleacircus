@@ -523,91 +523,132 @@
         font-style: italic;
       }
 
-      /* Slide 6: 1999 Authentic RollerCoaster Tycoon Retro Collage */
-      .rct-stage {
-        display: grid;
-        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-        gap: clamp(1.25rem, 2.8vw, 2.5rem);
-        align-items: center;
-      }
-
-      .rct-left {
-        display: flex;
-        flex-direction: column;
-        gap: clamp(0.85rem, 1.8vh, 1.35rem);
-        min-width: 0;
-      }
-
-      .rct-logo-wrap {
-        display: flex;
-        align-items: center;
-        gap: 1.25rem;
-      }
-
-      .rct-logo {
-        height: clamp(82px, 15.5vh, 148px);
-        width: auto;
+      /* Slide 6: Full-bleed 1999 RollerCoaster Tycoon plate, the one theatrical break from paper */
+      .slide.rct-reveal {
         display: block;
+        padding: 0;
+        --rct-shade: 8, 17, 12;
+        --rct-on-photo: #f4f9f6;
+        --rct-on-photo-2: #c9d8cf;
       }
 
-      .rct-screen {
-        width: 100%;
-        max-height: clamp(230px, 42vh, 430px);
-        object-fit: cover;
-        display: block;
-        border: 1px solid var(--rule);
-      }
-
-      .rct-right {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        gap: clamp(0.85rem, 1.8vh, 1.35rem);
-        align-items: center;
-      }
-
-      .rct-cereal {
-        width: 100%;
-        aspect-ratio: 1 / 1;
-        object-fit: cover;
-        display: block;
-        border: 1px solid var(--rule);
-        transform: rotate(-1.5deg);
-      }
-
-      .rct-disc-wrap {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .rct-disc {
-        width: 94%;
-        aspect-ratio: 1 / 1;
-        object-fit: cover;
-        display: block;
-        clip-path: circle(48.5%);
-        transform: rotate(3deg);
+      .rct-plate {
+        position: absolute;
+        inset: 0;
+        margin: 0;
+        overflow: hidden;
+        isolation: isolate;
+        container-type: size;
+        background: #2d5a22;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
       }
 
       .rct-park {
-        grid-column: 1 / -1;
+        position: absolute;
+        inset: 0;
+        z-index: 0;
         width: 100%;
-        max-height: clamp(150px, 26vh, 270px);
+        height: 100%;
         object-fit: cover;
+        object-position: 50% 42%;
         display: block;
-        border: 1px solid var(--rule);
+      }
+
+      /* Tonal scrim: soft pool behind the logo, deeper floor under the caption */
+      .rct-plate::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background:
+          radial-gradient(ellipse 46% 50% at 50% 43%, rgba(var(--rct-shade), 0.5), rgba(var(--rct-shade), 0.18) 62%, rgba(var(--rct-shade), 0) 100%),
+          linear-gradient(to top, rgba(var(--rct-shade), 0.88) 0%, rgba(var(--rct-shade), 0.55) 15%, rgba(var(--rct-shade), 0) 36%),
+          linear-gradient(to bottom, rgba(var(--rct-shade), 0.28) 0%, rgba(var(--rct-shade), 0) 14%);
+      }
+
+      .rct-logo {
+        position: absolute;
+        z-index: 2;
+        left: 50%;
+        top: 43%;
+        width: min(50cqw, 96cqh);
+        height: auto;
+        display: block;
+        translate: -50% -50%;
+        filter: drop-shadow(0 1.4cqh 2.6cqh rgba(var(--rct-shade), 0.55));
       }
 
       .rct-caption {
-        margin: clamp(0.75rem, 1.6vh, 1.25rem) 0 0;
-        font-size: clamp(1.05rem, 0.85rem + 0.55vw, 1.35rem);
-        line-height: 1.35;
-        color: var(--ink-2);
+        position: absolute;
+        z-index: 2;
+        left: var(--frame-x);
+        right: var(--frame-x);
+        bottom: clamp(1.1rem, 4.2cqh, 2.6rem);
+        margin: 0;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem 2.5rem;
+        flex-wrap: wrap;
+        color: var(--rct-on-photo-2);
       }
 
-      .rct-caption strong {
-        color: var(--ink);
+      .rct-line {
+        margin: 0;
+        font-size: clamp(1.2rem, 0.8rem + 1.15vw, 2.05rem);
+        line-height: 1.25;
+        letter-spacing: -0.005em;
+        color: var(--rct-on-photo);
+        text-wrap: balance;
+      }
+
+      .rct-line strong {
         font-weight: var(--w-strong);
+        color: #f0c35a;
+      }
+
+      .rct-credit {
+        font-family: var(--font-serif);
+        font-size: clamp(0.84rem, 0.7rem + 0.28vw, 1rem);
+        line-height: 1.4;
+        color: var(--rct-on-photo-2);
+      }
+
+      .rct-reveal.is-active .rct-logo {
+        animation: rct-rise 820ms var(--ease) 120ms both;
+      }
+
+      .rct-reveal.is-active .rct-caption {
+        animation: rct-fade 600ms var(--ease) 640ms both;
+      }
+
+      @keyframes rct-rise {
+        from {
+          opacity: 0;
+          scale: 0.94;
+        }
+        to {
+          opacity: 1;
+          scale: 1;
+        }
+      }
+
+      @keyframes rct-fade {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .rct-reveal.is-active .rct-logo,
+        .rct-reveal.is-active .rct-caption {
+          animation: none;
+        }
       }
 
       /* Slide 7: Clean Flea Circus QR spread */
@@ -861,7 +902,6 @@
           row-gap: 1.5rem;
         }
         .two-col,
-        .rct-stage,
         .sheet-grid {
           grid-template-columns: minmax(0, 1fr);
         }
@@ -913,6 +953,10 @@
           pointer-events: auto;
           page-break-after: always;
           break-after: page;
+        }
+        .rct-reveal .rct-logo,
+        .rct-reveal .rct-caption {
+          animation: none !important;
         }
       }
     </style>
@@ -1217,50 +1261,28 @@
         </div>
       </section>
 
-      <!-- Slide 6: THE REVEAL — RollerCoaster Tycoon (1999 Archival Collage) -->
+      <!-- Slide 6: The Reveal. Full-bleed 1999 RollerCoaster Tycoon plate -->
       <section
-        class="slide is-wide"
+        class="slide is-wide rct-reveal"
         data-part="The Reveal"
         data-title="RollerCoaster Tycoon!"
-        data-desc="1999 archival collage: original logo, classic gameplay, Hasbro CD-ROM, and General Mills cereal-box disc."
-        data-notes="Let the laugh land (03:45). Authentic 1999 RollerCoaster Tycoon artifacts: original Hasbro/MicroProse Windows 95/98 CD-ROM, the General Mills cereal-box free CD-ROM sleeve, and classic isometric gameplay. Written in 99% x86 assembly by Chris Sawyer in 1999; now our live multi-agent testbed."
+        data-desc="Full-bleed 1999 RollerCoaster Tycoon park under the original logo."
+        data-notes="Let the laugh land (03:45). Original 1999 RollerCoaster Tycoon: Chris Sawyer wrote it almost entirely in x86 assembly, and General Mills later shipped the full game free in cereal boxes. Now it is our live multi-agent testbed."
       >
-        <div class="z-main">
-          <div class="rct-stage">
-            <div class="rct-left">
-              <div class="rct-logo-wrap">
-                <img class="rct-logo" src="./img/rct1-logo.png" alt="Original 1999 RollerCoaster Tycoon logo" />
-              </div>
-              <img
-                class="rct-screen"
-                src="./img/rct1-ss0.jpg"
-                alt="Original 1999 RollerCoaster Tycoon gameplay showing wooden and looping coasters with 1,051 guests"
-              />
-            </div>
-            <div class="rct-right">
-              <img
-                class="rct-cereal"
-                src="./img/rct1-cereal-cd.jpg"
-                alt="General Mills cereal-box free full-version RollerCoaster Tycoon CD-ROM sleeve"
-              />
-              <div class="rct-disc-wrap">
-                <img
-                  class="rct-disc"
-                  src="./img/rct1-disc-1999.jpg"
-                  alt="Original 1999 Hasbro Interactive and MicroProse Windows 95/98 RollerCoaster Tycoon CD-ROM disc"
-                />
-              </div>
-              <img
-                class="rct-park"
-                src="./img/rct1-ss1.jpg"
-                alt="Classic RollerCoaster Tycoon island theme park gameplay"
-              />
-            </div>
-          </div>
-          <p class="rct-caption">
-            <strong>1999.</strong> Written in 99% x86 assembly. Shipped free in cereal boxes.
-          </p>
-        </div>
+        <figure class="rct-plate">
+          <img
+            class="rct-park"
+            src="./img/rct1-park-1999.webp"
+            width="1920"
+            height="1080"
+            alt="Original 1999 RollerCoaster Tycoon gameplay: a wooden coaster, a yellow looping coaster, and crowds of guests"
+          />
+          <img class="rct-logo" src="./img/rct1-logo.webp" width="1200" height="667" alt="RollerCoaster Tycoon" />
+          <figcaption class="rct-caption">
+            <p class="rct-line"><strong>1999.</strong> Written in 99% x86 assembly. Shipped free in cereal boxes.</p>
+            <span class="rct-credit">RollerCoaster Tycoon. Chris Sawyer for MicroProse, 1999.</span>
+          </figcaption>
+        </figure>
       </section>
 
       <!-- Slide 7: Flea Circus Live QR -->
@@ -1295,7 +1317,7 @@
         </aside>
       </section>
 
-      <!-- Slide 8: The Turn — Agent as a Platform Primitive + Two Fronts -->
+      <!-- Slide 8: The Turn, Agent as a Platform Primitive + Two Fronts -->
       <section
         class="slide is-wide"
         data-part="The Primitive"
@@ -1422,7 +1444,7 @@
         </div>
       </section>
 
-      <!-- Slide 10: Front 1 — Five Capabilities From the Outside -->
+      <!-- Slide 10: Front 1, Five Capabilities From the Outside -->
       <section
         class="slide"
         data-part="Capabilities"
@@ -1490,7 +1512,7 @@
         </aside>
       </section>
 
-      <!-- Slide 11: Front 1 — Five Shared Primitives -->
+      <!-- Slide 11: Front 1, Five Shared Primitives -->
       <section
         class="slide is-wide"
         data-part="Primitives"
@@ -1647,7 +1669,7 @@
         </aside>
       </section>
 
-      <!-- Slide 14: Front 2 — Software Composed of Agents -->
+      <!-- Slide 14: Front 2, Software Composed of Agents -->
       <section
         class="slide is-wide"
         data-part="Front 2"
@@ -1707,7 +1729,7 @@
         </aside>
       </section>
 
-      <!-- Slide 16: Closing — What to Demand (Held Through Q&A) -->
+      <!-- Slide 16: Closing, What to Demand (Held Through Q&A) -->
       <section
         class="slide is-wide"
         data-part="What to Demand"
