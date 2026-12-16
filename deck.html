@@ -12,6 +12,9 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f4f9f6'/%3E%3Cg stroke='%23111d16' stroke-width='2' fill='none' stroke-linecap='round'%3E%3Cline x1='4' y1='10' x2='28' y2='10'/%3E%3Cline x1='4' y1='22' x2='28' y2='22'/%3E%3C/g%3E%3Cline x1='11' y1='10' x2='20.5' y2='21' stroke='%23186138' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='11' cy='10' r='3' fill='%23111d16'/%3E%3Ccircle cx='21.5' cy='22' r='3' fill='%23186138'/%3E%3C/svg%3E"
     />
+    <script>
+      document.documentElement.classList.add('js')
+    </script>
     <style>
       /* Self-hosted Piazzolla 2.005 variable and Go Mono from adityavkk.github.io. */
       @font-face {
@@ -86,6 +89,14 @@
         --data-4: light-dark(#434982, #a8b2eb);
         --data-5: light-dark(#5c611a, #bfc472);
         --placeholder: light-dark(#7a5212, #dfb770);
+
+        /* Figure ramp: fjord steel mixed into paper, so both themes stay one set of names. Spruce stays out of figures. */
+        --fig-accent-70: color-mix(in oklab, var(--data-2) 70%, var(--paper));
+        --fig-accent-45: color-mix(in oklab, var(--data-2) 45%, var(--paper));
+        --fig-tint: color-mix(in oklab, var(--data-2) 10%, var(--paper));
+        --fig-surface: color-mix(in oklab, var(--data-2) 4%, var(--paper));
+        --fig-alert-tint: color-mix(in oklab, var(--alert) 9%, var(--paper));
+        --fig-dim: 0.4;
         --selection: light-dark(rgba(24, 97, 56, 0.16), rgba(110, 201, 147, 0.24));
 
         --font-serif: 'Piazzolla', 'Piazzolla fallback', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
@@ -421,10 +432,12 @@
         container: stage / size;
       }
 
+      /* The content block keeps a 16:9 measure tied to stage height, centered in wider windows; text stays left-aligned */
       .slide {
+        --frame-in: max(var(--frame-x), (100cqw - 160cqh) / 2);
         position: absolute;
         inset: 0;
-        padding: clamp(1.4rem, 3.8cqh, 3.25rem) var(--frame-x) clamp(1.2rem, 2.8cqh, 2.25rem);
+        padding: clamp(1.4rem, 3.8cqh, 3.25rem) var(--frame-in) clamp(1.2rem, 2.8cqh, 2.25rem);
         display: grid;
         grid-template-columns: minmax(0, 64fr) minmax(0, 26fr);
         column-gap: clamp(2.5rem, 6cqw, 6.25rem);
@@ -688,12 +701,12 @@
         color: var(--rct-on-photo-2);
       }
 
-      .rct-reveal.is-active .rct-logo {
+      .rct-reveal.is-active:not(.is-settled) .rct-logo {
         animation: rct-rise 820ms var(--ease) 120ms both;
       }
 
-      .rct-reveal.is-active .rct-caption,
-      .rct-reveal.is-active .rct-credit {
+      .rct-reveal.is-active:not(.is-settled) .rct-caption,
+      .rct-reveal.is-active:not(.is-settled) .rct-credit {
         animation: rct-fade 600ms var(--ease) 640ms both;
       }
 
@@ -781,7 +794,7 @@
         font-weight: var(--w-strong);
       }
 
-      /* Monograph SVG figures */
+      /* Monograph SVG figures, drawn at 1:1 with a 1280 by 720 stage */
       .fig {
         margin: 0;
       }
@@ -793,24 +806,263 @@
         overflow: visible;
       }
 
-      .fig.is-compact svg {
-        max-height: clamp(120px, 22cqh, 210px);
+      .fig.is-band svg {
+        max-height: max(150px, 36cqh);
       }
 
-      .fig.is-constrained svg {
-        max-height: clamp(290px, 52cqh, 520px);
+      .fig.is-stage svg {
+        max-height: max(280px, 64cqh);
       }
 
-      .fig.is-tall svg {
-        max-height: clamp(320px, 58cqh, 580px);
-      }
-
+      /* Type roles: Piazzolla only; hierarchy by size, weight and ink, never caps or tracking */
       .fig text {
         font-family: var(--font-serif);
+        fill: var(--ink);
+        font-variant-numeric: lining-nums tabular-nums;
+      }
+      .fig .t-num { font-size: 24px; font-weight: 560; }
+      .fig .t-h { font-size: 21px; font-weight: 560; }
+      .fig .t-lead { font-size: 19px; }
+      .fig .t-name { font-size: 18px; font-weight: 560; }
+      .fig .t-line { font-size: 17px; }
+      .fig .t-gloss { font-size: 15.5px; fill: var(--ink-2); }
+      .fig .t-edge { font-size: 15px; font-weight: 500; fill: var(--data-2); }
+      .fig .t-note { font-size: 14.5px; fill: var(--ink-3); }
+      .fig .t-big { font-size: 30px; font-weight: 440; fill: var(--ink-3); }
+      .fig .t-2 { fill: var(--ink-2); }
+      .fig .t-3 { fill: var(--ink-3); }
+      .fig .t-accent { fill: var(--data-2); }
+      .fig .t-alert { fill: var(--alert); }
+      .fig .t-strong { font-weight: 560; }
+      .fig .mid { text-anchor: middle; }
+      .fig .end { text-anchor: end; }
+      .fig .halo { paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round; }
+
+      /* Objects: a hexagon is always an agent, a head and shoulders always a person, a lined square always code */
+      .o-agent { fill: var(--data-2); stroke: var(--data-2); stroke-width: 1.5; stroke-linejoin: round; }
+      .o-agent-dot { fill: var(--paper); }
+      .o-agent-o { fill: var(--paper); stroke: var(--data-2); stroke-width: 1.75; stroke-linejoin: round; }
+      .o-agent-o-dot { fill: var(--data-2); }
+      .o-agent-q { fill: var(--fig-surface); stroke: var(--fig-accent-45); stroke-width: 1.25; stroke-linejoin: round; }
+      .o-agent-q-dot { fill: var(--fig-accent-45); }
+      .o-agent-x { fill: var(--fig-alert-tint); stroke: var(--alert); stroke-width: 1.5; stroke-dasharray: 4 3; }
+      .o-agent-x-dot { fill: var(--alert); }
+      .o-person { fill: var(--paper); stroke: var(--ink); stroke-width: 1.75; stroke-linejoin: round; }
+      .o-box { fill: var(--paper); stroke: var(--ink-3); stroke-width: 1.25; }
+      .o-box-k { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
+      .o-box-a { fill: var(--fig-tint); stroke: var(--data-2); stroke-width: 1.75; }
+      .o-box-x { fill: var(--fig-alert-tint); stroke: var(--alert); stroke-width: 1.6; stroke-dasharray: 5 3.5; }
+      .o-layer { fill: var(--paper); stroke: var(--ink-3); stroke-width: 1.1; }
+      .o-slot { fill: none; stroke: var(--ink-3); stroke-width: 1.25; stroke-dasharray: 5 5; }
+      .o-sandbox { fill: var(--paper); stroke: var(--ink-2); stroke-width: 1.4; stroke-dasharray: 5 3.5; }
+      .o-sandbox-a { fill: var(--fig-tint); stroke: var(--data-2); stroke-width: 1.6; stroke-dasharray: 5 3.5; }
+      .o-code-line { stroke: var(--ink-3); stroke-width: 1.2; stroke-linecap: round; }
+      .o-code-line-x { stroke: var(--alert); stroke-width: 1.2; stroke-linecap: round; }
+      .o-doc { fill: var(--paper); stroke: var(--ink-2); stroke-width: 1.4; stroke-linejoin: round; }
+      .o-doc-fold { fill: none; stroke: var(--ink-2); stroke-width: 1.2; stroke-linejoin: round; }
+      .o-zone { fill: var(--fig-surface); stroke: var(--fig-accent-70); stroke-width: 1.5; stroke-dasharray: 7 6; }
+      .o-zone-s { fill: var(--fig-surface); stroke: var(--fig-accent-70); stroke-width: 1.5; }
+      .o-zone-k { fill: var(--fig-surface); stroke: var(--data-2); stroke-width: 2.25; }
+      .o-zone-qd { fill: none; stroke: var(--ink-3); stroke-width: 1.25; stroke-dasharray: 5 5; }
+      .o-log { fill: var(--paper); stroke: var(--data-2); stroke-width: 1.75; }
+      .o-log-q { fill: var(--paper); stroke: var(--fig-accent-70); stroke-width: 1.4; }
+      .o-cell { fill: var(--paper); stroke: var(--fig-accent-70); stroke-width: 1.2; }
+      .o-cell-f { fill: var(--fig-tint); stroke: var(--fig-accent-70); stroke-width: 1.2; }
+      .o-cell-e { fill: none; stroke: var(--fig-accent-45); stroke-width: 1.2; stroke-dasharray: 4 4; }
+      .o-cursor { stroke: var(--data-2); stroke-width: 2; stroke-linecap: round; }
+      .o-cursor-k { fill: var(--data-2); }
+      .o-node { fill: var(--paper); stroke: var(--ink-2); stroke-width: 1.6; }
+      .o-node-k { fill: var(--paper); stroke: var(--ink); stroke-width: 1.8; }
+      .o-node-a { fill: var(--data-2); }
+      .o-node-x { fill: var(--alert); }
+      .o-port { fill: var(--paper); stroke: var(--data-2); stroke-width: 2; }
+      .o-gate { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
+      .o-ok { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
+      .o-ok-mark { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .o-no { fill: var(--paper); stroke: var(--alert); stroke-width: 1.6; }
+      .o-no-mark { fill: none; stroke: var(--alert); stroke-width: 1.8; stroke-linecap: round; }
+      .o-bar-x { fill: var(--alert); }
+      .o-bar-a { fill: var(--data-2); }
+
+      /* Line roles: weight carries meaning; one heavy route per step */
+      .l-rule { fill: none; stroke: var(--rule); stroke-width: 1; }
+      .l-guide { fill: none; stroke: var(--rule); stroke-width: 1; stroke-dasharray: 2 4; }
+      .l-hair { fill: none; stroke: var(--ink-3); stroke-width: 1; stroke-linecap: round; }
+      .l-edge { fill: none; stroke: var(--fig-accent-45); stroke-width: 1.2; stroke-linecap: round; }
+      .l-wire { fill: none; stroke: var(--fig-accent-45); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+      .l-route { fill: none; stroke: var(--data-2); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .l-route-q { fill: none; stroke: var(--fig-accent-70); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+      .l-plan { fill: none; stroke: var(--fig-accent-70); stroke-width: 1.5; stroke-dasharray: 3.5 3.5; stroke-linecap: round; }
+      .l-link { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 0.5 3.2; stroke-linecap: round; }
+      .l-ink { fill: none; stroke: var(--ink); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+      .l-ink2 { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+      .l-slot { fill: none; stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 3 4; }
+      .l-wall { fill: none; stroke: var(--data-2); stroke-width: 2.25; stroke-dasharray: 8 5; }
+      .l-no { fill: none; stroke: var(--alert); stroke-width: 1.6; stroke-dasharray: 4 3.5; stroke-linecap: round; }
+      .l-break { fill: none; stroke: var(--alert); stroke-width: 2; stroke-linecap: round; }
+
+      /* Motion contract (after the diagram reference deck). Base styles are always the settled
+         final frame; animations only add the way in, and only where the engine allows:
+         1. Entry: .s0 children play once when a slide is entered moving forward.
+            Back, deep links, ?still, the overview, print and reduced motion get .is-settled.
+         2. Click steps: .fragment.fN markers; while marker N is pending its .sN layers hide.
+            Only the step just revealed (.is-live) animates; the next click settles it.
+         3. Context: .dN dims and .xN leaves once step N lands. */
+      .fragment {
+        display: none;
       }
 
-      .fig .num {
-        font-variant-numeric: lining-nums tabular-nums;
+      .a-draw {
+        stroke-dasharray: 1 1;
+        stroke-dashoffset: 0;
+      }
+
+      .a-pop,
+      .a-grow-x {
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      .a-grow-x {
+        transform-origin: left center;
+      }
+
+      @keyframes dg-fade {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes dg-rise {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @keyframes dg-pop {
+        from {
+          opacity: 0;
+          transform: scale(0.7);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @keyframes dg-draw {
+        from {
+          stroke-dashoffset: 1;
+        }
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      @keyframes dg-grow-x {
+        from {
+          transform: scaleX(0);
+        }
+        to {
+          transform: none;
+        }
+      }
+
+      .slide.is-active:not(.is-settled) .s0 .a-fade {
+        animation: dg-fade var(--t, 0.5s) ease var(--d, 0s) both;
+      }
+      .slide.is-active:not(.is-settled) .s0 .a-rise {
+        animation: dg-rise var(--t, 0.6s) var(--ease) var(--d, 0s) both;
+      }
+      .slide.is-active:not(.is-settled) .s0 .a-pop {
+        animation: dg-pop var(--t, 0.45s) var(--ease) var(--d, 0s) both;
+      }
+      .slide.is-active:not(.is-settled) .s0 .a-draw {
+        animation: dg-draw var(--t, 0.5s) cubic-bezier(0.4, 0, 0.2, 1) var(--d, 0s) both;
+      }
+      .slide.is-active:not(.is-settled) .s0 .a-grow-x {
+        animation: dg-grow-x var(--t, 0.7s) var(--ease) var(--d, 0s) both;
+      }
+
+      /* Hidden while pending, only once the engine runs (no script shows every step) */
+      .js .slide:has(.f1.is-pending) .s1,
+      .js .slide:has(.f2.is-pending) .s2,
+      .js .slide:has(.f3.is-pending) .s3,
+      .js .slide:has(.f4.is-pending) .s4 {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      /* The step just revealed plays its own way in */
+      .slide.is-active:has(.f1.is-live) .s1 .a-fade,
+      .slide.is-active:has(.f2.is-live) .s2 .a-fade,
+      .slide.is-active:has(.f3.is-live) .s3 .a-fade,
+      .slide.is-active:has(.f4.is-live) .s4 .a-fade {
+        animation: dg-fade var(--t, 0.45s) ease var(--d, 0s) both;
+      }
+      .slide.is-active:has(.f1.is-live) .s1 .a-rise,
+      .slide.is-active:has(.f2.is-live) .s2 .a-rise,
+      .slide.is-active:has(.f3.is-live) .s3 .a-rise,
+      .slide.is-active:has(.f4.is-live) .s4 .a-rise {
+        animation: dg-rise var(--t, 0.55s) var(--ease) var(--d, 0s) both;
+      }
+      .slide.is-active:has(.f1.is-live) .s1 .a-pop,
+      .slide.is-active:has(.f2.is-live) .s2 .a-pop,
+      .slide.is-active:has(.f3.is-live) .s3 .a-pop,
+      .slide.is-active:has(.f4.is-live) .s4 .a-pop {
+        animation: dg-pop var(--t, 0.4s) var(--ease) var(--d, 0s) both;
+      }
+      .slide.is-active:has(.f1.is-live) .s1 .a-draw,
+      .slide.is-active:has(.f2.is-live) .s2 .a-draw,
+      .slide.is-active:has(.f3.is-live) .s3 .a-draw,
+      .slide.is-active:has(.f4.is-live) .s4 .a-draw {
+        animation: dg-draw var(--t, 0.45s) cubic-bezier(0.4, 0, 0.2, 1) var(--d, 0s) both;
+      }
+      .slide.is-active:has(.f1.is-live) .s1 .a-grow-x,
+      .slide.is-active:has(.f2.is-live) .s2 .a-grow-x,
+      .slide.is-active:has(.f3.is-live) .s3 .a-grow-x,
+      .slide.is-active:has(.f4.is-live) .s4 .a-grow-x {
+        animation: dg-grow-x var(--t, 0.6s) var(--ease) var(--d, 0s) both;
+      }
+
+      /* Context that recedes or leaves once step N lands (marks only; words stay at full ink) */
+      .d1,
+      .d2,
+      .d3,
+      .d4 {
+        opacity: var(--fig-dim);
+      }
+      .slide.is-active:has(.f1.is-live) .d1,
+      .slide.is-active:has(.f2.is-live) .d2,
+      .slide.is-active:has(.f3.is-live) .d3,
+      .slide.is-active:has(.f4.is-live) .d4 {
+        transition: opacity 400ms ease;
+      }
+      .js .slide:has(.f1.is-pending) .d1,
+      .js .slide:has(.f2.is-pending) .d2,
+      .js .slide:has(.f3.is-pending) .d3,
+      .js .slide:has(.f4.is-pending) .d4 {
+        opacity: 1;
+      }
+      .x1,
+      .x2,
+      .x3,
+      .x4 {
+        display: none;
+      }
+      .js .slide:has(.f1.is-pending) .x1,
+      .js .slide:has(.f2.is-pending) .x2,
+      .js .slide:has(.f3.is-pending) .x3,
+      .js .slide:has(.f4.is-pending) .x4 {
+        display: revert;
       }
 
       /* Two-column hairline spreads */
@@ -947,10 +1199,12 @@
         }
       }
 
+      /* Reduced motion: no entry or step animation and no fades; click steps still land, instantly */
       @media (prefers-reduced-motion: reduce) {
         *,
         *::before,
         *::after {
+          animation: none !important;
           transition: none !important;
         }
       }
@@ -992,10 +1246,31 @@
           page-break-after: always;
           break-after: page;
         }
-        .rct-reveal .rct-logo,
-        .rct-reveal .rct-caption,
-        .rct-reveal .rct-credit {
+        /* Every page is the settled final frame: all steps shown, context dimmed, swapped states gone */
+        .deck *,
+        .deck *::before,
+        .deck *::after {
           animation: none !important;
+          transition: none !important;
+        }
+        .s1,
+        .s2,
+        .s3,
+        .s4 {
+          opacity: 1 !important;
+          visibility: visible !important;
+        }
+        .d1,
+        .d2,
+        .d3,
+        .d4 {
+          opacity: var(--fig-dim) !important;
+        }
+        .x1,
+        .x2,
+        .x3,
+        .x4 {
+          display: none !important;
         }
       }
     </style>
@@ -1007,7 +1282,7 @@
       <!-- Slide 1: Title Spread, full stage width, no chrome -->
       <section
         class="slide is-wide is-active"
-        data-chrome="none"
+        data-hide-progress
         data-part="Opening"
         data-title="Don’t Build Agents, Summon Them"
         data-desc="Capabilities and primitives of the new agent platform."
@@ -1034,68 +1309,14 @@
       >
         <div class="z-main">
           <h2>From building with agents to software composed of agents</h2>
-          <figure class="fig is-constrained">
-            <svg viewBox="0 0 1100 324" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Contrast between agents writing traditional software versus software composed of agents alongside services, databases, and queues">
-              <defs>
-                <marker id="ah-s2-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse">
-                  <path d="M0 0.8 L7.5 4 L0 7.2 Z" fill="var(--ink-2)" />
-                </marker>
-              </defs>
-
-              <!-- Vertical divider -->
-              <line x1="540" y1="10" x2="540" y2="310" stroke="var(--rule)" stroke-width="1" />
-
-              <!-- LEFT: Agents building software -->
-              <text x="0" y="34" fill="var(--ink-2)" font-size="22" font-weight="560">Where we’ve been immersed</text>
-
-              <circle cx="44" cy="158" r="32" fill="none" stroke="var(--ink-2)" stroke-width="1.5" />
-              <text x="44" y="164" text-anchor="middle" fill="var(--ink-2)" font-size="16.5">Agent</text>
-
-              <line x1="82" y1="158" x2="176" y2="158" stroke="var(--ink-2)" stroke-width="1.5" marker-end="url(#ah-s2-ink)" />
-              <text x="129" y="146" text-anchor="middle" fill="var(--ink-3)" font-size="14.5">writes</text>
-
-              <rect x="186" y="82" width="290" height="152" fill="none" stroke="var(--ink-3)" stroke-width="1.4" />
-              <text x="206" y="112" fill="var(--ink-2)" font-size="17" font-weight="560">Software</text>
-              <line x1="206" y1="126" x2="456" y2="126" stroke="var(--rule)" stroke-width="1" />
-              <text x="206" y="158" fill="var(--ink-3)" font-size="16">Services</text>
-              <text x="306" y="158" fill="var(--ink-3)" font-size="16">Databases</text>
-              <text x="206" y="196" fill="var(--ink-3)" font-size="16">Queues</text>
-              <text x="306" y="196" fill="var(--ink-3)" font-size="16">Workflows</text>
-
-              <text x="0" y="294" fill="var(--ink-2)" font-size="18.5">Using agents to build software.</text>
-
-              <!-- RIGHT: Software composed of agents -->
-              <text x="584" y="34" fill="var(--ink)" font-size="22" font-weight="560">Only starting to scratch the surface</text>
-
-              <rect x="584" y="82" width="484" height="152" fill="none" stroke="var(--ink)" stroke-width="1.6" />
-              <text x="606" y="112" fill="var(--ink)" font-size="17" font-weight="560">Software</text>
-              <line x1="606" y1="126" x2="1046" y2="126" stroke="var(--rule)" stroke-width="1" />
-
-              <!-- Internal peer links -->
-              <g stroke="var(--rule)" stroke-width="1.2">
-                <line x1="696" y1="164" x2="774" y2="164" />
-                <line x1="696" y1="202" x2="774" y2="202" />
-                <line x1="876" y1="164" x2="932" y2="180" stroke="var(--data-2)" />
-                <line x1="876" y1="202" x2="932" y2="186" stroke="var(--data-2)" />
-              </g>
-
-              <rect x="606" y="144" width="90" height="34" fill="none" stroke="var(--ink-3)" stroke-width="1.2" />
-              <text x="651" y="166" text-anchor="middle" fill="var(--ink-2)" font-size="15.5">Services</text>
-
-              <rect x="774" y="144" width="102" height="34" fill="none" stroke="var(--ink-3)" stroke-width="1.2" />
-              <text x="825" y="166" text-anchor="middle" fill="var(--ink-2)" font-size="15.5">Databases</text>
-
-              <rect x="606" y="186" width="90" height="34" fill="none" stroke="var(--ink-3)" stroke-width="1.2" />
-              <text x="651" y="208" text-anchor="middle" fill="var(--ink-2)" font-size="15.5">Queues</text>
-
-              <rect x="774" y="186" width="102" height="34" fill="none" stroke="var(--ink-3)" stroke-width="1.2" />
-              <text x="825" y="208" text-anchor="middle" fill="var(--ink-2)" font-size="15.5">Workflows</text>
-
-              <rect x="932" y="150" width="114" height="64" fill="none" stroke="var(--data-2)" stroke-width="2" />
-              <text x="989" y="188" text-anchor="middle" fill="var(--data-2)" font-size="19" font-weight="560">Agents</text>
-
-              <text x="584" y="294" fill="var(--ink)" font-size="18.5">Building software composed of agents.</text>
-            </svg>
+          <figure class="fig is-stage">
+            <svg viewBox="0 0 1100 410" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Two panels. Left: an agent outside the software writes services, databases, queues, and workflows. Right, revealed on click: agents run inside the software as peers of services, databases, queues, and workflows.">
+<g class="fragment f1"></g>
+<line x1="536" y1="14" x2="536" y2="400" class="l-rule" />
+<g class="s0 d1"><g class="a-pop" style="--d:0.1s"><polygon points="72,162 101.4,179 101.4,213 72,230 42.6,213 42.6,179" class="o-agent" /><circle cx="72" cy="196" r="5.8" class="o-agent-dot" /></g><path d="M114,196 L192,196 L183,200.6 M192,196 L183,191.4" class="l-ink a-draw" pathLength="1" style="--d:0.45s;--t:0.4s" /><g class="a-fade" style="--d:0.7s;--t:0.4s"><rect x="202" y="96" width="280" height="194" class="o-box" /><line x1="222" y1="146" x2="462" y2="146" class="l-rule" /></g><g class="a-rise" style="--d:0.85s"><rect x="222" y="164" width="114" height="46" class="o-box" /><rect x="348" y="164" width="114" height="46" class="o-box" /></g><g class="a-rise" style="--d:0.95s"><rect x="222" y="222" width="114" height="46" class="o-box" /><rect x="348" y="222" width="114" height="46" class="o-box" /></g></g>
+<g class="s0"><text x="0" y="30" class="t-h t-2 a-fade" style="--d:0s">Where we’ve been immersed</text><text x="72" y="262" class="t-name mid a-fade" style="--d:0.3s">Agents</text><text x="153" y="184" class="t-note mid a-fade" style="--d:0.7s">writes</text><text x="222" y="130" class="t-name t-2 a-fade" style="--d:0.75s">Software</text><g class="a-rise" style="--d:0.85s"><text x="279" y="193" class="t-gloss mid">Services</text><text x="405" y="193" class="t-gloss mid">Databases</text></g><g class="a-rise" style="--d:0.95s"><text x="279" y="251" class="t-gloss mid">Queues</text><text x="405" y="251" class="t-gloss mid">Workflows</text></g><text x="0" y="392" class="t-lead t-2 a-fade" style="--d:1.1s">Using agents to build software.</text></g>
+<g class="st s1"><text x="576" y="30" class="t-h a-fade" style="--d:0s">Only starting to scratch the surface</text><rect x="576" y="70" width="522" height="272" class="o-zone-k a-fade" style="--d:0.05s;--t:0.4s" /><g class="a-fade" style="--d:0.15s"><text x="598" y="104" class="t-name">Software</text><line x1="598" y1="120" x2="1076" y2="120" class="l-rule" /></g><g class="a-rise" style="--d:0.25s"><rect x="598" y="140" width="114" height="46" class="o-box" /><rect x="724" y="140" width="114" height="46" class="o-box" /><text x="655" y="169" class="t-gloss mid">Services</text><text x="781" y="169" class="t-gloss mid">Databases</text></g><g class="a-rise" style="--d:0.35s"><rect x="598" y="198" width="114" height="46" class="o-box" /><rect x="724" y="198" width="114" height="46" class="o-box" /><text x="655" y="227" class="t-gloss mid">Queues</text><text x="781" y="227" class="t-gloss mid">Workflows</text></g><path d="M838,163 L895,163" class="l-wire a-draw" pathLength="1" style="--d:0.75s;--t:0.3s" /><path d="M838,221 C882,221 900,233 935,233" class="l-wire a-draw" pathLength="1" style="--d:0.8s;--t:0.35s" /><path d="M941,163 L975,163" class="l-edge a-draw" pathLength="1" style="--d:0.9s;--t:0.2s" /><path d="M931,183 L946,208" class="l-edge a-draw" pathLength="1" style="--d:0.95s;--t:0.2s" /><path d="M985,183 L970,208" class="l-edge a-draw" pathLength="1" style="--d:0.95s;--t:0.2s" /><g class="a-pop" style="--d:0.5s"><polygon points="918,139 938.8,151 938.8,175 918,187 897.2,175 897.2,151" class="o-agent" /><circle cx="918" cy="163" r="4.1" class="o-agent-dot" /></g><g class="a-pop" style="--d:0.6s"><polygon points="998,139 1018.8,151 1018.8,175 998,187 977.2,175 977.2,151" class="o-agent-o" /><circle cx="998" cy="163" r="4.1" class="o-agent-o-dot" /></g><g class="a-pop" style="--d:0.7s"><polygon points="958,209 978.8,221 978.8,245 958,257 937.2,245 937.2,221" class="o-agent-o" /><circle cx="958" cy="233" r="4.1" class="o-agent-o-dot" /></g><text x="958" y="300" class="t-name t-accent mid a-fade" style="--d:0.8s">Agents</text><text x="576" y="392" class="t-lead a-fade" style="--d:1s">Building software composed of agents.</text></g>
+</svg>
           </figure>
         </div>
       </section>
@@ -1110,68 +1331,15 @@
       >
         <div class="z-main">
           <h2>Design-time versus runtime flexibility<sup>1</sup></h2>
-          <figure class="fig is-tall">
-            <svg viewBox="0 0 760 368" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Comparison between design-time flexibility with fixed branches failing on unforeseen inputs and runtime flexibility where agents compose paths inside hard guardrail boundaries">
-              <defs>
-                <marker id="ah-s3-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto" markerUnits="userSpaceOnUse">
-                  <path d="M0 0.8 L7.5 4 L0 7.2 Z" fill="var(--ink-2)" />
-                </marker>
-                <marker id="ah-s3-d2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto" markerUnits="userSpaceOnUse">
-                  <path d="M0 0.8 L7.5 4 L0 7.2 Z" fill="var(--data-2)" />
-                </marker>
-              </defs>
-
-              <!-- Center divider -->
-              <line x1="376" y1="8" x2="376" y2="352" stroke="var(--rule)" stroke-width="1" />
-
-              <!-- LEFT: Design-time flexibility -->
-              <text x="0" y="30" fill="var(--ink-2)" font-size="20" font-weight="560">Design-time flexibility</text>
-
-              <circle cx="24" cy="148" r="5" fill="var(--paper)" stroke="var(--ink-2)" stroke-width="1.5" />
-              <text x="24" y="130" text-anchor="middle" fill="var(--ink-3)" font-size="13.5">Input</text>
-
-              <!-- Fixed pre-wired branches -->
-              <g fill="none" stroke="var(--ink-2)" stroke-width="1.4">
-                <path d="M30 148 L108 148 L174 96 L284 96" marker-end="url(#ah-s3-ink)" />
-                <path d="M108 148 L284 148" marker-end="url(#ah-s3-ink)" />
-                <path d="M108 148 L174 200 L284 200" marker-end="url(#ah-s3-ink)" />
-              </g>
-              <text x="296" y="101" fill="var(--ink-2)" font-size="14.5">Case A</text>
-              <text x="296" y="153" fill="var(--ink-2)" font-size="14.5">Case B</text>
-              <text x="296" y="205" fill="var(--ink-2)" font-size="14.5">Case C</text>
-
-              <!-- Unforeseen path hitting fault X -->
-              <path d="M28 156 L108 262 L212 262" fill="none" stroke="var(--alert)" stroke-width="1.5" stroke-dasharray="4 4" />
-              <path d="M222 256 l12 12 m0 -12 l-12 12" stroke="var(--alert)" stroke-width="2.2" fill="none" />
-              <text x="244" y="267" fill="var(--alert)" font-size="14.5" font-weight="560">Off-script</text>
-              <text x="244" y="287" fill="var(--ink-3)" font-size="13">Spills to humans</text>
-
-              <text x="0" y="344" fill="var(--ink-2)" font-size="16">Only handles paths baked before deploy.</text>
-
-              <!-- RIGHT: Runtime flexibility -->
-              <text x="410" y="30" fill="var(--ink)" font-size="20" font-weight="560">Runtime flexibility</text>
-
-              <!-- Hard outer invariant walls -->
-              <rect x="444" y="76" width="252" height="202" fill="none" stroke="var(--data-2)" stroke-width="1.8" />
-              <text x="570" y="65" text-anchor="middle" fill="var(--data-2)" font-size="14.5" font-weight="560">Guardrails and state</text>
-
-              <!-- Obstacle inside runtime boundary -->
-              <circle cx="570" cy="176" r="26" fill="none" stroke="var(--ink-3)" stroke-width="1.3" stroke-dasharray="3 3" />
-              <text x="570" y="181" text-anchor="middle" fill="var(--ink-3)" font-size="13.5">Novel</text>
-
-              <!-- Adaptive runtime paths curving around surprise -->
-              <path d="M444 176 C490 176, 514 104, 570 104 C626 104, 646 176, 688 176" fill="none" stroke="var(--data-2)" stroke-width="1.8" marker-end="url(#ah-s3-d2)" />
-              <path d="M444 176 C494 176, 520 246, 570 246 C622 246, 646 176, 688 176" fill="none" stroke="var(--ink-3)" stroke-width="1.3" stroke-dasharray="4 3" />
-
-              <!-- Entry and exit nodes -->
-              <circle cx="444" cy="176" r="5.5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6" />
-              <text x="424" y="181" text-anchor="end" fill="var(--ink)" font-size="14" font-weight="560">Goal</text>
-
-              <circle cx="696" cy="176" r="5.5" fill="var(--data-2)" />
-              <text x="708" y="181" fill="var(--data-2)" font-size="14" font-weight="560">Result</text>
-
-              <text x="410" y="344" fill="var(--ink)" font-size="16">Composed at runtime inside hard walls.</text>
-            </svg>
+          <figure class="fig is-stage">
+            <svg viewBox="0 0 740 410" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Left: an input follows branches A, B, or C wired before deploy; an unforeseen input goes off-script and spills to humans. Right, on the second click: inside guardrails and state, a path from goal to result is composed at runtime around a novel case.">
+<g class="fragment f1"></g><g class="fragment f2"></g>
+<line x1="362" y1="10" x2="362" y2="400" class="l-rule" />
+<g class="s0 d2"><circle cx="24" cy="190" r="6" class="o-node a-pop" style="--d:0.05s" /><path d="M30,190 L96,190 L150,120 L262,120 L253,124.6 M262,120 L253,115.4" class="l-ink2 a-draw" pathLength="1" style="--d:0.2s;--t:0.55s" /><path d="M96,190 L262,190 L253,194.6 M262,190 L253,185.4" class="l-ink2 a-draw" pathLength="1" style="--d:0.4s;--t:0.45s" /><path d="M96,190 L150,260 L262,260 L253,264.6 M262,260 L253,255.4" class="l-ink2 a-draw" pathLength="1" style="--d:0.55s;--t:0.5s" /></g>
+<g class="s0"><text x="0" y="28" class="t-h t-2 a-fade" style="--d:0s">Design-time flexibility</text><text x="0" y="52" class="t-note a-fade" style="--d:0.05s">Flexibility by design</text><text x="24" y="170" class="t-note mid a-fade" style="--d:0.1s">Input</text><text x="274" y="125" class="t-gloss t-2 a-fade" style="--d:0.7s">Case A</text><text x="274" y="195" class="t-gloss t-2 a-fade" style="--d:0.8s">Case B</text><text x="274" y="265" class="t-gloss t-2 a-fade" style="--d:0.9s">Case C</text><text x="0" y="396" class="t-line t-2 a-fade" style="--d:1s">Only handles paths baked before deploy.</text></g>
+<g class="st s1"><g class="d2"><path d="M30,197 C50,252 72,318 112,318 L192,318" class="l-no a-fade" style="--d:0s;--t:0.35s" /><g class="a-pop" style="--d:0.3s"><circle cx="208" cy="318" r="11" class="o-no" /><path d="M203.8,313.8 L212.2,322.2 M212.2,313.8 L203.8,322.2" class="o-no-mark" /></g></g><text x="230" y="313" class="t-name t-alert a-fade" style="--d:0.4s">Off-script</text><text x="230" y="336" class="t-note a-fade" style="--d:0.5s">Spills to humans</text></g>
+<g class="st s2"><text x="390" y="28" class="t-h a-fade" style="--d:0s">Runtime flexibility</text><text x="390" y="52" class="t-note a-fade" style="--d:0.05s">Flexibility by underspecification</text><rect x="418" y="96" width="244" height="220" class="o-zone-k a-fade" style="--d:0.05s;--t:0.4s" /><text x="540" y="86" class="t-edge mid a-fade" style="--d:0.15s">Guardrails and state</text><g class="a-fade" style="--d:0.25s"><circle cx="540" cy="206" r="30" class="o-zone-qd" /><text x="540" y="211" class="t-note mid">Novel</text></g><path d="M418,206 C466,206 488,282 540,282 C592,282 614,206 654,206" class="l-plan a-fade" style="--d:1s;--t:0.4s" /><path d="M418,206 C466,206 488,130 540,130 C592,130 614,206 654,206 L645,210.6 M654,206 L645,201.4" class="l-route a-draw" pathLength="1" style="--d:0.35s;--t:0.8s" /><circle cx="418" cy="206" r="6.5" class="o-node-k a-pop" style="--d:0.2s" /><text x="408" y="238" class="t-name end a-fade" style="--d:0.2s">Goal</text><circle cx="662" cy="206" r="6.5" class="o-node-a a-pop" style="--d:1.1s" /><text x="672" y="238" class="t-name t-accent a-fade" style="--d:1.15s">Result</text><text x="390" y="396" class="t-line a-fade" style="--d:1.2s">Composed at runtime inside hard walls.</text></g>
+</svg>
           </figure>
         </div>
         <aside class="z-margin">
@@ -1193,37 +1361,16 @@
       >
         <div class="z-main">
           <h2>You already use software made of agents</h2>
-          <figure class="fig is-constrained">
-            <svg viewBox="0 0 1100 320" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Wide open space of possible software with only two small clusters occupied today: SDLC software factories and customer support">
-              <!-- Vast open problem space -->
-              <rect x="1" y="8" width="1098" height="304" fill="none" stroke="var(--rule)" stroke-width="1.2" />
-
-              <!-- Cluster 1: SDLC & software factories -->
-              <circle cx="116" cy="214" r="46" fill="none" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="3 3" />
-              <g fill="var(--data-2)">
-                <circle cx="102" cy="204" r="3.5" />
-                <circle cx="126" cy="200" r="3.5" />
-                <circle cx="114" cy="218" r="4" />
-                <circle cx="132" cy="226" r="3.2" />
-                <circle cx="96" cy="228" r="3.2" />
-              </g>
-              <text x="116" y="286" text-anchor="middle" fill="var(--data-2)" font-size="16" font-weight="560">SDLC factories</text>
-
-              <!-- Cluster 2: Customer support -->
-              <circle cx="294" cy="224" r="38" fill="none" stroke="var(--data-3)" stroke-width="1.5" stroke-dasharray="3 3" />
-              <g fill="var(--data-3)">
-                <circle cx="284" cy="216" r="3.5" />
-                <circle cx="304" cy="214" r="3.5" />
-                <circle cx="294" cy="232" r="3.8" />
-                <circle cx="308" cy="234" r="3" />
-              </g>
-              <text x="294" y="286" text-anchor="middle" fill="var(--data-3)" font-size="16" font-weight="560">Customer support</text>
-
-              <!-- Vast untouched territory -->
-              <text x="735" y="166" text-anchor="middle" fill="var(--ink-3)" font-size="28" font-weight="440">Everything else</text>
-            </svg>
+          <figure class="fig is-stage">
+            <svg viewBox="0 0 1100 392" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Two mechanisms already in use. SDLC factories: an issue fans out to worker agents, a verifier checks their work, and pull requests land in a log. Customer support: an inbound queue feeds a triage agent, resolution agents, and a gate that escalates to a human. On click, a much larger empty region appears: everything else.">
+<g class="fragment f1"></g>
+<g class="s0"><text x="0" y="26" class="t-h a-fade" style="--d:0s">SDLC factories</text><g class="a-pop" style="--d:0.1s"><path d="M14,70 L40,70 L50,80 L50,116 L14,116 Z" class="o-doc" /><path d="M40,70 L40,80 L50,80" class="o-doc-fold" /><line x1="21" y1="93" x2="42" y2="93" class="o-code-line" /><line x1="21" y1="102.2" x2="36" y2="102.2" class="o-code-line" /></g><text x="32" y="176" class="t-note mid a-fade" style="--d:0.15s">Issue</text><path d="M54,93 C110,93 128,50 183,50" class="l-wire a-draw" pathLength="1" style="--d:0.3s;--t:0.35s" /><path d="M54,93 L183,93" class="l-wire a-draw" pathLength="1" style="--d:0.3s;--t:0.35s" /><path d="M54,93 C110,93 128,136 183,136" class="l-wire a-draw" pathLength="1" style="--d:0.3s;--t:0.35s" /><g class="a-pop" style="--d:0.55s"><polygon points="200,33 214.7,41.5 214.7,58.5 200,67 185.3,58.5 185.3,41.5" class="o-agent" /><circle cx="200" cy="50" r="3.2" class="o-agent-dot" /></g><g class="a-pop" style="--d:0.6s"><polygon points="200,76 214.7,84.5 214.7,101.5 200,110 185.3,101.5 185.3,84.5" class="o-agent" /><circle cx="200" cy="93" r="3.2" class="o-agent-dot" /></g><g class="a-pop" style="--d:0.65s"><polygon points="200,119 214.7,127.5 214.7,144.5 200,153 185.3,144.5 185.3,127.5" class="o-agent" /><circle cx="200" cy="136" r="3.2" class="o-agent-dot" /></g><text x="200" y="176" class="t-note mid a-fade" style="--d:0.65s">Worker agents</text><path d="M217,50 C270,50 286,93 319,93" class="l-wire a-draw" pathLength="1" style="--d:0.75s;--t:0.3s" /><path d="M217,93 L319,93" class="l-wire a-draw" pathLength="1" style="--d:0.75s;--t:0.3s" /><path d="M217,136 C270,136 286,93 319,93" class="l-wire a-draw" pathLength="1" style="--d:0.75s;--t:0.3s" /><g class="a-pop" style="--d:1s"><circle cx="336" cy="93" r="15" class="o-ok" /><path d="M329.7,93.3 L334.5,98.4 L342.9,87.9" class="o-ok-mark" /></g><text x="336" y="176" class="t-note mid a-fade" style="--d:1s">Verifier</text><path d="M353,93 L402,93 L393,97.6 M402,93 L393,88.4" class="l-route a-draw" pathLength="1" style="--d:1.1s;--t:0.25s" /><g class="a-fade" style="--d:1.25s;--t:0.4s"><rect x="410" y="73" width="196" height="40" class="o-log" /><rect x="417" y="80" width="21.7" height="26" class="o-cell-f" /><rect x="443.7" y="80" width="21.7" height="26" class="o-cell-f" /><rect x="470.4" y="80" width="21.7" height="26" class="o-cell-f" /><rect x="497.1" y="80" width="21.7" height="26" class="o-cell-f" /><rect x="523.9" y="80" width="21.7" height="26" class="o-cell-f" /><rect x="550.6" y="80" width="21.7" height="26" class="o-cell" /><rect x="577.3" y="80" width="21.7" height="26" class="o-cell" /><line x1="548.1" y1="69" x2="548.1" y2="117" class="o-cursor" /><path d="M543.6,62 h9 l-4.5,5.5 z" class="o-cursor-k" /></g><text x="508" y="176" class="t-note mid a-fade" style="--d:1.3s">Pull requests</text></g>
+<g class="s0"><text x="0" y="236" class="t-h a-fade" style="--d:0.2s">Customer support</text><g class="a-fade" style="--d:0.3s;--t:0.4s"><rect x="0" y="284" width="150" height="40" class="o-log-q" /><rect x="7" y="291" width="23.2" height="26" class="o-cell-f" /><rect x="35.2" y="291" width="23.2" height="26" class="o-cell-f" /><rect x="63.4" y="291" width="23.2" height="26" class="o-cell-f" /><rect x="91.6" y="291" width="23.2" height="26" class="o-cell-f" /><rect x="119.8" y="291" width="23.2" height="26" class="o-cell" /></g><text x="75" y="374" class="t-note mid a-fade" style="--d:0.35s">Inbound queue</text><path d="M156,304 L203,304 L194,308.6 M203,304 L194,299.4" class="l-route-q a-draw" pathLength="1" style="--d:0.5s;--t:0.25s" /><g class="a-pop" style="--d:0.7s"><polygon points="232,283 250.2,293.5 250.2,314.5 232,325 213.8,314.5 213.8,293.5" class="o-agent" /><circle cx="232" cy="304" r="3.6" class="o-agent-dot" /></g><text x="232" y="374" class="t-note mid a-fade" style="--d:0.75s">Triage</text><path d="M254,304 C286,304 300,284 331,284" class="l-wire a-draw" pathLength="1" style="--d:0.85s;--t:0.3s" /><path d="M254,304 C286,304 300,326 331,326" class="l-wire a-draw" pathLength="1" style="--d:0.85s;--t:0.3s" /><g class="a-pop" style="--d:1.05s"><polygon points="348,267 362.7,275.5 362.7,292.5 348,301 333.3,292.5 333.3,275.5" class="o-agent" /><circle cx="348" cy="284" r="3.2" class="o-agent-dot" /></g><g class="a-pop" style="--d:1.1s"><polygon points="348,309 362.7,317.5 362.7,334.5 348,343 333.3,334.5 333.3,317.5" class="o-agent" /><circle cx="348" cy="326" r="3.2" class="o-agent-dot" /></g><text x="348" y="374" class="t-note mid a-fade" style="--d:1.1s">Resolution</text><path d="M365,284 C396,284 404,304 427,304" class="l-wire a-draw" pathLength="1" style="--d:1.2s;--t:0.25s" /><path d="M365,326 C396,326 404,304 427,304" class="l-wire a-draw" pathLength="1" style="--d:1.2s;--t:0.25s" /><rect x="429" y="281" width="10" height="46" class="o-gate a-fade" style="--d:1.35s" /><path d="M441,304 L486,304 L477,308.6 M486,304 L477,299.4" class="l-route a-draw" pathLength="1" style="--d:1.4s;--t:0.25s" /><g class="a-pop" style="--d:1.6s"><path d="M495.1,326.2 C495.1,306.7 528.9,306.7 528.9,326.2 Z" class="o-person" /><circle cx="512" cy="296.3" r="9.8" class="o-person" /></g><text x="476" y="374" class="t-note mid a-fade" style="--d:1.6s">Human escalation</text></g>
+<g class="st s1"><rect x="652" y="0" width="448" height="392" class="o-zone-qd a-fade" style="--d:0s;--t:0.5s" /><g class="a-pop" style="--d:0.25s"><polygon points="708,55 721,62.5 721,77.5 708,85 695,77.5 695,62.5" class="o-agent-q" /><circle cx="708" cy="70" r="3.2" class="o-agent-q-dot" /></g><g class="a-pop" style="--d:0.31s"><polygon points="812,28 822.4,34 822.4,46 812,52 801.6,46 801.6,34" class="o-agent-q" /><circle cx="812" cy="40" r="3.2" class="o-agent-q-dot" /></g><g class="a-pop" style="--d:0.37s"><polygon points="1046,51 1059,58.5 1059,73.5 1046,81 1033,73.5 1033,58.5" class="o-agent-q" /><circle cx="1046" cy="66" r="3.2" class="o-agent-q-dot" /></g><g class="a-pop" style="--d:0.43s"><polygon points="948,100 958.4,106 958.4,118 948,124 937.6,118 937.6,106" class="o-agent-q" /><circle cx="948" cy="112" r="3.2" class="o-agent-q-dot" /></g><g class="a-pop" style="--d:0.49s"><polygon points="704,303 715.3,309.5 715.3,322.5 704,329 692.7,322.5 692.7,309.5" class="o-agent-q" /><circle cx="704" cy="316" r="3.2" class="o-agent-q-dot" /></g><g class="a-pop" style="--d:0.55s"><polygon points="806,337 819,344.5 819,359.5 806,367 793,359.5 793,344.5" class="o-agent-q" /><circle cx="806" cy="352" r="3.2" class="o-agent-q-dot" /></g><g class="a-pop" style="--d:0.61s"><polygon points="1012,286 1024.1,293 1024.1,307 1012,314 999.9,307 999.9,293" class="o-agent-q" /><circle cx="1012" cy="300" r="3.2" class="o-agent-q-dot" /></g><g class="a-pop" style="--d:0.6699999999999999s"><polygon points="1066,345 1075.5,350.5 1075.5,361.5 1066,367 1056.5,361.5 1056.5,350.5" class="o-agent-q" /><circle cx="1066" cy="356" r="3.2" class="o-agent-q-dot" /></g><text x="876" y="206" class="t-big mid a-fade" style="--d:0.35s;--t:0.6s">Everything else</text></g>
+</svg>
           </figure>
-          <p class="statement">We haven’t even begun to scratch the surface.</p>
+          <span class="fragment f1"></span>
+          <div class="st s1"><p class="statement a-fade" style="--d:0.5s">We haven’t even begun to scratch the surface.</p></div>
         </div>
       </section>
 
@@ -1236,39 +1383,26 @@
         data-notes="Build the comedic tension (03:15). Deliver slowly: what happens if you seamlessly interleave agents, humans, and code with proper controls and guardrails, and unleash it on... pause... wait for it... then click to Slide 6."
       >
         <div class="z-main">
-          <figure class="fig is-compact">
-            <svg viewBox="0 0 1080 162" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Agents, humans, and code interleaved inside a guardrail boundary">
-              <!-- Guardrail boundary -->
-              <rect x="2" y="14" width="632" height="134" fill="none" stroke="var(--rule)" stroke-width="1.3" stroke-dasharray="5 4" />
-              <text x="656" y="87" fill="var(--ink-3)" font-size="16">Controls and guardrails</text>
-
-              <!-- Interleaving arcs -->
-              <path d="M106 81 C172 30, 252 30, 318 81 C384 132, 464 132, 530 81" fill="none" stroke="var(--data-2)" stroke-width="1.6" />
-              <path d="M106 81 C172 132, 252 132, 318 81 C384 30, 464 30, 530 81" fill="none" stroke="var(--data-3)" stroke-width="1.6" />
-
-              <!-- Three peer nodes -->
-              <circle cx="106" cy="81" r="42" fill="var(--paper)" stroke="var(--data-2)" stroke-width="1.8" />
-              <text x="106" y="87" text-anchor="middle" fill="var(--data-2)" font-size="16.5" font-weight="560">Agents</text>
-
-              <circle cx="318" cy="81" r="42" fill="var(--paper)" stroke="var(--data-3)" stroke-width="1.8" />
-              <text x="318" y="87" text-anchor="middle" fill="var(--data-3)" font-size="16.5" font-weight="560">Humans</text>
-
-              <circle cx="530" cy="81" r="42" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8" />
-              <text x="530" y="87" text-anchor="middle" fill="var(--ink)" font-size="16.5" font-weight="560">Code</text>
-            </svg>
+          <figure class="fig is-band">
+            <svg viewBox="0 0 1100 214" preserveAspectRatio="xMinYMid meet" role="img" aria-label="One route inside a boundary of controls and guardrails interleaves agents, a policy gate, code, humans, an approval gate, and more code and agents, under budget and loop-limit rails. On click the route leaves the boundary.">
+<g class="fragment f1"></g>
+<g class="s0"><text x="0" y="18" class="t-gloss t-2 a-fade" style="--d:0s">Controls and guardrails</text><rect x="0" y="32" width="780" height="172" class="o-zone-k a-fade" style="--d:0s;--t:0.4s" /><line x1="24" y1="60" x2="756" y2="60" class="l-rule" /><line x1="24" y1="60" x2="300" y2="60" class="l-ink a-draw" pathLength="1" style="--d:0.3s;--t:0.9s" /><line x1="756" y1="53" x2="756" y2="67" class="l-ink" /><text x="746" y="52" class="t-note end a-fade" style="--d:0.2s">Budget</text><line x1="24" y1="184" x2="756" y2="184" class="l-rule" /><line x1="24" y1="184" x2="222" y2="184" class="l-ink a-draw" pathLength="1" style="--d:0.3s;--t:0.7s" /><line x1="756" y1="177" x2="756" y2="191" class="l-ink" /><text x="746" y="176" class="t-note end a-fade" style="--d:0.2s">Loop limit</text><path d="M24,112 L760,112" class="l-route a-draw" pathLength="1" style="--d:0.2s;--t:1.3s" /><g class="x1"><path d="M760,112 L751,107.4 M760,112 L751,116.6" class="l-route" /></g><g class="a-pop" style="--d:0.28s"><polygon points="72,88 92.8,100 92.8,124 72,136 51.2,124 51.2,100" class="o-agent" /><circle cx="72" cy="112" r="4.1" class="o-agent-dot" /></g><text x="72" y="160" class="t-note mid a-fade" style="--d:0.28s">Agents</text><rect x="163" y="86" width="10" height="52" class="o-gate a-pop" style="--d:0.45s" /><text x="168" y="160" class="t-note mid a-fade" style="--d:0.45s">Policy</text><g class="a-pop" style="--d:0.58s"><rect x="240" y="92" width="54" height="40" class="o-box-k" /><line x1="250.8" y1="104.8" x2="283.2" y2="104.8" class="o-code-line" /><line x1="250.8" y1="112.8" x2="273.5" y2="112.8" class="o-code-line" /><line x1="250.8" y1="120.8" x2="265.9" y2="120.8" class="o-code-line" /></g><text x="267" y="160" class="t-note mid a-fade" style="--d:0.58s">Code</text><g class="a-pop" style="--d:0.79s"><polygon points="360,88 380.8,100 380.8,124 360,136 339.2,124 339.2,100" class="o-agent-o" /><circle cx="360" cy="112" r="4.1" class="o-agent-o-dot" /></g><g class="a-pop" style="--d:0.95s"><path d="M429.1,134.2 C429.1,114.7 462.9,114.7 462.9,134.2 Z" class="o-person" /><circle cx="446" cy="104.3" r="9.8" class="o-person" /></g><text x="446" y="160" class="t-note mid a-fade" style="--d:0.95s">Humans</text><rect x="513" y="86" width="10" height="52" class="o-gate a-pop" style="--d:1.07s" /><text x="518" y="160" class="t-note mid a-fade" style="--d:1.07s">Approval</text><g class="a-pop" style="--d:1.19s"><rect x="584" y="92" width="54" height="40" class="o-box-k" /><line x1="594.8" y1="104.8" x2="627.2" y2="104.8" class="o-code-line" /><line x1="594.8" y1="112.8" x2="617.5" y2="112.8" class="o-code-line" /><line x1="594.8" y1="120.8" x2="609.9" y2="120.8" class="o-code-line" /></g><g class="a-pop" style="--d:1.4s"><polygon points="704,88 724.8,100 724.8,124 704,136 683.2,124 683.2,100" class="o-agent" /><circle cx="704" cy="112" r="4.1" class="o-agent-dot" /></g></g>
+<g class="st s1"><path d="M760,112 L1090,112 L1081,116.6 M1090,112 L1081,107.4" class="l-route a-draw" pathLength="1" style="--d:0s;--t:0.7s" /></g>
+</svg>
           </figure>
           <p class="setup-body">
             A mad-scientist experiment: seamlessly interleave <strong>agents</strong>, <strong>humans</strong>, and
             <strong>code</strong>, with real controls and guardrails, and unleash it on…
           </p>
-          <p class="setup-wait">wait for it…</p>
+          <span class="fragment f1"></span>
+          <div class="st s1"><p class="setup-wait a-fade" style="--d:0.35s">wait for it…</p></div>
         </div>
       </section>
 
       <!-- Slide 6: The Reveal. Full-bleed RollerCoaster Tycoon park plate -->
       <section
         class="slide is-wide rct-reveal"
-        data-chrome="none"
+        data-hide-progress
         data-part="The Reveal"
         data-title="RollerCoaster Tycoon!"
         data-desc="Full-bleed RollerCoaster Tycoon park under the original 1999 logo, with three quirky facts."
@@ -1337,36 +1471,21 @@
       >
         <div class="z-main">
           <h2>A new primitive: Agent</h2>
-          <figure class="fig is-compact">
-            <svg viewBox="0 0 1100 106" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Platform primitives: Services, Workflows, Databases, Queues, and the new primitive Agents">
-              <defs>
-                <marker id="ah-s8-d2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse">
-                  <path d="M0 0.8 L7.5 4 L0 7.2 Z" fill="var(--data-2)" />
-                </marker>
-              </defs>
-              <g fill="none" stroke="var(--rule)" stroke-width="1.3">
-                <rect x="0" y="18" width="184" height="68" />
-                <rect x="208" y="18" width="184" height="68" />
-                <rect x="416" y="18" width="184" height="68" />
-                <rect x="624" y="18" width="184" height="68" />
-              </g>
-              <g fill="var(--ink-2)" font-size="21" text-anchor="middle">
-                <text x="92" y="59">Services</text>
-                <text x="300" y="59">Workflows</text>
-                <text x="508" y="59">Databases</text>
-                <text x="716" y="59">Queues</text>
-              </g>
-              <line x1="824" y1="52" x2="884" y2="52" stroke="var(--data-2)" stroke-width="1.6" marker-end="url(#ah-s8-d2)" />
-              <rect x="896" y="18" width="202" height="68" fill="none" stroke="var(--data-2)" stroke-width="2" />
-              <text x="997" y="59" text-anchor="middle" fill="var(--data-2)" font-size="23" font-weight="560">Agents</text>
-            </svg>
+          <figure class="fig is-band">
+            <svg viewBox="0 0 1100 236" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Services, workflows, databases, and queues sit on one platform bus beside an empty fifth slot. On click, Agent fills the fifth slot and a route branches from it to the two fronts below.">
+<g class="fragment f1"></g>
+<g class="s0"><g class="a-rise" style="--d:0.05s"><rect x="0" y="30" width="196" height="70" class="o-box" /><text x="98" y="72" class="t-h t-2 mid">Services</text><line x1="98" y1="100" x2="98" y2="140" class="l-hair" /></g><g class="a-rise" style="--d:0.13s"><rect x="226" y="30" width="196" height="70" class="o-box" /><text x="324" y="72" class="t-h t-2 mid">Workflows</text><line x1="324" y1="100" x2="324" y2="140" class="l-hair" /></g><g class="a-rise" style="--d:0.21000000000000002s"><rect x="452" y="30" width="196" height="70" class="o-box" /><text x="550" y="72" class="t-h t-2 mid">Databases</text><line x1="550" y1="100" x2="550" y2="140" class="l-hair" /></g><g class="a-rise" style="--d:0.29s"><rect x="678" y="30" width="196" height="70" class="o-box" /><text x="776" y="72" class="t-h t-2 mid">Queues</text><line x1="776" y1="100" x2="776" y2="140" class="l-hair" /></g><line x1="0" y1="140" x2="1100" y2="140" class="l-ink a-draw" pathLength="1" style="--d:0.3s;--t:0.6s" /><text x="0" y="164" class="t-note a-fade" style="--d:0.6s">Platform</text></g>
+<g class="x1"><rect x="904" y="30" width="196" height="70" class="o-slot" /><line x1="1002" y1="100" x2="1002" y2="140" class="l-slot" /></g>
+<g class="st s1"><rect x="904" y="30" width="196" height="70" class="o-box-a a-pop" style="--d:0s;--t:0.4s" /><g class="a-pop" style="--d:0.15s"><polygon points="946,47 961.6,56 961.6,74 946,83 930.4,74 930.4,56" class="o-agent" /><circle cx="946" cy="65" r="3.2" class="o-agent-dot" /></g><text x="976" y="72" class="t-h t-accent a-fade" style="--d:0.2s">Agent</text><path d="M1002,100 L1002,140" class="l-route a-draw" pathLength="1" style="--d:0.3s;--t:0.2s" /><path d="M1002,140 L1002,170 Q1002,180 992,180 L22,180 Q12,180 12,190 L12,226 L7.4,217 M12,226 L16.6,217" class="l-route a-draw" pathLength="1" style="--d:0.5s;--t:0.9s" /><path d="M992,180 L598,180 Q588,180 588,190 L588,226 L583.4,217 M588,226 L592.6,217" class="l-route a-draw" pathLength="1" style="--d:0.5s;--t:0.55s" /></g>
+</svg>
           </figure>
-          <div class="two-col">
-            <div>
+          <span class="fragment f1"></span>
+          <div class="two-col st s1">
+            <div class="a-rise" style="--d:0.85s">
               <h3 class="col-head">1. Rethink our platform building blocks</h3>
               <p class="col-copy">What has to exist underneath so you can take agents for granted at scale.</p>
             </div>
-            <div>
+            <div class="a-rise" style="--d:1s">
               <h3 class="col-head">2. Rethink the software we build</h3>
               <p class="col-copy">What becomes possible once summoning governed agents is cheap and reliable.</p>
             </div>
@@ -1384,72 +1503,14 @@
       >
         <div class="z-main">
           <h2>What breaks across orders of magnitude</h2>
-          <figure class="fig is-tall">
-            <svg viewBox="0 0 1100 416" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Failure threshold chart showing where compute, authority, human attention, and harness assumptions break from 1 to 1,000,000 agents">
-              <text class="num" x="240" y="30" text-anchor="middle" fill="var(--ink-2)" font-size="22" font-weight="560">1</text>
-              <text class="num" x="480" y="30" text-anchor="middle" fill="var(--ink-2)" font-size="22" font-weight="560">100</text>
-              <text class="num" x="735" y="30" text-anchor="middle" fill="var(--ink)" font-size="22" font-weight="560">10,000</text>
-              <text class="num" x="990" y="30" text-anchor="middle" fill="var(--ink)" font-size="22" font-weight="560">1,000,000</text>
-
-              <g stroke="var(--rule)" stroke-width="1" stroke-dasharray="2 4">
-                <line x1="240" y1="48" x2="240" y2="394" />
-                <line x1="480" y1="48" x2="480" y2="394" />
-                <line x1="735" y1="48" x2="735" y2="394" />
-                <line x1="990" y1="48" x2="990" y2="394" />
-              </g>
-
-              <text x="0" y="106" fill="var(--ink)" font-size="21" font-weight="560">Compute</text>
-              <line x1="240" y1="100" x2="735" y2="100" stroke="var(--ink-3)" stroke-width="1.5" />
-              <line x1="735" y1="100" x2="990" y2="100" stroke="var(--alert)" stroke-width="2" />
-              <circle cx="240" cy="100" r="5.5" fill="var(--paper)" stroke="var(--ink-2)" stroke-width="1.6" />
-              <circle cx="480" cy="100" r="5.5" fill="var(--paper)" stroke="var(--ink-2)" stroke-width="1.6" />
-              <circle cx="735" cy="100" r="10" fill="var(--paper)" />
-              <path d="M729 94 l12 12 m0 -12 l-12 12" stroke="var(--alert)" stroke-width="2.3" fill="none" />
-              <circle cx="990" cy="100" r="5.5" fill="var(--alert)" />
-              <text x="240" y="132" text-anchor="middle" fill="var(--ink-2)" font-size="16">One laptop</text>
-              <text x="480" y="132" text-anchor="middle" fill="var(--ink-2)" font-size="16">Idle pods</text>
-              <text x="735" y="132" text-anchor="middle" fill="var(--alert)" font-size="16" font-weight="560">Lateral blast radius</text>
-              <text x="990" y="132" text-anchor="middle" fill="var(--alert)" font-size="16">Stateless pods fail</text>
-
-              <text x="0" y="196" fill="var(--ink)" font-size="21" font-weight="560">Authority</text>
-              <line x1="240" y1="190" x2="480" y2="190" stroke="var(--ink-3)" stroke-width="1.5" />
-              <line x1="480" y1="190" x2="990" y2="190" stroke="var(--alert)" stroke-width="2" />
-              <circle cx="240" cy="190" r="5.5" fill="var(--paper)" stroke="var(--ink-2)" stroke-width="1.6" />
-              <circle cx="480" cy="190" r="10" fill="var(--paper)" />
-              <path d="M474 184 l12 12 m0 -12 l-12 12" stroke="var(--alert)" stroke-width="2.3" fill="none" />
-              <circle cx="735" cy="190" r="5.5" fill="var(--alert)" />
-              <circle cx="990" cy="190" r="5.5" fill="var(--alert)" />
-              <text x="240" y="222" text-anchor="middle" fill="var(--ink-2)" font-size="16">Your token</text>
-              <text x="480" y="222" text-anchor="middle" fill="var(--alert)" font-size="16" font-weight="560">Cross-task leak</text>
-              <text x="735" y="222" text-anchor="middle" fill="var(--alert)" font-size="16">Multi-week consent</text>
-              <text x="990" y="222" text-anchor="middle" fill="var(--alert)" font-size="16">Ambient keys fatal</text>
-
-              <text x="0" y="286" fill="var(--ink)" font-size="21" font-weight="560">Attention</text>
-              <line x1="240" y1="280" x2="735" y2="280" stroke="var(--ink-3)" stroke-width="1.5" />
-              <line x1="735" y1="280" x2="990" y2="280" stroke="var(--alert)" stroke-width="2" />
-              <circle cx="240" cy="280" r="5.5" fill="var(--paper)" stroke="var(--ink-2)" stroke-width="1.6" />
-              <circle cx="480" cy="280" r="5.5" fill="var(--paper)" stroke="var(--ink-2)" stroke-width="1.6" />
-              <circle cx="735" cy="280" r="10" fill="var(--paper)" />
-              <path d="M729 274 l12 12 m0 -12 l-12 12" stroke="var(--alert)" stroke-width="2.3" fill="none" />
-              <circle cx="990" cy="280" r="5.5" fill="var(--alert)" />
-              <text x="240" y="312" text-anchor="middle" fill="var(--ink-2)" font-size="16">Watch live</text>
-              <text x="480" y="312" text-anchor="middle" fill="var(--ink-2)" font-size="16">Review queue</text>
-              <text x="735" y="312" text-anchor="middle" fill="var(--alert)" font-size="16" font-weight="560">Rubber-stamp LGTM</text>
-              <text x="990" y="312" text-anchor="middle" fill="var(--alert)" font-size="16">Humans cannot read</text>
-
-              <text x="0" y="376" fill="var(--ink)" font-size="21" font-weight="560">Harness</text>
-              <line x1="240" y1="370" x2="480" y2="370" stroke="var(--ink-3)" stroke-width="1.5" />
-              <line x1="480" y1="370" x2="990" y2="370" stroke="var(--alert)" stroke-width="2" />
-              <circle cx="240" cy="370" r="5.5" fill="var(--paper)" stroke="var(--ink-2)" stroke-width="1.6" />
-              <circle cx="480" cy="370" r="10" fill="var(--paper)" />
-              <path d="M474 364 l12 12 m0 -12 l-12 12" stroke="var(--alert)" stroke-width="2.3" fill="none" />
-              <circle cx="735" cy="370" r="5.5" fill="var(--alert)" />
-              <circle cx="990" cy="370" r="5.5" fill="var(--alert)" />
-              <text x="240" y="402" text-anchor="middle" fill="var(--ink-2)" font-size="16">Hand-tuned</text>
-              <text x="480" y="402" text-anchor="middle" fill="var(--alert)" font-size="16" font-weight="560">Prompt sprawl</text>
-              <text x="735" y="402" text-anchor="middle" fill="var(--alert)" font-size="16">Model eats glue</text>
-              <text x="990" y="402" text-anchor="middle" fill="var(--alert)" font-size="16">Dead weight</text>
-            </svg>
+          <figure class="fig is-stage">
+            <svg viewBox="0 0 1100 432" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Four rails, compute, authority, attention, and harness, cross four scales: 1, 100, 10,000, and 1,000,000 agents. Each click adds one scale. At 100, authority breaks with a cross-task leak and the harness breaks with prompt sprawl. At 10,000, compute breaks with a lateral blast radius and attention breaks with rubber-stamp LGTM. At 1,000,000 every rail is broken.">
+<g class="fragment f1"></g><g class="fragment f2"></g><g class="fragment f3"></g>
+<g class="s0"><text x="0" y="113" class="t-h a-fade" style="--d:0.05s">Compute</text><text x="0" y="205" class="t-h a-fade" style="--d:0.13s">Authority</text><text x="0" y="297" class="t-h a-fade" style="--d:0.21000000000000002s">Attention</text><text x="0" y="389" class="t-h a-fade" style="--d:0.29s">Harness</text><text x="300" y="34" class="t-num mid t-2 a-fade" style="--d:0s">1</text><line x1="300" y1="52" x2="300" y2="420" class="l-guide a-fade" style="--d:0s" /><circle cx="300" cy="106" r="6.5" class="o-node a-pop" style="--d:0.1s" /><text x="300" y="138" class="t-gloss t-2 mid a-fade" style="--d:0.15000000000000002s">One laptop</text><circle cx="300" cy="198" r="6.5" class="o-node a-pop" style="--d:0.18s" /><text x="300" y="230" class="t-gloss t-2 mid a-fade" style="--d:0.22999999999999998s">Your token</text><circle cx="300" cy="290" r="6.5" class="o-node a-pop" style="--d:0.26s" /><text x="300" y="322" class="t-gloss t-2 mid a-fade" style="--d:0.31s">Watch live</text><circle cx="300" cy="382" r="6.5" class="o-node a-pop" style="--d:0.33999999999999997s" /><text x="300" y="414" class="t-gloss t-2 mid a-fade" style="--d:0.38999999999999996s">Hand-tuned</text></g>
+<g class="st s1"><text x="535" y="34" class="t-num mid t-2 a-fade" style="--d:0s">100</text><line x1="535" y1="52" x2="535" y2="420" class="l-guide a-fade" style="--d:0s" /><line x1="308.5" y1="106" x2="526.5" y2="106" class="l-ink2 a-draw" pathLength="1" style="--d:0.15s;--t:0.45s" /><circle cx="535" cy="106" r="6.5" class="o-node a-pop" style="--d:0.55s" /><text x="535" y="138" class="t-gloss t-2 mid a-fade" style="--d:0.6000000000000001s">Idle pods</text><line x1="308.5" y1="198" x2="522" y2="198" class="l-ink2 a-draw" pathLength="1" style="--d:0.27s;--t:0.45s" /><g class="a-pop" style="--d:0.67s"><circle cx="535" cy="198" r="11" class="o-no" /><path d="M530.8,193.8 L539.2,202.2 M539.2,193.8 L530.8,202.2" class="o-no-mark" /></g><text x="535" y="230" class="t-gloss t-alert t-strong mid a-fade" style="--d:0.7200000000000001s">Cross-task leak</text><line x1="308.5" y1="290" x2="526.5" y2="290" class="l-ink2 a-draw" pathLength="1" style="--d:0.39s;--t:0.45s" /><circle cx="535" cy="290" r="6.5" class="o-node a-pop" style="--d:0.79s" /><text x="535" y="322" class="t-gloss t-2 mid a-fade" style="--d:0.8400000000000001s">Review queue</text><line x1="308.5" y1="382" x2="522" y2="382" class="l-ink2 a-draw" pathLength="1" style="--d:0.51s;--t:0.45s" /><g class="a-pop" style="--d:0.91s"><circle cx="535" cy="382" r="11" class="o-no" /><path d="M530.8,377.8 L539.2,386.2 M539.2,377.8 L530.8,386.2" class="o-no-mark" /></g><text x="535" y="414" class="t-gloss t-alert t-strong mid a-fade" style="--d:0.9600000000000001s">Prompt sprawl</text></g>
+<g class="st s2"><text x="780" y="34" class="t-num mid a-fade" style="--d:0s">10,000</text><line x1="780" y1="52" x2="780" y2="420" class="l-guide a-fade" style="--d:0s" /><line x1="543.5" y1="106" x2="767" y2="106" class="l-ink2 a-draw" pathLength="1" style="--d:0.15s;--t:0.45s" /><g class="a-pop" style="--d:0.55s"><circle cx="780" cy="106" r="11" class="o-no" /><path d="M775.8,101.8 L784.2,110.2 M784.2,101.8 L775.8,110.2" class="o-no-mark" /></g><text x="780" y="138" class="t-gloss t-alert t-strong mid a-fade" style="--d:0.6000000000000001s">Lateral blast radius</text><line x1="548" y1="198" x2="771.5" y2="198" class="l-break a-draw" pathLength="1" style="--d:0.27s;--t:0.45s" /><circle cx="780" cy="198" r="6" class="o-node-x a-pop" style="--d:0.67s" /><text x="780" y="230" class="t-gloss t-alert mid a-fade" style="--d:0.7200000000000001s">Multi-week consent</text><line x1="543.5" y1="290" x2="767" y2="290" class="l-ink2 a-draw" pathLength="1" style="--d:0.39s;--t:0.45s" /><g class="a-pop" style="--d:0.79s"><circle cx="780" cy="290" r="11" class="o-no" /><path d="M775.8,285.8 L784.2,294.2 M784.2,285.8 L775.8,294.2" class="o-no-mark" /></g><text x="780" y="322" class="t-gloss t-alert t-strong mid a-fade" style="--d:0.8400000000000001s">Rubber-stamp LGTM</text><line x1="548" y1="382" x2="771.5" y2="382" class="l-break a-draw" pathLength="1" style="--d:0.51s;--t:0.45s" /><circle cx="780" cy="382" r="6" class="o-node-x a-pop" style="--d:0.91s" /><text x="780" y="414" class="t-gloss t-alert mid a-fade" style="--d:0.9600000000000001s">Model eats glue</text></g>
+<g class="st s3"><text x="1022" y="34" class="t-num mid a-fade" style="--d:0s">1,000,000</text><line x1="1022" y1="52" x2="1022" y2="420" class="l-guide a-fade" style="--d:0s" /><line x1="793" y1="106" x2="1013.5" y2="106" class="l-break a-draw" pathLength="1" style="--d:0.15s;--t:0.45s" /><circle cx="1022" cy="106" r="6" class="o-node-x a-pop" style="--d:0.55s" /><text x="1022" y="138" class="t-gloss t-alert mid a-fade" style="--d:0.6000000000000001s">Stateless pods fail</text><line x1="788.5" y1="198" x2="1013.5" y2="198" class="l-break a-draw" pathLength="1" style="--d:0.27s;--t:0.45s" /><circle cx="1022" cy="198" r="6" class="o-node-x a-pop" style="--d:0.67s" /><text x="1022" y="230" class="t-gloss t-alert mid a-fade" style="--d:0.7200000000000001s">Ambient keys fatal</text><line x1="793" y1="290" x2="1013.5" y2="290" class="l-break a-draw" pathLength="1" style="--d:0.39s;--t:0.45s" /><circle cx="1022" cy="290" r="6" class="o-node-x a-pop" style="--d:0.79s" /><text x="1022" y="322" class="t-gloss t-alert mid a-fade" style="--d:0.8400000000000001s">Humans cannot read</text><line x1="788.5" y1="382" x2="1013.5" y2="382" class="l-break a-draw" pathLength="1" style="--d:0.51s;--t:0.45s" /><circle cx="1022" cy="382" r="6" class="o-node-x a-pop" style="--d:0.91s" /><text x="1022" y="414" class="t-gloss t-alert mid a-fade" style="--d:0.9600000000000001s">Dead weight</text></g>
+</svg>
           </figure>
         </div>
       </section>
@@ -1464,55 +1525,10 @@
       >
         <div class="z-main">
           <h2>Five capabilities from the outside</h2>
-          <figure class="fig is-tall">
-            <svg viewBox="0 0 720 400" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Five platform capabilities surrounding a swappable dashed model and runtime core">
-              <rect
-                x="230"
-                y="148"
-                width="260"
-                height="96"
-                fill="none"
-                stroke="var(--ink-3)"
-                stroke-width="1.4"
-                stroke-dasharray="5 4"
-              />
-              <text x="360" y="191" text-anchor="middle" fill="var(--ink)" font-size="20" font-weight="560">
-                Model and runtime
-              </text>
-              <text x="360" y="218" text-anchor="middle" fill="var(--ink-3)" font-size="15">
-                Swappable
-              </text>
-
-              <g stroke-width="1.4" fill="none">
-                <line x1="128" y1="88" x2="256" y2="148" stroke="var(--data-2)" />
-                <line x1="592" y1="88" x2="464" y2="148" stroke="var(--data-3)" />
-                <line x1="128" y1="306" x2="256" y2="244" stroke="var(--data-4)" />
-                <line x1="360" y1="306" x2="360" y2="244" stroke="var(--ink)" />
-                <line x1="592" y1="306" x2="464" y2="244" stroke="var(--data-5)" />
-              </g>
-              <g fill="var(--paper)" stroke-width="1.5">
-                <circle cx="256" cy="148" r="3.5" stroke="var(--data-2)" />
-                <circle cx="464" cy="148" r="3.5" stroke="var(--data-3)" />
-                <circle cx="256" cy="244" r="3.5" stroke="var(--data-4)" />
-                <circle cx="360" cy="244" r="3.5" stroke="var(--ink)" />
-                <circle cx="464" cy="244" r="3.5" stroke="var(--data-5)" />
-              </g>
-
-              <text x="8" y="46" fill="var(--data-2)" font-size="22" font-weight="560">Intent</text>
-              <text x="8" y="72" fill="var(--ink-2)" font-size="15.5">Outcome and cost cap</text>
-
-              <text x="712" y="46" text-anchor="end" fill="var(--data-3)" font-size="22" font-weight="560">Verification</text>
-              <text x="712" y="72" text-anchor="end" fill="var(--ink-2)" font-size="15.5">Evidence and accountability</text>
-
-              <text x="8" y="340" fill="var(--data-4)" font-size="22" font-weight="560">Attention</text>
-              <text x="8" y="366" fill="var(--ink-2)" font-size="15.5">Escalate uncertainty only</text>
-
-              <text x="360" y="340" text-anchor="middle" fill="var(--ink)" font-size="22" font-weight="560">Control</text>
-              <text x="360" y="366" text-anchor="middle" fill="var(--ink-2)" font-size="15.5">Steer, pause, revoke</text>
-
-              <text x="712" y="340" text-anchor="end" fill="var(--data-5)" font-size="22" font-weight="560">State</text>
-              <text x="712" y="366" text-anchor="end" fill="var(--ink-2)" font-size="15.5">System of record</text>
-            </svg>
+          <figure class="fig is-stage">
+            <svg viewBox="0 0 740 410" preserveAspectRatio="xMinYMid meet" role="img" aria-label="A platform boundary carries five capabilities as ports: intent, verification, attention, control, and state. Each wires inward to a dashed, swappable model and runtime core that holds the agent.">
+<g class="s0"><rect x="40" y="104" width="660" height="210" class="o-zone-k a-draw" pathLength="1" style="--d:0s;--t:0.9s" /><g class="a-fade" style="--d:0.3s;--t:0.4s"><rect x="226" y="166" width="288" height="86" class="o-zone-qd" /></g><g class="a-pop" style="--d:0.45s"><polygon points="268,187 287.1,198 287.1,220 268,231 248.9,220 248.9,198" class="o-agent" /><circle cx="268" cy="209" r="3.7" class="o-agent-dot" /></g><text x="302" y="204" class="t-name a-fade" style="--d:0.5s">Model and runtime</text><text x="302" y="229" class="t-note a-fade" style="--d:0.55s">Swappable</text><path d="M130,111 L242,166" class="l-wire a-draw" pathLength="1" style="--d:0.75s;--t:0.35s" /><path d="M610,111 L498,166" class="l-wire a-draw" pathLength="1" style="--d:0.83s;--t:0.35s" /><path d="M130,307 L242,252" class="l-wire a-draw" pathLength="1" style="--d:0.91s;--t:0.35s" /><path d="M370,307 L370,252" class="l-wire a-draw" pathLength="1" style="--d:0.99s;--t:0.35s" /><path d="M610,307 L498,252" class="l-wire a-draw" pathLength="1" style="--d:1.07s;--t:0.35s" /><g><rect x="123" y="97" width="14" height="14" class="o-port a-pop" style="--d:0.6s" /><g class="a-rise" style="--d:0.65s"><line x1="130" y1="94" x2="130" y2="80" class="l-hair" /><text x="130" y="44" class="t-h mid">Intent</text><text x="130" y="70" class="t-gloss mid">Outcome and cost cap</text></g></g><g><rect x="603" y="97" width="14" height="14" class="o-port a-pop" style="--d:0.7s" /><g class="a-rise" style="--d:0.75s"><line x1="610" y1="94" x2="610" y2="80" class="l-hair" /><text x="610" y="44" class="t-h mid">Verification</text><text x="610" y="70" class="t-gloss mid">Evidence and accountability</text></g></g><g><rect x="123" y="307" width="14" height="14" class="o-port a-pop" style="--d:0.8s" /><g class="a-rise" style="--d:0.8500000000000001s"><line x1="130" y1="324" x2="130" y2="338" class="l-hair" /><text x="130" y="362" class="t-h mid">Attention</text><text x="130" y="388" class="t-gloss mid">Escalate uncertainty only</text></g></g><g><rect x="363" y="307" width="14" height="14" class="o-port a-pop" style="--d:0.9s" /><g class="a-rise" style="--d:0.9500000000000001s"><line x1="370" y1="324" x2="370" y2="338" class="l-hair" /><text x="370" y="362" class="t-h mid">Control</text><text x="370" y="388" class="t-gloss mid">Steer, pause, revoke</text></g></g><g><rect x="603" y="307" width="14" height="14" class="o-port a-pop" style="--d:1s" /><g class="a-rise" style="--d:1.05s"><line x1="610" y1="324" x2="610" y2="338" class="l-hair" /><text x="610" y="362" class="t-h mid">State</text><text x="610" y="388" class="t-gloss mid">System of record</text></g></g></g>
+</svg>
           </figure>
         </div>
         <aside class="z-margin">
@@ -1532,36 +1548,12 @@
       >
         <div class="z-main">
           <h2>Five primitives: evaluate or own</h2>
-          <figure class="fig is-tall">
-            <svg viewBox="0 0 1100 404" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Five platform primitives split between evaluating managed runtimes and owning gateways, ontologies, processes, and memory">
-              <text x="0" y="54" fill="var(--data-3)" font-size="22" font-weight="560">Agent runtimes</text>
-              <text x="260" y="54" fill="var(--ink-2)" font-size="18">Harness, ephemeral sandboxes, event log</text>
-
-              <path d="M786 24 L800 24 L800 76 L786 76" fill="none" stroke="var(--data-3)" stroke-width="1.6" />
-              <text x="822" y="47" fill="var(--data-3)" font-size="19.5" font-weight="560">Evaluate and swap</text>
-              <text x="822" y="72" fill="var(--ink-3)" font-size="14.5">Claude Managed Agents, OpenAI Agents API</text>
-
-              <line x1="0" y1="108" x2="774" y2="108" stroke="var(--ink-3)" stroke-width="1.2" stroke-dasharray="5 4" />
-
-              <text x="0" y="160" fill="var(--ink)" font-size="22" font-weight="560">Meshes and gateways</text>
-              <text x="260" y="160" fill="var(--ink-2)" font-size="18">Vault proxy, task-scoped auth, kill switches</text>
-              <line x1="0" y1="194" x2="774" y2="194" stroke="var(--rule)" stroke-width="1" />
-
-              <text x="0" y="232" fill="var(--ink)" font-size="22" font-weight="560">Ontologies</text>
-              <text x="260" y="232" fill="var(--ink-2)" font-size="18">Domain entities, legal transitions, data bounds</text>
-              <line x1="0" y1="266" x2="774" y2="266" stroke="var(--rule)" stroke-width="1" />
-
-              <text x="0" y="304" fill="var(--ink)" font-size="22" font-weight="560">Processes</text>
-              <text x="260" y="304" fill="var(--ink-2)" font-size="18">Durable goals, safe commits, reconciliation</text>
-              <line x1="0" y1="338" x2="774" y2="338" stroke="var(--rule)" stroke-width="1" />
-
-              <text x="0" y="376" fill="var(--ink)" font-size="22" font-weight="560">Memory</text>
-              <text x="260" y="376" fill="var(--ink-2)" font-size="18">Scoped context, verified code skills</text>
-
-              <path d="M786 138 L800 138 L800 388 L786 388" fill="none" stroke="var(--data-2)" stroke-width="1.8" />
-              <text x="822" y="256" fill="var(--data-2)" font-size="20" font-weight="560">Own in your platform</text>
-              <text x="822" y="284" fill="var(--ink-2)" font-size="16">Outlives every model release</text>
-            </svg>
+          <figure class="fig is-stage">
+            <svg viewBox="0 0 1100 404" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Five stacked platform layers. On click, the agent runtime layer is marked evaluate and swap, with Claude Managed Agents and OpenAI Agents API as examples, and the four layers below, meshes and gateways, ontologies, processes, and memory, sit inside a heavy boundary marked own in your platform.">
+<g class="fragment f1"></g>
+<g class="st s1"><rect x="0" y="10" width="844" height="82" class="o-zone a-fade" style="--d:0s;--t:0.4s" /><rect x="0" y="112" width="844" height="292" class="o-zone-k a-fade" style="--d:0.15s;--t:0.4s" /><line x1="844" y1="51" x2="870" y2="51" class="l-hair a-draw" pathLength="1" style="--d:0.35s;--t:0.2s" /><text x="884" y="46" class="t-name a-fade" style="--d:0.4s">Evaluate and swap</text><text x="884" y="70" class="t-note a-fade" style="--d:0.45s">Claude Managed Agents,</text><text x="884" y="89" class="t-note a-fade" style="--d:0.45s">OpenAI Agents API</text><line x1="844" y1="258" x2="870" y2="258" class="l-hair a-draw" pathLength="1" style="--d:0.5s;--t:0.2s" /><text x="884" y="253" class="t-name a-fade" style="--d:0.55s">Own in your platform</text><text x="884" y="279" class="t-gloss a-fade" style="--d:0.6s">Outlives every model release</text></g>
+<g class="s0"><g class="a-rise" style="--d:0.05s"><rect x="14" y="22" width="816" height="58" class="o-layer" /><text x="36" y="58" class="t-h">Agent runtimes</text><text x="290" y="58" class="t-line t-2">Harness, ephemeral sandboxes, event log</text></g><g class="a-rise" style="--d:0.2s"><rect x="14" y="124" width="816" height="58" class="o-layer" /><text x="36" y="160" class="t-h">Meshes and gateways</text><text x="290" y="160" class="t-line t-2">Vault proxy, task-scoped auth, kill switches</text></g><g class="a-rise" style="--d:0.30000000000000004s"><rect x="14" y="194" width="816" height="58" class="o-layer" /><text x="36" y="230" class="t-h">Ontologies</text><text x="290" y="230" class="t-line t-2">Domain entities, legal transitions, data bounds</text></g><g class="a-rise" style="--d:0.4s"><rect x="14" y="264" width="816" height="58" class="o-layer" /><text x="36" y="300" class="t-h">Processes</text><text x="290" y="300" class="t-line t-2">Durable goals, safe commits, reconciliation</text></g><g class="a-rise" style="--d:0.5s"><rect x="14" y="334" width="816" height="58" class="o-layer" /><text x="36" y="370" class="t-h">Memory</text><text x="290" y="370" class="t-line t-2">Scoped context, verified code skills</text></g></g>
+</svg>
           </figure>
         </div>
       </section>
@@ -1576,50 +1568,13 @@
       >
         <div class="z-main">
           <h2>Split the brain from the hands</h2>
-          <figure class="fig is-constrained">
-            <svg viewBox="0 0 1100 326" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Trust boundary diagram separating trusted harness and external kill switch from an untrusted ephemeral sandbox via an egress proxy and vault">
-              <defs>
-                <marker id="ah-b-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse">
-                  <path d="M0 0.8 L7.5 4 L0 7.2 Z" fill="var(--ink-2)" />
-                </marker>
-                <marker id="ah-b-d2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse">
-                  <path d="M0 0.8 L7.5 4 L0 7.2 Z" fill="var(--data-2)" />
-                </marker>
-              </defs>
-
-              <text x="0" y="24" fill="var(--ink-3)" font-size="15.5">Trusted control plane</text>
-              <text x="720" y="24" fill="var(--ink-3)" font-size="15.5">Untrusted execution</text>
-
-              <line x1="510" y1="8" x2="510" y2="318" stroke="var(--data-2)" stroke-width="1.8" stroke-dasharray="6 4" />
-
-              <rect x="0" y="54" width="268" height="86" fill="none" stroke="var(--ink)" stroke-width="1.5" />
-              <text x="134" y="92" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="560">Harness and log</text>
-              <text x="134" y="118" text-anchor="middle" fill="var(--ink-2)" font-size="14.5">Stateless loop, durable events</text>
-
-              <rect x="0" y="204" width="268" height="86" fill="none" stroke="var(--data-2)" stroke-width="1.5" />
-              <text x="134" y="242" text-anchor="middle" fill="var(--data-2)" font-size="19" font-weight="560">Kill switch and trace</text>
-              <text x="134" y="268" text-anchor="middle" fill="var(--ink-2)" font-size="14.5">Outside sandbox reach</text>
-
-              <rect x="388" y="106" width="244" height="122" fill="var(--paper)" stroke="var(--data-2)" stroke-width="1.8" />
-              <text x="510" y="146" text-anchor="middle" fill="var(--data-2)" font-size="19.5" font-weight="560">Proxy and vault</text>
-              <text x="510" y="176" text-anchor="middle" fill="var(--ink-2)" font-size="15">Injects scoped creds</text>
-              <text x="510" y="202" text-anchor="middle" fill="var(--ink-2)" font-size="15">Default-deny egress</text>
-
-              <rect x="720" y="54" width="320" height="124" fill="none" stroke="var(--ink-3)" stroke-width="1.5" stroke-dasharray="4 4" />
-              <text x="880" y="92" text-anchor="middle" fill="var(--ink)" font-size="19.5" font-weight="560">Ephemeral sandbox</text>
-              <text x="880" y="118" text-anchor="middle" fill="var(--ink-2)" font-size="15">Untrusted code and input</text>
-              <path d="M808 145 l10 10 m0 -10 l-10 10" stroke="var(--alert)" stroke-width="2" fill="none" />
-              <text x="828" y="155" fill="var(--alert)" font-size="15.5" font-weight="560">No secrets inside</text>
-
-              <rect x="720" y="226" width="320" height="64" fill="none" stroke="var(--rule)" stroke-width="1.3" />
-              <text x="880" y="264" text-anchor="middle" fill="var(--ink-2)" font-size="17.5">External tools and APIs</text>
-
-              <path d="M268 97 L382 142" fill="none" stroke="var(--ink-2)" stroke-width="1.5" marker-end="url(#ah-b-ink)" />
-              <path d="M632 142 L714 106" fill="none" stroke="var(--ink-2)" stroke-width="1.5" marker-end="url(#ah-b-ink)" />
-              <path d="M720 142 L638 176" fill="none" stroke="var(--data-2)" stroke-width="1.5" marker-end="url(#ah-b-d2)" />
-              <path d="M632 198 L714 252" fill="none" stroke="var(--data-2)" stroke-width="1.5" marker-end="url(#ah-b-d2)" />
-              <path d="M268 247 L382 198" fill="none" stroke="var(--data-2)" stroke-width="1.5" marker-end="url(#ah-b-d2)" />
-            </svg>
+          <figure class="fig is-stage">
+            <svg viewBox="0 -6 1100 366" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Trusted control plane on the left holds the kill switch and trace, and the harness with its session log. A proxy and vault sits on the trust boundary, injecting scoped credentials and denying egress by default. On the right, untrusted ephemeral sandboxes hold no secrets and reach external tools only through the proxy. First click: one sandbox is hit by prompt injection. Second click: the kill switch stops it from outside, a fresh sandbox takes its place, and the harness and log are untouched.">
+<g class="fragment f1"></g><g class="fragment f2"></g>
+<g class="s0"><rect x="0" y="30" width="400" height="310" class="o-zone-s a-fade" style="--d:0s;--t:0.4s" /><text x="0" y="18" class="t-name t-2 a-fade" style="--d:0s">Trusted control plane</text><g class="a-rise" style="--d:0.1s"><rect x="24" y="48" width="352" height="70" class="o-box-a" /><text x="44" y="78" class="t-name t-accent">Kill switch and trace</text><text x="44" y="102" class="t-gloss">Outside sandbox reach</text></g><text x="24" y="172" class="t-name a-fade" style="--d:0.2s">Harness and log</text><text x="24" y="196" class="t-gloss a-fade" style="--d:0.25s">Stateless loop, durable events</text><g class="a-pop" style="--d:0.3s"><polygon points="60,234 84.2,248 84.2,276 60,290 35.8,276 35.8,248" class="o-agent" /><circle cx="60" cy="262" r="4.8" class="o-agent-dot" /></g><line x1="88" y1="262" x2="104" y2="262" class="l-wire" /><g class="a-fade" style="--d:0.35s;--t:0.4s"><rect x="104" y="242" width="272" height="40" class="o-log" /><rect x="111" y="249" width="27.9" height="26" class="o-cell-f" /><rect x="143.9" y="249" width="27.9" height="26" class="o-cell-f" /><rect x="176.8" y="249" width="27.9" height="26" class="o-cell-f" /><rect x="209.6" y="249" width="27.9" height="26" class="o-cell-f" /><rect x="242.5" y="249" width="27.9" height="26" class="o-cell-f" /><rect x="275.4" y="249" width="27.9" height="26" class="o-cell-f" /><rect x="308.3" y="249" width="27.9" height="26" class="o-cell" /><rect x="341.1" y="249" width="27.9" height="26" class="o-cell" /><line x1="305.8" y1="238" x2="305.8" y2="286" class="o-cursor" /><path d="M301.3,231 h9 l-4.5,5.5 z" class="o-cursor-k" /></g><line x1="510" y1="8" x2="510" y2="356" class="l-wall a-fade" style="--d:0.4s;--t:0.4s" /><g class="a-pop" style="--d:0.5s;--t:0.4s"><rect x="424" y="206" width="172" height="112" class="o-box-k" /><text x="510" y="238" class="t-name mid">Proxy and vault</text><text x="510" y="264" class="t-gloss mid">Injects scoped creds</text><text x="510" y="288" class="t-gloss mid">Default-deny egress</text></g><path d="M376,262 L418,262 L409,266.6 M418,262 L409,257.4" class="l-route-q a-draw" pathLength="1" style="--d:0.6s;--t:0.2s" /><rect x="620" y="30" width="480" height="310" class="o-zone a-fade" style="--d:0.55s;--t:0.4s" /><text x="620" y="18" class="t-name t-2 a-fade" style="--d:0.55s">Untrusted execution</text><path d="M596,236 L626,236 Q636,236 636,226 L636,180 Q636,170 646,170 L1005,170" class="l-wire a-draw" pathLength="1" style="--d:0.75s;--t:0.5s" /><line x1="713" y1="170" x2="713" y2="142" class="l-wire" /><line x1="859" y1="170" x2="859" y2="142" class="l-wire" /><g class="a-rise" style="--d:0.7s"><rect x="648" y="72" width="130" height="70" class="o-sandbox" /><line x1="664" y1="96" x2="740" y2="96" class="o-code-line" /><line x1="664" y1="108" x2="726" y2="108" class="o-code-line" /><line x1="664" y1="120" x2="712" y2="120" class="o-code-line" /></g><g class="x1"><g><rect x="794" y="72" width="130" height="70" class="o-sandbox" /><line x1="810" y1="96" x2="886" y2="96" class="o-code-line" /><line x1="810" y1="108" x2="872" y2="108" class="o-code-line" /><line x1="810" y1="120" x2="858" y2="120" class="o-code-line" /></g></g><rect x="940" y="72" width="130" height="70" class="o-cell-e a-fade" style="--d:0.8s" /><text x="648" y="206" class="t-name a-fade" style="--d:0.85s">Ephemeral sandboxes</text><text x="648" y="230" class="t-gloss a-fade" style="--d:0.9s">Untrusted code and input</text><g class="a-pop" style="--d:0.95s"><circle cx="656" cy="255" r="8" class="o-no" /><path d="M653,252 L659,258 M659,252 L653,258" class="o-no-mark" /></g><text x="672" y="260" class="t-gloss t-alert a-fade" style="--d:0.95s">No secrets inside</text><path d="M596,296 L844,296 L835,300.6 M844,296 L835,291.4" class="l-route-q a-draw" pathLength="1" style="--d:1s;--t:0.35s" /><g class="a-fade" style="--d:1.05s"><rect x="850" y="266" width="228" height="60" class="o-box" /><text x="964" y="301" class="t-gloss mid">External tools and APIs</text></g></g>
+<g class="st s1"><g class="d2"><rect x="794" y="72" width="130" height="70" class="o-box-x a-fade" style="--d:0s;--t:0.3s" /><line x1="810" y1="96" x2="886" y2="96" class="o-code-line-x" /><line x1="810" y1="108" x2="872" y2="108" class="o-code-line-x" /></g><text x="859" y="128" class="t-note t-alert t-strong mid a-fade" style="--d:0.15s">Prompt injection</text></g>
+<g class="st s2"><path d="M376,70 C430,70 452,54 500,54 L849,54 Q859,54 859,64 L859,70 L854.4,61 M859,70 L863.6,61" class="l-route a-draw" pathLength="1" style="--d:0s;--t:0.7s" /><g class="a-pop" style="--d:0.65s"><circle cx="924" cy="72" r="9" class="o-no" /><path d="M920.6,68.6 L927.4,75.4 M927.4,68.6 L920.6,75.4" class="o-no-mark" /></g><line x1="1005" y1="170" x2="1005" y2="142" class="l-wire a-draw" pathLength="1" style="--d:0.75s;--t:0.2s" /><g class="a-pop" style="--d:0.85s"><rect x="940" y="72" width="130" height="70" class="o-sandbox-a" /><line x1="956" y1="96" x2="1032" y2="96" class="o-code-line" /><line x1="956" y1="108" x2="1018" y2="108" class="o-code-line" /><line x1="956" y1="120" x2="1004" y2="120" class="o-code-line" /></g><text x="1005" y="62" class="t-note t-accent mid a-fade" style="--d:0.95s">Fresh sandbox</text></g>
+</svg>
           </figure>
           <p class="statement">A kill switch inside the sandbox is not a kill switch.</p>
         </div>
@@ -1635,42 +1590,12 @@
       >
         <div class="z-main">
           <h2>Delete what the model outgrew</h2>
-          <figure class="fig is-tall">
-            <svg viewBox="0 0 700 390" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Horizontal bar chart comparing added cost from prompt crutches (+23%, +55%, +89%) against savings from verified code (-41% latency, -65% model cost)">
-              <text x="0" y="24" fill="var(--alert)" font-size="16.5" font-weight="560">Added cost from prompt crutches</text>
-
-              <line x1="224" y1="42" x2="224" y2="184" stroke="var(--ink-3)" stroke-width="1.2" />
-
-              <text x="208" y="74" text-anchor="end" fill="var(--ink-2)" font-size="17">Verification ritual</text>
-              <rect x="224" y="58" width="92" height="20" fill="var(--alert)" />
-              <text class="num" x="328" y="74" fill="var(--alert)" font-size="17" font-weight="560">+23%</text>
-
-              <text x="208" y="120" text-anchor="end" fill="var(--ink-2)" font-size="17">Forced specialist</text>
-              <rect x="224" y="104" width="220" height="20" fill="var(--alert)" />
-              <text class="num" x="456" y="120" fill="var(--alert)" font-size="17" font-weight="560">+55%</text>
-
-              <text x="208" y="166" text-anchor="end" fill="var(--ink-2)" font-size="17">Per-call reviewer</text>
-              <rect x="224" y="150" width="356" height="20" fill="var(--alert)" />
-              <text class="num" x="592" y="166" fill="var(--alert)" font-size="17" font-weight="560">+89%</text>
-
-              <line x1="0" y1="210" x2="680" y2="210" stroke="var(--rule)" stroke-width="1" />
-
-              <text x="0" y="244" fill="var(--data-2)" font-size="16.5" font-weight="560">Savings from verified code</text>
-
-              <line x1="224" y1="262" x2="224" y2="352" stroke="var(--ink-3)" stroke-width="1.2" />
-
-              <text x="208" y="294" text-anchor="end" fill="var(--ink-2)" font-size="17">Median latency</text>
-              <rect x="224" y="278" width="164" height="20" fill="var(--data-2)" />
-              <text class="num" x="400" y="294" fill="var(--data-2)" font-size="17" font-weight="560">-41%</text>
-
-              <text x="208" y="340" text-anchor="end" fill="var(--ink-2)" font-size="17">Median model cost</text>
-              <rect x="224" y="324" width="260" height="20" fill="var(--data-2)" />
-              <text class="num" x="496" y="340" fill="var(--data-2)" font-size="17" font-weight="560">-65%</text>
-
-              <text x="0" y="382" fill="var(--ink-3)" font-size="13.5">
-                Top: Anthropic support-desk benchmark. Bottom: Ramp accepted-site test bed.
-              </text>
-            </svg>
+          <figure class="fig is-stage">
+            <svg viewBox="0 0 740 392" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Horizontal bars. Added cost from prompt crutches on the Anthropic support-desk benchmark: verification ritual plus 23 percent, forced specialist plus 55 percent, per-call reviewer plus 89 percent. On click, savings from verified code on the Ramp accepted-site test bed: median latency minus 41 percent, median model cost minus 65 percent.">
+<g class="fragment f1"></g>
+<g class="s0"><text x="0" y="22" class="t-name t-alert a-fade" style="--d:0s">Added cost from prompt crutches</text><line x1="224" y1="40" x2="224" y2="182" class="l-hair a-fade" style="--d:0.05s" /><g><text x="208" y="74" class="t-line t-2 end a-fade" style="--d:0.15s">Verification ritual</text><rect x="224" y="57" width="92" height="22" class="o-bar-x a-grow-x" style="--d:0.15s;--t:0.6s" /><text x="328" y="74" class="t-name num t-alert a-fade" style="--d:0.6s">+23%</text></g><g><text x="208" y="120" class="t-line t-2 end a-fade" style="--d:0.3s">Forced specialist</text><rect x="224" y="103" width="220" height="22" class="o-bar-x a-grow-x" style="--d:0.3s;--t:0.6s" /><text x="456" y="120" class="t-name num t-alert a-fade" style="--d:0.75s">+55%</text></g><g><text x="208" y="166" class="t-line t-2 end a-fade" style="--d:0.45s">Per-call reviewer</text><rect x="224" y="149" width="356" height="22" class="o-bar-x a-grow-x" style="--d:0.45s;--t:0.6s" /><text x="592" y="166" class="t-name num t-alert a-fade" style="--d:0.9s">+89%</text></g><line x1="0" y1="206" x2="720" y2="206" class="l-rule a-fade" style="--d:0.6s" /><text x="0" y="384" class="t-note a-fade" style="--d:0.7s">Top: Anthropic support-desk benchmark. Bottom: Ramp accepted-site test bed.</text></g>
+<g class="st s1"><text x="0" y="240" class="t-name t-accent a-fade" style="--d:0s">Savings from verified code</text><line x1="224" y1="258" x2="224" y2="352" class="l-hair a-fade" style="--d:0.05s" /><g><text x="208" y="290" class="t-line t-2 end a-fade" style="--d:0.15s">Median latency</text><rect x="224" y="273" width="164" height="22" class="o-bar-a a-grow-x" style="--d:0.15s;--t:0.6s" /><text x="400" y="290" class="t-name num t-accent a-fade" style="--d:0.6s">-41%</text></g><g><text x="208" y="336" class="t-line t-2 end a-fade" style="--d:0.3s">Median model cost</text><rect x="224" y="319" width="260" height="22" class="o-bar-a a-grow-x" style="--d:0.3s;--t:0.6s" /><text x="496" y="336" class="t-name num t-accent a-fade" style="--d:0.75s">-65%</text></g></g>
+</svg>
           </figure>
         </div>
         <aside class="z-margin">
@@ -1689,6 +1614,14 @@
       >
         <div class="z-main">
           <h2>When agents are taken for granted</h2>
+          <figure class="fig is-band">
+            <svg viewBox="0 0 1100 196" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Left: a person fills a form that calls code and a database, with a chat sidebar bolted on beside the code. Right, on click: a person sets a goal; agents and code work in a shared domain world, return receipts, and route only a quiet inbox back to the person.">
+<g class="fragment f1"></g>
+<g class="s0 d1"><g class="a-pop" style="--d:0.05s"><path d="M9.1,92.2 C9.1,72.7 42.9,72.7 42.9,92.2 Z" class="o-person" /><circle cx="26" cy="62.3" r="9.8" class="o-person" /></g><path d="M50,70 L92,70 L83,74.6 M92,70 L83,65.4" class="l-ink2 a-draw" pathLength="1" style="--d:0.15s;--t:0.2s" /><rect x="98" y="48" width="96" height="44" class="o-box a-fade" style="--d:0.2s" /><path d="M194,70 L236,70 L227,74.6 M236,70 L227,65.4" class="l-ink2 a-draw" pathLength="1" style="--d:0.3s;--t:0.2s" /><rect x="242" y="48" width="96" height="44" class="o-box a-fade" style="--d:0.35s" /><path d="M338,70 L380,70 L371,74.6 M380,70 L371,65.4" class="l-ink2 a-draw" pathLength="1" style="--d:0.45s;--t:0.2s" /><rect x="386" y="48" width="108" height="44" class="o-box a-fade" style="--d:0.5s" /><path d="M290,128 L290,92" class="l-link a-fade" style="--d:0.65s" /><rect x="242" y="128" width="252" height="40" class="o-slot a-fade" style="--d:0.6s" /><g class="a-pop" style="--d:0.65s"><polygon points="264,137 273.5,142.5 273.5,153.5 264,159 254.5,153.5 254.5,142.5" class="o-agent-q" /><circle cx="264" cy="148" r="3.2" class="o-agent-q-dot" /></g></g>
+<g class="s0"><text x="146" y="76" class="t-gloss mid a-fade" style="--d:0.2s">Form</text><text x="290" y="76" class="t-gloss mid a-fade" style="--d:0.35s">Code</text><text x="440" y="76" class="t-gloss mid a-fade" style="--d:0.5s">Database</text><text x="284" y="153" class="t-gloss a-fade" style="--d:0.65s">Chat sidebar</text></g>
+<g class="st s1"><g class="a-pop" style="--d:0s"><path d="M597.1,92.2 C597.1,72.7 630.9,72.7 630.9,92.2 Z" class="o-person" /><circle cx="614" cy="62.3" r="9.8" class="o-person" /></g><path d="M638,70 L676,70 L667,74.6 M676,70 L667,65.4" class="l-route a-draw" pathLength="1" style="--d:0.1s;--t:0.2s" /><text x="657" y="56" class="t-edge mid a-fade" style="--d:0.15s">Goal</text><rect x="682" y="30" width="250" height="100" class="o-zone-k a-fade" style="--d:0.2s;--t:0.4s" /><text x="698" y="52" class="t-note a-fade" style="--d:0.3s">Shared domain world</text><path d="M754,95 L776,95" class="l-edge a-draw" pathLength="1" style="--d:0.55s;--t:0.2s" /><path d="M820,95 L838,95" class="l-edge a-draw" pathLength="1" style="--d:0.6s;--t:0.2s" /><g class="a-pop" style="--d:0.35s"><polygon points="738,79 751.9,87 751.9,103 738,111 724.1,103 724.1,87" class="o-agent" /><circle cx="738" cy="95" r="3.2" class="o-agent-dot" /></g><g class="a-pop" style="--d:0.42s"><polygon points="792,79 805.9,87 805.9,103 792,111 778.1,103 778.1,87" class="o-agent-o" /><circle cx="792" cy="95" r="3.2" class="o-agent-o-dot" /></g><g class="a-pop" style="--d:0.5s"><rect x="842" y="76" width="46" height="38" class="o-box-k" /><line x1="851.2" y1="88.2" x2="878.8" y2="88.2" class="o-code-line" /><line x1="851.2" y1="95.8" x2="870.5" y2="95.8" class="o-code-line" /><line x1="851.2" y1="103.4" x2="864.1" y2="103.4" class="o-code-line" /></g><path d="M932,80 L958,80 L949,84.6 M958,80 L949,75.4" class="l-route a-draw" pathLength="1" style="--d:0.65s;--t:0.2s" /><g class="a-pop" style="--d:0.8s"><path d="M964,58 L986,58 L996,68 L996,100 L964,100 Z" class="o-doc" /><path d="M986,58 L986,68 L996,68" class="o-doc-fold" /><line x1="971" y1="79" x2="988" y2="79" class="o-code-line" /><line x1="971" y1="87.4" x2="982" y2="87.4" class="o-code-line" /></g><text x="980" y="124" class="t-note mid a-fade" style="--d:0.85s">Receipts</text><path d="M1000,79 L1032,79 Q1042,79 1042,89 L1042,164 Q1042,174 1032,174 L624,174 Q614,174 614,164 L614,100 L618.6,109 M614,100 L609.4,109" class="l-route-q a-draw" pathLength="1" style="--d:0.95s;--t:0.7s" /><text x="828" y="179" class="t-edge mid halo a-fade" style="--d:1.4s">Quiet inbox</text></g>
+</svg>
+          </figure>
           <div class="two-col">
             <div>
               <h3 class="col-head is-muted">Old software with AI bolted on</h3>
@@ -1699,14 +1632,17 @@
                 <li>Agents replacing deterministic logic</li>
               </ul>
             </div>
-            <div>
-              <h3 class="col-head">Software composed of agents</h3>
-              <ul class="ledger-list is-primary">
-                <li>Shared domain world and live listeners</li>
-                <li>Artifacts and receipts over raw sessions</li>
-                <li>Quiet inbox for irreducible trade-offs</li>
-                <li>Dynamic edge hardening back into code</li>
-              </ul>
+            <span class="fragment f1"></span>
+            <div class="st s1">
+              <div class="a-rise" style="--d:0.4s">
+                <h3 class="col-head">Software composed of agents</h3>
+                <ul class="ledger-list is-primary">
+                  <li>Shared domain world and live listeners</li>
+                  <li>Artifacts and receipts over raw sessions</li>
+                  <li>Quiet inbox for irreducible trade-offs</li>
+                  <li>Dynamic edge hardening back into code</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
@@ -1720,22 +1656,22 @@
         data-desc="One firsthand failure and the three competing bets on the harness layer."
         data-notes="Act 5A (36:30). Share one firsthand platform failure and what changed. Present Martin Casado's three hypotheses honestly (Jul 2026) and explain why domain ontology, policy boundaries, verification verdicts, and product surfaces survive whichever runtime wins."
       >
-        <div class="z-main">
+        <div class="z-main s0">
           <h2>Where this breaks</h2>
-          <div class="placeholder-note">
+          <div class="placeholder-note a-fade" style="--d:0.1s">
             Firsthand case not yet chosen.
             <span>One real platform failure and what we deleted.</span>
           </div>
-          <h3 class="bet-head">Three bets on the harness <span>(Martin Casado)</span></h3>
+          <h3 class="bet-head a-fade" style="--d:0.3s">Three bets on the harness <span>(Martin Casado)</span></h3>
           <ul class="bet-list">
-            <li>Models absorb the harness.</li>
-            <li>Vertical stacks out-execute platforms.</li>
-            <li>Independent platforms hold the middle.</li>
+            <li class="a-fade" style="--d:0.4s">Models absorb the harness.</li>
+            <li class="a-fade" style="--d:0.5s">Vertical stacks out-execute platforms.</li>
+            <li class="a-fade" style="--d:0.6s">Independent platforms hold the middle.</li>
           </ul>
         </div>
-        <aside class="z-margin">
-          <p><strong>What survives all three bets.</strong></p>
-          <p>Your ontology, your policy boundary, and your verification verdicts.</p>
+        <aside class="z-margin s0">
+          <p class="a-fade" style="--d:0.8s"><strong>What survives all three bets.</strong></p>
+          <p class="a-fade" style="--d:0.9s">Your ontology, your policy boundary, and your verification verdicts.</p>
         </aside>
       </section>
 
@@ -1749,8 +1685,8 @@
       >
         <div class="z-main">
           <h2>What to demand on Monday</h2>
-          <div class="two-col">
-            <div>
+          <div class="two-col s0">
+            <div class="a-rise" style="--d:0.1s">
               <h3 class="col-head">Of your platform</h3>
               <ul class="ledger-list is-primary">
                 <li>Swappable runtimes, not custom team loops.</li>
@@ -1759,7 +1695,7 @@
                 <li>Quarterly deletion of prompt crutches.</li>
               </ul>
             </div>
-            <div>
+            <div class="a-rise" style="--d:0.3s">
               <h3 class="col-head">Of your products</h3>
               <ul class="ledger-list is-primary">
                 <li>Software composed of agents, not just built by them.</li>
@@ -1782,7 +1718,7 @@
         <header class="ov-bar">
           <p class="ov-where">
             <span class="ov-pos" id="ovPos">Slide 1 of 16.</span> <span id="ovTitle">Don’t Build Agents, Summon Them</span>
-            <span class="ov-keys">Arrow keys choose a slide and Enter opens it. <kbd>o</kbd> or <kbd>Escape</kbd> closes.</span>
+            <span class="ov-keys">Arrow keys choose a slide and Enter opens it. <kbd>r</kbd> replays a slide. <kbd>o</kbd> or <kbd>Escape</kbd> closes.</span>
           </p>
           <div class="ov-actions">
             <button type="button" class="word-btn" id="ovNotes" aria-pressed="false" aria-keyshortcuts="s">Notes<kbd>s</kbd></button>
@@ -1813,7 +1749,25 @@
         const ovFullWord = document.getElementById('ovFullWord')
         const ovClose = document.getElementById('ovClose')
 
+        // ?still shows every slide as its settled final frame, with every step in place.
+        const still = new URLSearchParams(location.search).has('still')
+        const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+
+        // Click steps: every .fragment.fN in a slide belongs to step N, so one step can mark
+        // layers in the figure and in the text at once.
+        const steps = slides.map((s) => {
+          const byStep = []
+          s.querySelectorAll('.fragment').forEach((el) => {
+            el.classList.forEach((c) => {
+              const m = /^f(\d+)$/.exec(c)
+              if (m) (byStep[Number(m[1]) - 1] ||= []).push(el)
+            })
+          })
+          return byStep
+        })
+
         let index = 0
+        let step = 0
 
         const segs = slides.map(() => {
           const el = document.createElement('span')
@@ -1839,7 +1793,7 @@
           label.append(num, s.dataset.part || s.dataset.title || '')
           btn.append(thumb, label)
           btn.addEventListener('click', () => {
-            go(i)
+            go(i, { atEnd: true })
             setOverview(false)
           })
           li.appendChild(btn)
@@ -1856,8 +1810,11 @@
             frame.setAttribute('aria-hidden', 'true')
             frame.inert = true
             const clone = s.cloneNode(true)
+            // A miniature is always the settled final frame: every step shown, no motion.
             clone.classList.remove('is-active')
+            clone.classList.add('is-settled')
             clone.removeAttribute('aria-hidden')
+            clone.querySelectorAll('.is-pending, .is-live').forEach((el) => el.classList.remove('is-pending', 'is-live'))
             // Keep ids unique: suffix each id in the clone and every url(#id) reference to it.
             clone.querySelectorAll('[id]').forEach((el) => {
               el.id = `${el.id}-ov`
@@ -1915,9 +1872,9 @@
           const cols = parseInt(getComputedStyle(overview).getPropertyValue('--ov-cols'), 10) || 4
           const at = items.indexOf(document.activeElement)
           const from = at === -1 ? index : at
-          const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[e.key]
+          const delta = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[e.key]
           let to = null
-          if (step !== undefined) to = from + step
+          if (delta !== undefined) to = from + delta
           else if (e.key === 'Home') to = 0
           else if (e.key === 'End') to = items.length - 1
           if (to === null) return
@@ -1949,12 +1906,29 @@
           else document.exitFullscreen?.().catch(() => {})
         }
 
-        function go(nextIndex, updateHash = true) {
-          index = Math.max(0, Math.min(slides.length - 1, nextIndex))
+        // cause: 'enter' (moved forward onto the slide, or replay), 'step' (a click revealed a step),
+        // 'unstep' (a step taken back), 'jump' (back, deep link, overview: the settled frame).
+        function render(cause) {
           slides.forEach((s, i) => {
             s.classList.toggle('is-active', i === index)
             s.setAttribute('aria-hidden', i === index ? 'false' : 'true')
           })
+          const cur = slides[index]
+          steps[index].forEach((els, k) => {
+            els.forEach((el) => {
+              el.classList.toggle('is-pending', k >= step)
+              el.classList.toggle('is-live', cause === 'step' && k === step - 1)
+            })
+          })
+          if (cause === 'enter' && !still && !reducedMotion.matches) {
+            // Restart entry motion: settle, force a style pass, unsettle.
+            cur.classList.add('is-settled')
+            void cur.offsetWidth
+            cur.classList.remove('is-settled')
+          } else {
+            // A step click also settles any entry still playing.
+            cur.classList.add('is-settled')
+          }
           segs.forEach((seg, i) => {
             seg.classList.toggle('is-done', i < index)
             seg.classList.toggle('is-current', i === index)
@@ -1964,23 +1938,46 @@
             if (i === index) btn.setAttribute('aria-current', 'true')
             else btn.removeAttribute('aria-current')
           })
-          const cur = slides[index]
-          progressTrack.hidden = cur.dataset.chrome === 'none'
+          progressTrack.hidden = 'hideProgress' in cur.dataset
           ovPos.textContent = `Slide ${index + 1} of ${slides.length}.`
           ovTitle.textContent = cur.dataset.title || ''
           notesText.textContent = cur.dataset.notes || ''
-          if (updateHash) {
-            history.replaceState(null, '', `#${index + 1}`)
+          const hash = `#${index + 1}`
+          if (location.hash !== hash) history.replaceState(null, '', hash)
+        }
+
+        function go(nextIndex, { atEnd = false, cause = 'jump' } = {}) {
+          index = Math.max(0, Math.min(slides.length - 1, nextIndex))
+          step = atEnd || still ? steps[index].length : 0
+          render(cause)
+        }
+
+        function next() {
+          if (!still && step < steps[index].length) {
+            step += 1
+            render('step')
+          } else if (index < slides.length - 1) {
+            go(index + 1, { cause: 'enter' })
           }
         }
 
-        function syncFromHash() {
-          const n = parseInt(location.hash.replace('#', ''), 10)
-          if (Number.isFinite(n) && n >= 1 && n <= slides.length) {
-            go(n - 1, false)
-          } else {
-            go(0, false)
+        function prev() {
+          if (!still && step > 0) {
+            step -= 1
+            render('unstep')
+          } else if (index > 0) {
+            go(index - 1, { atEnd: true })
           }
+        }
+
+        function replay() {
+          step = still ? steps[index].length : 0
+          render('enter')
+        }
+
+        function hashIndex() {
+          const n = parseInt(location.hash.replace('#', ''), 10)
+          return Number.isFinite(n) && n >= 1 && n <= slides.length ? n - 1 : -1
         }
 
         ovNotes.addEventListener('click', () => setNotes(notesDrawer.hidden))
@@ -2041,17 +2038,39 @@
           }
           if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') {
             e.preventDefault()
-            go(index + 1)
+            // Shift+ArrowRight skips the remaining steps and enters the next slide.
+            if (e.shiftKey && k === 'ArrowRight') {
+              if (index < slides.length - 1) go(index + 1, { cause: 'enter' })
+            } else {
+              next()
+            }
           } else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace') {
             e.preventDefault()
-            go(index - 1)
+            // Shift+ArrowLeft goes back a whole slide, settled.
+            if (e.shiftKey && k === 'ArrowLeft') {
+              if (index > 0) go(index - 1, { atEnd: true })
+            } else {
+              prev()
+            }
           } else if (k === 'Home') {
             e.preventDefault()
             go(0)
           } else if (k === 'End') {
             e.preventDefault()
-            go(slides.length - 1)
+            go(slides.length - 1, { atEnd: true })
+          } else if (k === 'r' || k === 'R') {
+            e.preventDefault()
+            replay()
           }
+        })
+
+        // Click the stage to advance; the left fifth goes back. Links and buttons keep their own clicks.
+        deck.addEventListener('click', (e) => {
+          if (overview.open) return
+          if (e.target.closest('a, button, input, select, textarea, summary, [contenteditable]')) return
+          if (String(window.getSelection?.() || '')) return
+          if (e.clientX < window.innerWidth * 0.2) prev()
+          else next()
         })
 
         let touchX = null
@@ -2068,16 +2087,22 @@
             if (touchX === null || e.changedTouches.length !== 1) return
             const dx = e.changedTouches[0].clientX - touchX
             touchX = null
-            if (Math.abs(dx) > 55) go(index + (dx < 0 ? 1 : -1))
+            if (Math.abs(dx) > 55) dx < 0 ? next() : prev()
           },
           { passive: true },
         )
 
-        window.addEventListener('hashchange', syncFromHash)
+        window.addEventListener('hashchange', () => {
+          const i = hashIndex()
+          if (i >= 0 && i !== index) go(i, { atEnd: true })
+        })
         try {
           if (localStorage.qcon26SlideTheme === 'dark') setTheme('dark')
         } catch {}
-        syncFromHash()
+        // A deep link lands on the settled final frame; a cold open enters Slide 1.
+        const start = hashIndex()
+        if (start >= 0) go(start, { atEnd: true })
+        else go(0, { cause: 'enter' })
       })()
     </script>
   </body>
