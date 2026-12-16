@@ -97,9 +97,8 @@
         --rule-head: 1px solid var(--rule-strong);
         --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
-        --frame-x: clamp(2rem, 5.5vw, 6.25rem);
-        --head-h: 48px;
-        --foot-h: 44px;
+        /* cq units resolve against the stage (.deck or an overview frame); outside one they fall back to the viewport. */
+        --frame-x: clamp(2rem, 5.5cqw, 6.25rem);
       }
 
       :root[data-theme='dark'] {
@@ -158,78 +157,7 @@
         line-height: 0;
       }
 
-      /* Printed-book running head and segmented 1px progress rule */
-      .running-head {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        z-index: 40;
-        background: var(--paper);
-      }
-
-      .rh-inner {
-        height: var(--head-h);
-        padding: 0 var(--frame-x);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1.5rem;
-        font-size: 0.9375rem;
-        line-height: 1.3;
-      }
-
-      .rh-brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.65rem;
-        color: var(--ink);
-        text-decoration: none;
-        background: none;
-        border: 0;
-        padding: 0;
-        font: inherit;
-        cursor: pointer;
-      }
-
-      .rh-mark {
-        width: 22px;
-        height: 22px;
-        flex: none;
-        display: block;
-      }
-
-      .rh-mark .msg-stroke {
-        stroke: var(--ink-3);
-        transition: stroke 140ms var(--ease);
-      }
-
-      .rh-mark .msg-end {
-        fill: var(--ink-3);
-        transition: fill 140ms var(--ease);
-      }
-
-      .rh-brand:hover .rh-mark .msg-stroke,
-      .rh-brand:focus-visible .rh-mark .msg-stroke {
-        stroke: var(--signal);
-      }
-
-      .rh-brand:hover .rh-mark .msg-end,
-      .rh-brand:focus-visible .rh-mark .msg-end {
-        fill: var(--signal);
-      }
-
-      .rh-right {
-        display: inline-flex;
-        align-items: baseline;
-        gap: 1.5rem;
-      }
-
-      .rh-part {
-        color: var(--ink);
-        font-weight: var(--w-strong);
-      }
-
+      /* Word buttons: underlined words; spruce only on hover, focus, or a pressed state */
       .word-btn {
         background: none;
         border: 0;
@@ -248,145 +176,258 @@
 
       .word-btn:hover,
       .word-btn:focus-visible,
-      .word-btn[aria-expanded='true'] {
+      .word-btn[aria-pressed='true'] {
         color: var(--signal);
         text-decoration-color: currentColor;
       }
 
-      .word-btn:disabled {
-        color: var(--ink-3);
-        text-decoration-color: transparent;
-        opacity: 0.45;
-        cursor: default;
-      }
-
       .word-btn:focus-visible,
-      .rh-brand:focus-visible,
-      .sheet-item:focus-visible {
+      .ov-item:focus-visible {
         outline: 1.5px solid var(--signal);
         outline-offset: 3px;
       }
 
-      .rh-track {
+      kbd {
+        font-size: 0.8em;
+        color: var(--ink-3);
+      }
+
+      /* An inline block keeps the word's underline off the key */
+      .word-btn kbd {
+        display: inline-block;
+        margin-left: 0.4em;
+      }
+
+      /* Progress hairline: every slide laid end to end along the top edge, 1px, no words */
+      .progress-track {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 30;
         display: flex;
         gap: 4px;
         height: 1px;
-        width: 100%;
+        pointer-events: none;
       }
 
-      .rh-seg {
+      .progress-track[hidden] {
+        display: none;
+      }
+
+      .progress-seg {
         flex: 1 1 0;
         background: var(--rule);
         transition: background-color 140ms var(--ease);
       }
 
-      .rh-seg.is-done {
+      .progress-seg.is-done {
         background: var(--ink-3);
       }
 
-      .rh-seg.is-current {
+      .progress-seg.is-current {
         background: var(--ink);
       }
 
-      /* Unfolding Index Sheet (4x4 balanced grid for 16 slides) */
-      .index-sheet {
+      /* Overview (o): every slide as a live 16:9 miniature, sized so all rows fit one screen */
+      .overview {
+        --ov-cols: 4;
+        --ov-rows: 4;
+        --ov-bar-h: 4.5rem;
+        --ov-label-h: 1.85rem;
+        --ov-pad-y: clamp(0.75rem, 2.4dvh, 1.75rem);
+        --ov-gap-x: clamp(1rem, 1.9vw, 2.25rem);
+        --ov-gap-y: clamp(0.5rem, 1.5dvh, 1.1rem);
         position: fixed;
-        top: calc(var(--head-h) + 1px);
-        left: 0;
-        right: 0;
-        z-index: 38;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
         background: var(--paper);
-        border-bottom: var(--hair);
-        padding: 1.4rem var(--frame-x) 1.75rem;
-        max-height: calc(100vh - var(--head-h) - 24px);
+        color: var(--ink);
+        overflow-x: hidden;
         overflow-y: auto;
       }
 
-      .index-sheet[hidden] {
-        display: none;
+      .overview::backdrop {
+        background: transparent;
       }
 
-      .sheet-grid {
-        list-style: none;
+      .ov-inner {
+        --ov-tile-h: calc(
+          (
+              100dvh - var(--ov-bar-h) - 2 * var(--ov-pad-y) - (var(--ov-rows) - 1) * var(--ov-gap-y) -
+                var(--ov-rows) * var(--ov-label-h) - 2px
+            ) / var(--ov-rows)
+        );
+        width: min(
+          100% - 2 * var(--frame-x),
+          var(--ov-cols) * var(--ov-tile-h) * 16 / 9 + (var(--ov-cols) - 1) * var(--ov-gap-x)
+        );
+        margin: 0 auto;
+        padding-bottom: var(--ov-pad-y);
+      }
+
+      .ov-bar {
+        height: var(--ov-bar-h);
+        margin-bottom: var(--ov-pad-y);
+        border-bottom: var(--hair);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem 2rem;
+        font-size: 0.9375rem;
+        line-height: 1.4;
+      }
+
+      .ov-where {
         margin: 0;
-        padding: 0;
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1rem 1.85rem;
-      }
-
-      .sheet-item {
-        display: block;
-        width: 100%;
-        text-align: left;
-        background: none;
-        border: 0;
-        border-top: 1px solid var(--rule);
-        padding: 0.55rem 0 0;
-        font: inherit;
-        color: var(--ink);
-        cursor: pointer;
-        transition:
-          color 140ms var(--ease),
-          border-color 140ms var(--ease);
-      }
-
-      .sheet-item.is-done {
-        border-top-color: var(--ink-3);
-      }
-
-      .sheet-item.is-current {
-        border-top-color: var(--ink);
-      }
-
-      .sheet-item:hover,
-      .sheet-item:focus-visible {
-        color: var(--signal);
-      }
-
-      .sheet-t {
-        display: block;
-        font-size: 0.94rem;
-        font-weight: var(--w-strong);
-        line-height: 1.28;
-      }
-
-      .sheet-d {
-        display: block;
-        margin-top: 0.2rem;
-        font-size: 0.83rem;
-        line-height: 1.36;
+        min-width: 0;
         color: var(--ink-2);
       }
 
-      .sheet-foot {
-        margin-top: 1.25rem;
-        padding-top: 0.8rem;
-        border-top: var(--hair);
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1.5rem;
+      .ov-pos {
+        color: var(--ink);
+        font-weight: var(--w-strong);
+        font-variant-numeric: lining-nums tabular-nums;
+      }
+
+      .ov-keys {
+        display: block;
+        margin-top: 0.15rem;
         font-size: 0.875rem;
         color: var(--ink-3);
       }
 
-      /* Slide stage: Asymmetric Two-Zone Monograph Spread */
+      .ov-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.5rem 1.6rem;
+      }
+
+      .ov-grid {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(var(--ov-cols), minmax(0, 1fr));
+        gap: var(--ov-gap-y) var(--ov-gap-x);
+      }
+
+      .ov-item {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: none;
+        font: inherit;
+        color: var(--ink-2);
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .ov-thumb {
+        position: relative;
+        display: block;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        background: var(--paper);
+        outline: 1px solid var(--rule);
+        transition: outline-color 140ms var(--ease);
+      }
+
+      /* A full-size virtual stage, scaled down; cq units inside resolve exactly as on the projector */
+      .ov-frame {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: var(--ov-fw, 1280px);
+        height: var(--ov-fh, 720px);
+        transform: scale(var(--ov-scale, 0.2));
+        transform-origin: 0 0;
+        container: stage / size;
+        pointer-events: none;
+      }
+
+      .ov-frame > .slide {
+        opacity: 1;
+        visibility: visible;
+        transition: none;
+      }
+
+      .ov-label {
+        display: block;
+        height: var(--ov-label-h);
+        padding-top: 0.5rem;
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        white-space: nowrap;
+        transition: color 140ms var(--ease);
+      }
+
+      .ov-num {
+        margin-right: 0.45em;
+        color: var(--ink-3);
+        font-variant-numeric: lining-nums tabular-nums;
+      }
+
+      .ov-item.is-current .ov-thumb {
+        outline: 1.5px solid var(--ink);
+      }
+
+      .ov-item.is-current .ov-label,
+      .ov-item.is-current .ov-num {
+        color: var(--ink);
+        font-weight: var(--w-strong);
+      }
+
+      /* The current slide keeps its ink border under the hand; the focus ring around the tile says where focus is. */
+      .ov-item:not(.is-current):hover .ov-thumb,
+      .ov-item:not(.is-current):focus-visible .ov-thumb {
+        outline-color: var(--signal);
+      }
+
+      .ov-item:hover .ov-label,
+      .ov-item:hover .ov-num,
+      .ov-item:focus-visible .ov-label,
+      .ov-item:focus-visible .ov-num {
+        color: var(--signal);
+      }
+
+      @media (max-width: 47.5em) {
+        .overview {
+          --ov-cols: 2;
+        }
+        .ov-inner {
+          width: calc(100% - 2 * var(--frame-x));
+        }
+        .ov-bar {
+          height: auto;
+          padding: 0.9rem 0;
+          flex-wrap: wrap;
+        }
+      }
+
+      /* Slide stage: the whole window, no running head or footer. Asymmetric two-zone spread inside. */
       .deck {
         position: fixed;
-        top: calc(var(--head-h) + 1px);
-        bottom: var(--foot-h);
-        left: 0;
-        right: 0;
+        inset: 0;
         overflow: hidden;
+        container: stage / size;
       }
 
       .slide {
         position: absolute;
         inset: 0;
-        padding: clamp(1.4rem, 3.8vh, 3.25rem) var(--frame-x) clamp(1.2rem, 2.8vh, 2.25rem);
+        padding: clamp(1.4rem, 3.8cqh, 3.25rem) var(--frame-x) clamp(1.2rem, 2.8cqh, 2.25rem);
         display: grid;
         grid-template-columns: minmax(0, 64fr) minmax(0, 26fr);
-        column-gap: clamp(2.5rem, 6vw, 6.25rem);
+        column-gap: clamp(2.5rem, 6cqw, 6.25rem);
         align-content: center;
         opacity: 0;
         pointer-events: none;
@@ -413,7 +454,7 @@
         min-width: 0;
         align-self: start;
         padding-top: 0.35rem;
-        font-size: clamp(0.95rem, 0.72rem + 0.52vw, 1.12rem);
+        font-size: clamp(0.95rem, 0.72rem + 0.52cqw, 1.12rem);
         line-height: 1.5;
         color: var(--ink-2);
       }
@@ -435,7 +476,7 @@
         margin-top: 1.4rem !important;
         padding-top: 0.9rem;
         border-top: var(--hair);
-        font-size: clamp(0.84rem, 0.72rem + 0.28vw, 0.96rem);
+        font-size: clamp(0.84rem, 0.72rem + 0.28cqw, 0.96rem);
         line-height: 1.48;
         color: var(--ink-3);
       }
@@ -443,18 +484,23 @@
       /* Display typography calibrated for projection */
       .slide h1 {
         margin: 0;
-        font-size: clamp(2.65rem, 1.7rem + 3.6vw, 5.1rem);
-        font-weight: 440;
-        line-height: 1.06;
-        letter-spacing: -0.02em;
+        font-size: clamp(3.4rem, 2rem + 5cqw, 9rem);
+        font-weight: 480;
+        line-height: 1.02;
+        letter-spacing: -0.024em;
         word-spacing: 0.05em;
         font-variant-numeric: lining-nums proportional-nums;
         text-wrap: balance;
       }
 
+      /* Title set in two lines, broken at the comma */
+      .h1-line {
+        display: block;
+      }
+
       .slide h2 {
-        margin: 0 0 clamp(0.9rem, 2.2vh, 1.7rem);
-        font-size: clamp(1.85rem, 1.2rem + 2.05vw, 3.15rem);
+        margin: 0 0 clamp(0.9rem, 2.2cqh, 1.7rem);
+        font-size: clamp(1.85rem, 1.2rem + 2.05cqw, 3.15rem);
         font-weight: var(--w-strong);
         line-height: 1.12;
         letter-spacing: -0.015em;
@@ -464,17 +510,18 @@
       }
 
       .dek {
-        margin: 1.15rem 0 0;
-        font-size: clamp(1.25rem, 0.95rem + 1.05vw, 1.9rem);
-        line-height: 1.36;
+        margin: clamp(1.1rem, 3.2cqh, 2.1rem) 0 0;
+        font-size: clamp(1.65rem, 1.1rem + 1.65cqw, 3.25rem);
+        line-height: 1.3;
+        letter-spacing: -0.006em;
         color: var(--ink-2);
-        max-width: 34ch;
-        text-wrap: pretty;
+        max-width: 32ch;
+        text-wrap: balance;
       }
 
       .statement {
-        margin: clamp(0.9rem, 2.2vh, 1.6rem) 0 0;
-        font-size: clamp(1.18rem, 0.92rem + 0.9vw, 1.65rem);
+        margin: clamp(0.9rem, 2.2cqh, 1.6rem) 0 0;
+        font-size: clamp(1.18rem, 0.92rem + 0.9cqw, 1.65rem);
         line-height: 1.38;
         color: var(--ink);
         max-width: 48ch;
@@ -482,15 +529,17 @@
       }
 
       .title-rule {
-        margin: 2.1rem 0 1.25rem;
+        margin: clamp(1.75rem, 5.5cqh, 3.5rem) 0 clamp(1.1rem, 3cqh, 1.9rem);
         border: 0;
         border-top: var(--hair);
-        max-width: 24rem;
+        width: clamp(16rem, 30cqw, 36rem);
+        max-width: 100%;
       }
 
       .title-meta {
-        font-size: clamp(1.05rem, 0.88rem + 0.45vw, 1.25rem);
-        line-height: 1.5;
+        margin: 0;
+        font-size: clamp(1.35rem, 1rem + 1cqw, 2.25rem);
+        line-height: 1.4;
         color: var(--ink-2);
       }
 
@@ -501,8 +550,8 @@
 
       /* Slide 5: Mad-scientist cliffhanger spread */
       .setup-body {
-        margin: clamp(1.1rem, 2.6vh, 1.9rem) 0 0;
-        font-size: clamp(1.5rem, 1.05rem + 1.5vw, 2.55rem);
+        margin: clamp(1.1rem, 2.6cqh, 1.9rem) 0 0;
+        font-size: clamp(1.5rem, 1.05rem + 1.5cqw, 2.55rem);
         font-weight: 440;
         line-height: 1.26;
         letter-spacing: -0.015em;
@@ -517,8 +566,8 @@
       }
 
       .setup-wait {
-        margin: clamp(1.2rem, 2.8vh, 2.1rem) 0 0;
-        font-size: clamp(1.3rem, 0.95rem + 1.1vw, 2rem);
+        margin: clamp(1.2rem, 2.8cqh, 2.1rem) 0 0;
+        font-size: clamp(1.3rem, 0.95rem + 1.1cqw, 2rem);
         color: var(--ink-3);
         font-style: italic;
       }
@@ -563,8 +612,9 @@
         z-index: 1;
         pointer-events: none;
         background:
-          radial-gradient(ellipse 46% 50% at 50% 43%, rgba(var(--rct-shade), 0.5), rgba(var(--rct-shade), 0.18) 62%, rgba(var(--rct-shade), 0) 100%),
-          linear-gradient(to top, rgba(var(--rct-shade), 0.88) 0%, rgba(var(--rct-shade), 0.55) 15%, rgba(var(--rct-shade), 0) 36%),
+          radial-gradient(ellipse 46% 50% at 50% 38%, rgba(var(--rct-shade), 0.5), rgba(var(--rct-shade), 0.18) 62%, rgba(var(--rct-shade), 0) 100%),
+          linear-gradient(to top, rgba(var(--rct-shade), 0.92) 0%, rgba(var(--rct-shade), 0.72) 18%, rgba(var(--rct-shade), 0) 46%),
+          radial-gradient(ellipse 34% 16% at 100% 0%, rgba(var(--rct-shade), 0.62), rgba(var(--rct-shade), 0) 100%),
           linear-gradient(to bottom, rgba(var(--rct-shade), 0.28) 0%, rgba(var(--rct-shade), 0) 14%);
       }
 
@@ -572,8 +622,8 @@
         position: absolute;
         z-index: 2;
         left: 50%;
-        top: 43%;
-        width: min(50cqw, 96cqh);
+        top: 38%;
+        width: min(46cqw, 88cqh);
         height: auto;
         display: block;
         translate: -50% -50%;
@@ -585,19 +635,14 @@
         z-index: 2;
         left: var(--frame-x);
         right: var(--frame-x);
-        bottom: clamp(1.1rem, 4.2cqh, 2.6rem);
+        bottom: clamp(1rem, 3.6cqh, 2.4rem);
         margin: 0;
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 1rem 2.5rem;
-        flex-wrap: wrap;
         color: var(--rct-on-photo-2);
       }
 
       .rct-line {
         margin: 0;
-        font-size: clamp(1.2rem, 0.8rem + 1.15vw, 2.05rem);
+        font-size: clamp(1.2rem, 0.8rem + 1.15cqw, 2.05rem);
         line-height: 1.25;
         letter-spacing: -0.005em;
         color: var(--rct-on-photo);
@@ -609,9 +654,36 @@
         color: #f0c35a;
       }
 
+      .rct-facts {
+        list-style: none;
+        margin: clamp(0.7rem, 2cqh, 1.2rem) 0 0;
+        padding: clamp(0.6rem, 1.6cqh, 1rem) 0 0;
+        border-top: 1px solid rgba(244, 249, 246, 0.3);
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.5rem clamp(1.5rem, 3cqw, 3.25rem);
+        font-size: clamp(0.9rem, 0.68rem + 0.48cqw, 1.2rem);
+        line-height: 1.38;
+        color: var(--rct-on-photo-2);
+      }
+
+      .rct-facts li {
+        margin: 0;
+        text-wrap: pretty;
+      }
+
+      .rct-facts em {
+        font-style: italic;
+        color: var(--rct-on-photo);
+      }
+
       .rct-credit {
+        position: absolute;
+        z-index: 2;
+        top: clamp(0.8rem, 2.4cqh, 1.4rem);
+        right: var(--frame-x);
         font-family: var(--font-serif);
-        font-size: clamp(0.84rem, 0.7rem + 0.28vw, 1rem);
+        font-size: clamp(0.82rem, 0.68rem + 0.26cqw, 0.98rem);
         line-height: 1.4;
         color: var(--rct-on-photo-2);
       }
@@ -620,7 +692,8 @@
         animation: rct-rise 820ms var(--ease) 120ms both;
       }
 
-      .rct-reveal.is-active .rct-caption {
+      .rct-reveal.is-active .rct-caption,
+      .rct-reveal.is-active .rct-credit {
         animation: rct-fade 600ms var(--ease) 640ms both;
       }
 
@@ -646,7 +719,8 @@
 
       @media (prefers-reduced-motion: reduce) {
         .rct-reveal.is-active .rct-logo,
-        .rct-reveal.is-active .rct-caption {
+        .rct-reveal.is-active .rct-caption,
+        .rct-reveal.is-active .rct-credit {
           animation: none;
         }
       }
@@ -659,8 +733,8 @@
       }
 
       .qr-stage {
-        width: clamp(270px, 44vh, 420px);
-        height: clamp(270px, 44vh, 420px);
+        width: clamp(270px, 44cqh, 420px);
+        height: clamp(270px, 44cqh, 420px);
         border: var(--hair);
         background: #f4f9f6;
         padding: 10px;
@@ -674,7 +748,7 @@
 
       .qr-url {
         margin-top: 1.15rem;
-        font-size: clamp(1.9rem, 1.25rem + 2vw, 3.1rem);
+        font-size: clamp(1.9rem, 1.25rem + 2cqw, 3.1rem);
         font-weight: var(--w-strong);
         line-height: 1.12;
         letter-spacing: -0.015em;
@@ -693,7 +767,7 @@
       .margin-cues li {
         padding: 0.8rem 0;
         border-top: var(--hair);
-        font-size: clamp(1.02rem, 0.82rem + 0.48vw, 1.24rem);
+        font-size: clamp(1.02rem, 0.82rem + 0.48cqw, 1.24rem);
         line-height: 1.42;
       }
 
@@ -720,15 +794,15 @@
       }
 
       .fig.is-compact svg {
-        max-height: clamp(120px, 22vh, 210px);
+        max-height: clamp(120px, 22cqh, 210px);
       }
 
       .fig.is-constrained svg {
-        max-height: clamp(290px, 52vh, 520px);
+        max-height: clamp(290px, 52cqh, 520px);
       }
 
       .fig.is-tall svg {
-        max-height: clamp(320px, 58vh, 580px);
+        max-height: clamp(320px, 58cqh, 580px);
       }
 
       .fig text {
@@ -741,17 +815,17 @@
 
       /* Two-column hairline spreads */
       .two-col {
-        margin-top: clamp(0.85rem, 2vh, 1.5rem);
+        margin-top: clamp(0.85rem, 2cqh, 1.5rem);
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: clamp(2.5rem, 5vw, 5rem);
+        gap: clamp(2.5rem, 5cqw, 5rem);
         border-top: var(--rule-head);
-        padding-top: clamp(1rem, 2.2vh, 1.5rem);
+        padding-top: clamp(1rem, 2.2cqh, 1.5rem);
       }
 
       .col-head {
         margin: 0 0 1rem;
-        font-size: clamp(1.18rem, 0.94rem + 0.65vw, 1.55rem);
+        font-size: clamp(1.18rem, 0.94rem + 0.65cqw, 1.55rem);
         font-weight: var(--w-strong);
         color: var(--ink);
       }
@@ -762,7 +836,7 @@
 
       .col-copy {
         margin: 0;
-        font-size: clamp(1.08rem, 0.86rem + 0.56vw, 1.38rem);
+        font-size: clamp(1.08rem, 0.86rem + 0.56cqw, 1.38rem);
         line-height: 1.44;
         color: var(--ink-2);
         max-width: 34ch;
@@ -777,7 +851,7 @@
       .ledger-list li {
         padding: 0.72rem 0;
         border-top: var(--hair);
-        font-size: clamp(1.06rem, 0.85rem + 0.56vw, 1.36rem);
+        font-size: clamp(1.06rem, 0.85rem + 0.56cqw, 1.36rem);
         line-height: 1.38;
         color: var(--ink-2);
       }
@@ -797,7 +871,7 @@
         border-top: var(--hair);
         border-bottom: var(--hair);
         color: var(--placeholder);
-        font-size: clamp(1.12rem, 0.9rem + 0.58vw, 1.42rem);
+        font-size: clamp(1.12rem, 0.9rem + 0.58cqw, 1.42rem);
         line-height: 1.42;
         margin: 0 0 1.75rem;
       }
@@ -806,12 +880,12 @@
         display: block;
         margin-top: 0.3rem;
         color: var(--ink-2);
-        font-size: clamp(0.98rem, 0.82rem + 0.42vw, 1.15rem);
+        font-size: clamp(0.98rem, 0.82rem + 0.42cqw, 1.15rem);
       }
 
       .bet-head {
         margin: 0 0 0.85rem;
-        font-size: clamp(1.08rem, 0.88rem + 0.5vw, 1.32rem);
+        font-size: clamp(1.08rem, 0.88rem + 0.5cqw, 1.32rem);
         font-weight: var(--w-strong);
         color: var(--ink);
       }
@@ -831,21 +905,21 @@
       .bet-list li {
         padding: 0.65rem 0;
         border-bottom: var(--hair);
-        font-size: clamp(1.05rem, 0.85rem + 0.52vw, 1.3rem);
+        font-size: clamp(1.05rem, 0.85rem + 0.52cqw, 1.3rem);
         line-height: 1.38;
         color: var(--ink-2);
       }
 
-      /* Presenter notes drawer (toggle with s) */
+      /* Presenter notes drawer (toggle with s), pinned to the bottom edge for rehearsal */
       .notes-drawer {
         position: fixed;
         left: 0;
         right: 0;
-        bottom: var(--foot-h);
+        bottom: 0;
         z-index: 35;
         background: var(--paper-2);
         border-top: var(--hair);
-        padding: 0.9rem var(--frame-x);
+        padding: 0.9rem var(--frame-x) 1rem;
         font-size: 0.95rem;
         line-height: 1.48;
         color: var(--ink-2);
@@ -860,53 +934,16 @@
         font-weight: var(--w-strong);
       }
 
-      /* Printed-book footer bar */
-      .deck-foot {
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        height: var(--foot-h);
-        z-index: 40;
-        padding: 0 var(--frame-x);
-        border-top: var(--hair);
-        background: var(--paper);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        font-size: 0.875rem;
-        color: var(--ink-3);
-      }
-
-      .foot-nav {
-        display: inline-flex;
-        align-items: center;
-        gap: 1.35rem;
-      }
-
-      .foot-pos {
-        font-variant-numeric: lining-nums tabular-nums;
-      }
-
-      @media (max-width: 1050px) {
-        .sheet-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-      }
-
-      @media (max-width: 900px) {
+      /* Narrow stages stack the two zones. A container query, so overview miniatures keep the projector layout. */
+      @container stage (max-width: 900px) {
         .slide {
           grid-template-columns: minmax(0, 1fr);
           align-content: start;
           overflow-y: auto;
           row-gap: 1.5rem;
         }
-        .two-col,
-        .sheet-grid {
+        .two-col {
           grid-template-columns: minmax(0, 1fr);
-        }
-        .rh-part {
-          display: none;
         }
       }
 
@@ -933,15 +970,16 @@
           overflow: visible;
           background: #f4f9f6;
         }
-        .running-head,
-        .deck-foot,
-        .index-sheet,
+        .progress-track,
+        .overview,
         .notes-drawer {
           display: none !important;
         }
+        /* No stage container in print: cq units fall back to the 16:9 page */
         .deck {
           position: static;
           overflow: visible;
+          container-type: normal;
         }
         .slide {
           position: relative;
@@ -955,69 +993,35 @@
           break-after: page;
         }
         .rct-reveal .rct-logo,
-        .rct-reveal .rct-caption {
+        .rct-reveal .rct-caption,
+        .rct-reveal .rct-credit {
           animation: none !important;
         }
       }
     </style>
   </head>
   <body>
-    <header class="running-head">
-      <div class="rh-inner">
-        <button type="button" class="rh-brand" id="goHome" aria-label="Return to title slide">
-          <svg class="rh-mark" viewBox="0 0 32 32" aria-hidden="true">
-            <g stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round">
-              <line x1="4" y1="10" x2="28" y2="10" />
-              <line x1="4" y1="22" x2="28" y2="22" />
-            </g>
-            <line class="msg-stroke" x1="11" y1="10" x2="20.5" y2="21" stroke-width="2.2" stroke-linecap="round" />
-            <circle cx="11" cy="10" r="3" fill="currentColor" />
-            <circle class="msg-end" cx="21.5" cy="22" r="3" />
-          </svg>
-          <span>Don’t Build Agents, Summon Them</span>
-        </button>
-        <div class="rh-right">
-          <span class="rh-part" id="rhPart">Opening</span>
-          <button type="button" class="word-btn" id="toggleSheet" aria-expanded="false" aria-controls="slideSheet">
-            Contents
-          </button>
-          <button type="button" class="word-btn" id="toggleNotes" aria-expanded="false" aria-controls="notesDrawer">
-            Notes
-          </button>
-          <button type="button" class="word-btn" id="toggleTheme">Dark</button>
-        </div>
-      </div>
-      <div class="rh-track" id="rhTrack" aria-hidden="true"></div>
-    </header>
-
-    <nav class="index-sheet" id="slideSheet" aria-label="Slide contents" hidden>
-      <ol class="sheet-grid" id="sheetGrid"></ol>
-      <div class="sheet-foot">
-        <span>Keyboard: arrow keys or space to step, <code>c</code> for contents, <code>s</code> for notes, <code>t</code> for theme, <code>f</code> for fullscreen.</span>
-      </div>
-    </nav>
+    <div class="progress-track" id="progressTrack" aria-hidden="true"></div>
 
     <main class="deck" id="deck" aria-live="polite">
-      <!-- Slide 1: Title Spread -->
+      <!-- Slide 1: Title Spread, full stage width, no chrome -->
       <section
-        class="slide is-active"
+        class="slide is-wide is-active"
+        data-chrome="none"
         data-part="Opening"
         data-title="Don’t Build Agents, Summon Them"
         data-desc="Capabilities and primitives of the new agent platform."
         data-notes="Start cold and crisp (00:00). Skip any 2025 callback; move straight into the shift from agents that build software to software composed of agents."
       >
         <div class="z-main">
-          <h1>Don’t Build Agents, Summon Them</h1>
+          <h1><span class="h1-line">Don’t Build Agents,</span> <span class="h1-line">Summon Them</span></h1>
           <p class="dek">Capabilities and primitives of the new agent platform.</p>
           <hr class="title-rule" />
-          <div class="title-meta">
+          <p class="title-meta">
             <strong>Aditya Kumarakrishnan</strong><br />
             Walmart Global Tech
-          </div>
+          </p>
         </div>
-        <aside class="z-margin">
-          <p><strong>QCon AI New York</strong><br />16 December 2026</p>
-        </aside>
       </section>
 
       <!-- Slide 2: The Hook -->
@@ -1261,27 +1265,33 @@
         </div>
       </section>
 
-      <!-- Slide 6: The Reveal. Full-bleed 1999 RollerCoaster Tycoon plate -->
+      <!-- Slide 6: The Reveal. Full-bleed RollerCoaster Tycoon park plate -->
       <section
         class="slide is-wide rct-reveal"
+        data-chrome="none"
         data-part="The Reveal"
         data-title="RollerCoaster Tycoon!"
-        data-desc="Full-bleed 1999 RollerCoaster Tycoon park under the original logo."
-        data-notes="Let the laugh land (03:45). Original 1999 RollerCoaster Tycoon: Chris Sawyer wrote it almost entirely in x86 assembly, and General Mills later shipped the full game free in cereal boxes. Now it is our live multi-agent testbed."
+        data-desc="Full-bleed RollerCoaster Tycoon park under the original 1999 logo, with three quirky facts."
+        data-notes="Let the laugh land (03:45). 1999: Chris Sawyer wrote it almost entirely in x86 assembly, and General Mills later shipped the full game free in cereal boxes. It started as Transport Tycoon 2 until Sawyer, touring real parks, got hooked on coasters. Rename a guest Chris Sawyer and he walks around photographing your park. In RCT2, players built a ghost train over 30,000 feet long; guests spent years of game time thinking I want to get off Mr. Bones' Wild Ride. Now it is our live multi-agent testbed."
       >
         <figure class="rct-plate">
           <img
             class="rct-park"
-            src="./img/rct1-park-1999.webp"
+            src="./img/rct-classic-park.webp"
             width="1920"
-            height="1080"
-            alt="Original 1999 RollerCoaster Tycoon gameplay: a wooden coaster, a yellow looping coaster, and crowds of guests"
+            height="966"
+            alt="RollerCoaster Tycoon park: forested hills, a lake with a pirate ship and fountains, and several coasters"
           />
           <img class="rct-logo" src="./img/rct1-logo.webp" width="1200" height="667" alt="RollerCoaster Tycoon" />
           <figcaption class="rct-caption">
             <p class="rct-line"><strong>1999.</strong> Written in 99% x86 assembly. Shipped free in cereal boxes.</p>
-            <span class="rct-credit">RollerCoaster Tycoon. Chris Sawyer for MicroProse, 1999.</span>
+            <ul class="rct-facts">
+              <li>Began life as Transport Tycoon 2, until Sawyer fell for real roller coasters.</li>
+              <li>Rename a guest “Chris Sawyer” and he wanders your park taking photos.</li>
+              <li>Players built rides so long, guests begged: <em>“I&nbsp;want to get off Mr.&nbsp;Bones’ Wild&nbsp;Ride.”</em></li>
+            </ul>
           </figcaption>
+          <span class="rct-credit">RollerCoaster Tycoon Classic. Original art by Chris Sawyer.</span>
         </figure>
       </section>
 
@@ -1767,72 +1777,176 @@
       <strong>Speaker notes.</strong> <span id="notesText"></span>
     </aside>
 
-    <footer class="deck-foot">
-      <span class="foot-pos" id="footPos">Slide 1 of 16.</span>
-      <nav class="foot-nav" aria-label="Slide navigation">
-        <button type="button" class="word-btn" id="prevBtn">Previous</button>
-        <button type="button" class="word-btn" id="nextBtn">Next</button>
-      </nav>
-    </footer>
+    <dialog class="overview" id="overview" aria-label="Slide overview">
+      <div class="ov-inner">
+        <header class="ov-bar">
+          <p class="ov-where">
+            <span class="ov-pos" id="ovPos">Slide 1 of 16.</span> <span id="ovTitle">Don’t Build Agents, Summon Them</span>
+            <span class="ov-keys">Arrow keys choose a slide and Enter opens it. <kbd>o</kbd> or <kbd>Escape</kbd> closes.</span>
+          </p>
+          <div class="ov-actions">
+            <button type="button" class="word-btn" id="ovNotes" aria-pressed="false" aria-keyshortcuts="s">Notes<kbd>s</kbd></button>
+            <button type="button" class="word-btn" id="ovTheme" aria-keyshortcuts="t"><span id="ovThemeWord">Dark</span><kbd>t</kbd></button>
+            <button type="button" class="word-btn" id="ovFull" aria-keyshortcuts="f"><span id="ovFullWord">Fullscreen</span><kbd>f</kbd></button>
+            <button type="button" class="word-btn" id="ovClose" aria-keyshortcuts="o Escape">Close<kbd>o</kbd></button>
+          </div>
+        </header>
+        <ol class="ov-grid" id="ovGrid"></ol>
+      </div>
+    </dialog>
 
     <script>
       ;(() => {
-        const slides = Array.from(document.querySelectorAll('.slide'))
-        const rhPart = document.getElementById('rhPart')
-        const rhTrack = document.getElementById('rhTrack')
-        const footPos = document.getElementById('footPos')
-        const prevBtn = document.getElementById('prevBtn')
-        const nextBtn = document.getElementById('nextBtn')
-        const toggleSheet = document.getElementById('toggleSheet')
-        const slideSheet = document.getElementById('slideSheet')
-        const sheetGrid = document.getElementById('sheetGrid')
-        const toggleNotes = document.getElementById('toggleNotes')
+        const deck = document.getElementById('deck')
+        const slides = Array.from(deck.querySelectorAll(':scope > .slide'))
+        const progressTrack = document.getElementById('progressTrack')
         const notesDrawer = document.getElementById('notesDrawer')
         const notesText = document.getElementById('notesText')
-        const toggleTheme = document.getElementById('toggleTheme')
-        const goHome = document.getElementById('goHome')
+        const overview = document.getElementById('overview')
+        const ovGrid = document.getElementById('ovGrid')
+        const ovPos = document.getElementById('ovPos')
+        const ovTitle = document.getElementById('ovTitle')
+        const ovNotes = document.getElementById('ovNotes')
+        const ovTheme = document.getElementById('ovTheme')
+        const ovThemeWord = document.getElementById('ovThemeWord')
+        const ovFull = document.getElementById('ovFull')
+        const ovFullWord = document.getElementById('ovFullWord')
+        const ovClose = document.getElementById('ovClose')
 
         let index = 0
 
         const segs = slides.map(() => {
           const el = document.createElement('span')
-          el.className = 'rh-seg'
-          rhTrack.appendChild(el)
+          el.className = 'progress-seg'
+          progressTrack.appendChild(el)
           return el
         })
 
-        const sheetItems = slides.map((s, i) => {
+        // Overview tiles: one button per slide. Miniatures are cloned in on first open.
+        const items = slides.map((s, i) => {
           const li = document.createElement('li')
           const btn = document.createElement('button')
           btn.type = 'button'
-          btn.className = 'sheet-item'
-          btn.innerHTML = `<span class="sheet-t">${s.dataset.title || s.dataset.part || `Slide ${i + 1}`}</span><span class="sheet-d">${s.dataset.desc || ''}</span>`
+          btn.className = 'ov-item'
+          btn.setAttribute('aria-label', `Slide ${i + 1}. ${s.dataset.title || s.dataset.part || ''}`)
+          const thumb = document.createElement('span')
+          thumb.className = 'ov-thumb'
+          const label = document.createElement('span')
+          label.className = 'ov-label'
+          const num = document.createElement('span')
+          num.className = 'ov-num'
+          num.textContent = String(i + 1)
+          label.append(num, s.dataset.part || s.dataset.title || '')
+          btn.append(thumb, label)
           btn.addEventListener('click', () => {
             go(i)
-            setSheet(false)
+            setOverview(false)
           })
           li.appendChild(btn)
-          sheetGrid.appendChild(li)
+          ovGrid.appendChild(li)
           return btn
         })
 
-        function setSheet(open) {
-          slideSheet.hidden = !open
-          toggleSheet.setAttribute('aria-expanded', open ? 'true' : 'false')
+        const frames = []
+        function buildMiniatures() {
+          if (frames.length) return
+          slides.forEach((s, i) => {
+            const frame = document.createElement('span')
+            frame.className = 'ov-frame'
+            frame.setAttribute('aria-hidden', 'true')
+            frame.inert = true
+            const clone = s.cloneNode(true)
+            clone.classList.remove('is-active')
+            clone.removeAttribute('aria-hidden')
+            // Keep ids unique: suffix each id in the clone and every url(#id) reference to it.
+            clone.querySelectorAll('[id]').forEach((el) => {
+              el.id = `${el.id}-ov`
+            })
+            clone.querySelectorAll('*').forEach((el) => {
+              for (const attr of Array.from(el.attributes)) {
+                if (attr.value.includes('url(#')) {
+                  el.setAttribute(attr.name, attr.value.replace(/url\(#([^)]+)\)/g, 'url(#$1-ov)'))
+                }
+              }
+            })
+            frame.appendChild(clone)
+            items[i].querySelector('.ov-thumb').appendChild(frame)
+            frames.push(frame)
+          })
+        }
+
+        // Each miniature is a full-size virtual stage (deck width, at least 1280, at 16:9) scaled to its tile.
+        let appliedScale = ''
+        function layoutOverview() {
+          if (!overview.open) return
+          const cols = parseInt(getComputedStyle(overview).getPropertyValue('--ov-cols'), 10) || 4
+          overview.style.setProperty('--ov-rows', String(Math.ceil(slides.length / cols)))
+          const fw = Math.max(deck.clientWidth, 1280)
+          const tw = items[0].querySelector('.ov-thumb').getBoundingClientRect().width
+          const scale = `${fw}px ${tw / fw}`
+          if (scale === appliedScale) return
+          appliedScale = scale
+          overview.style.setProperty('--ov-fw', `${fw}px`)
+          overview.style.setProperty('--ov-fh', `${(fw * 9) / 16}px`)
+          overview.style.setProperty('--ov-scale', String(tw / fw))
+          // Chromium keeps SVG text metrics from the scale a subtree was first laid out at,
+          // so re-attach each miniature when the scale changes or its labels drift and clip.
+          frames.forEach((frame) => {
+            const clone = frame.firstElementChild
+            clone.remove()
+            frame.appendChild(clone)
+          })
+        }
+
+        function setOverview(open) {
+          if (open === overview.open) return
+          if (open) {
+            overview.showModal()
+            layoutOverview()
+            buildMiniatures()
+            items[index].focus()
+            items[index].scrollIntoView({ block: 'nearest' })
+          } else {
+            overview.close()
+          }
+        }
+
+        function moveOverviewFocus(e) {
+          const cols = parseInt(getComputedStyle(overview).getPropertyValue('--ov-cols'), 10) || 4
+          const at = items.indexOf(document.activeElement)
+          const from = at === -1 ? index : at
+          const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[e.key]
+          let to = null
+          if (step !== undefined) to = from + step
+          else if (e.key === 'Home') to = 0
+          else if (e.key === 'End') to = items.length - 1
+          if (to === null) return
+          e.preventDefault()
+          if (to < 0 || to >= items.length) to = from
+          items[to].focus()
         }
 
         function setNotes(open) {
           notesDrawer.hidden = !open
-          toggleNotes.setAttribute('aria-expanded', open ? 'true' : 'false')
+          ovNotes.setAttribute('aria-pressed', open ? 'true' : 'false')
         }
 
         function setTheme(next) {
           const dark = next === 'dark'
           document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-          toggleTheme.textContent = dark ? 'Light' : 'Dark'
+          ovThemeWord.textContent = dark ? 'Light' : 'Dark'
           try {
             localStorage.qcon26SlideTheme = dark ? 'dark' : 'light'
           } catch {}
+        }
+
+        function toggleTheme() {
+          setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark')
+        }
+
+        function toggleFullscreen() {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {})
+          else document.exitFullscreen?.().catch(() => {})
         }
 
         function go(nextIndex, updateHash = true) {
@@ -1845,16 +1959,16 @@
             seg.classList.toggle('is-done', i < index)
             seg.classList.toggle('is-current', i === index)
           })
-          sheetItems.forEach((btn, i) => {
-            btn.classList.toggle('is-done', i < index)
+          items.forEach((btn, i) => {
             btn.classList.toggle('is-current', i === index)
+            if (i === index) btn.setAttribute('aria-current', 'true')
+            else btn.removeAttribute('aria-current')
           })
           const cur = slides[index]
-          rhPart.textContent = cur.dataset.part || ''
-          footPos.textContent = `Slide ${index + 1} of ${slides.length}.`
+          progressTrack.hidden = cur.dataset.chrome === 'none'
+          ovPos.textContent = `Slide ${index + 1} of ${slides.length}.`
+          ovTitle.textContent = cur.dataset.title || ''
           notesText.textContent = cur.dataset.notes || ''
-          prevBtn.disabled = index === 0
-          nextBtn.disabled = index === slides.length - 1
           if (updateHash) {
             history.replaceState(null, '', `#${index + 1}`)
           }
@@ -1869,63 +1983,72 @@
           }
         }
 
-        prevBtn.addEventListener('click', () => go(index - 1))
-        nextBtn.addEventListener('click', () => go(index + 1))
-        goHome.addEventListener('click', () => {
-          setSheet(false)
-          go(0)
-        })
-        toggleSheet.addEventListener('click', () => setSheet(slideSheet.hidden))
-        toggleNotes.addEventListener('click', () => setNotes(notesDrawer.hidden))
-        toggleTheme.addEventListener('click', () =>
-          setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'),
-        )
+        ovNotes.addEventListener('click', () => setNotes(notesDrawer.hidden))
+        ovTheme.addEventListener('click', toggleTheme)
+        ovFull.addEventListener('click', toggleFullscreen)
+        ovClose.addEventListener('click', () => setOverview(false))
 
-        document.addEventListener('click', (e) => {
-          if (!slideSheet.hidden && !e.target.closest('#slideSheet') && !e.target.closest('#toggleSheet')) {
-            setSheet(false)
+        document.addEventListener('fullscreenchange', () => {
+          ovFullWord.textContent = document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen'
+          // Fullscreen joins the top layer above an open dialog; reopen the overview so it stays in front.
+          if (overview.open) {
+            const focused = document.activeElement
+            overview.close()
+            overview.showModal()
+            if (overview.contains(focused)) focused.focus()
+            layoutOverview()
           }
         })
+
+        new ResizeObserver(layoutOverview).observe(ovGrid)
+        window.addEventListener('resize', layoutOverview)
 
         document.addEventListener('keydown', (e) => {
           if (e.metaKey || e.ctrlKey || e.altKey) return
-          if (e.key === 'Escape') {
-            if (!slideSheet.hidden) setSheet(false)
-            else if (!notesDrawer.hidden) setNotes(false)
-            return
-          }
-          if (e.key === 'c' || e.key === 'C') {
+          const k = e.key
+          if (k === 'o' || k === 'O' || k === 'c' || k === 'C') {
             e.preventDefault()
-            setSheet(slideSheet.hidden)
+            setOverview(!overview.open)
             return
           }
-          if (e.key === 's' || e.key === 'S') {
+          if (k === 's' || k === 'S') {
             e.preventDefault()
             setNotes(notesDrawer.hidden)
             return
           }
-          if (e.key === 't' || e.key === 'T') {
+          if (k === 't' || k === 'T') {
             e.preventDefault()
-            setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark')
+            toggleTheme()
             return
           }
-          if (e.key === 'f' || e.key === 'F') {
+          if (k === 'f' || k === 'F') {
             e.preventDefault()
-            if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {})
-            else document.exitFullscreen?.().catch(() => {})
+            toggleFullscreen()
             return
           }
-          if (!slideSheet.hidden) return
-          if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          if (overview.open) {
+            if (k === 'Escape') {
+              e.preventDefault()
+              setOverview(false)
+            } else {
+              moveOverviewFocus(e)
+            }
+            return
+          }
+          if (k === 'Escape') {
+            if (!notesDrawer.hidden) setNotes(false)
+            return
+          }
+          if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') {
             e.preventDefault()
             go(index + 1)
-          } else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace') {
+          } else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace') {
             e.preventDefault()
             go(index - 1)
-          } else if (e.key === 'Home') {
+          } else if (k === 'Home') {
             e.preventDefault()
             go(0)
-          } else if (e.key === 'End') {
+          } else if (k === 'End') {
             e.preventDefault()
             go(slides.length - 1)
           }
@@ -1935,7 +2058,7 @@
         document.addEventListener(
           'touchstart',
           (e) => {
-            if (e.touches.length === 1) touchX = e.touches[0].clientX
+            touchX = !overview.open && e.touches.length === 1 ? e.touches[0].clientX : null
           },
           { passive: true },
         )
