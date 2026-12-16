@@ -1725,11 +1725,14 @@
       /* Round 5: Front 1 Platform Architecture (Slides 17 to 27) */
       /* Slide 17: functional view of an agent platform stack */
       .fig.is-arch svg {
-        max-height: max(310px, 73cqh);
+        max-height: max(360px, 82cqh);
       }
       .l-dot-exec { fill: none; stroke: var(--data-2); stroke-width: 2; stroke-dasharray: 1 6; stroke-linecap: round; }
       .o-plat { fill: var(--paper); stroke: var(--ink-2); stroke-width: 1.5; }
       .o-gw { fill: var(--fig-surface); stroke: var(--data-2); stroke-width: 2.25; }
+      .fig.is-arch .o-harness-logo { fill: var(--ink-2); }
+      .fig.is-arch .t-harness { font-size: 15.5px; font-weight: 500; fill: var(--ink); }
+      .fig.is-arch .o-sandbox { stroke-linejoin: round; }
 
       /* Slides 19 to 23: boundaries, spans, and fences */
       .o-fr-dot { fill: none; stroke: var(--fig-accent-70); stroke-width: 1.5; stroke-dasharray: 0.5 4; stroke-linecap: round; }
@@ -3285,135 +3288,147 @@
         class="slide is-wide"
         data-part="Platform Stack"
         data-title="Functional view of an agent platform"
-        data-desc="Harness runtime and on-demand execution environments flanked by ingress and egress agent gateway mesh boxes, backed by identity, registry, memory, observability, and evals, mediating inputs and external APIs, MCP servers, and other agents."
-        data-notes="Functional architecture (about 2:00). Before diving into each hard problem, here is the functional view of an agent platform stack. Start at the core: a harness runtime holding running agents, with dotted lines out to ephemeral execution environments whenever an agent needs to run untrusted code in a sandbox. Click: flanking both sides are agent gateway mesh boxes, one at ingress to the left of the harness runtime and one at egress to the right of the execution environments, mediating all communication into and out of agents without making the runtime or sandboxes part of the mesh. Click: zoom out to the broader agent platform. Above sit the identity provider, feeding scoped credentials down into the runtime, and the agent registry, where the runtime registers agents upward. Click: along the bottom sit observability fed by the runtime and sandboxes, connected to evals on the right and connected to memory on the left, which also backs the harness runtime. Click: outside the platform, inputs on the left (people, agents, events, and services) call in through ingress, and external APIs, MCP servers, and other agents on the right connect bidirectionally through egress. Now let’s unpack the hardest pieces of this stack."
+        data-desc="Harness runtime hosting agent harnesses (Codex, Pi, Claude, Antigravity) and on-demand execution environments with distinct sandbox shapes, flanked by ingress and egress agent gateway mesh boxes, backed by identity, registry, memory, observability, and evals, mediating inputs and external APIs, MCP servers, and other agents."
+        data-notes="Functional architecture (about 2:00). Before diving into each hard problem, here is the functional view of an agent platform stack. Start at the core: a harness runtime holding running agents, backed by real harnesses like Codex, Pi, Claude, and Antigravity, with dotted lines out to ephemeral execution environments whenever an agent needs to run untrusted code in different flavors of sandboxes. Click: flanking both sides are agent gateway mesh boxes, one at ingress to the left of the harness runtime and one at egress to the right of the execution environments, mediating all communication into and out of agents without making the runtime or sandboxes part of the mesh. Click: zoom out to the broader agent platform. Above sit the identity provider, feeding scoped credentials down into the runtime, and the agent registry, where the runtime registers agents upward. Click: along the bottom sit observability fed by the runtime and sandboxes, connected to evals on the right and connected to memory on the left, which also backs the harness runtime. Click: outside the platform, inputs on the left (people, agents, events, and services) call in through ingress, and external APIs, MCP servers, and other agents on the right connect bidirectionally through egress. Now let’s unpack the hardest pieces of this stack."
       >
         <div class="z-main">
-          <h2>Functional view of an agent platform</h2>
           <figure class="fig is-arch">
-            <svg viewBox="0 0 1120 504" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Functional architecture of an agent platform. At the core, a harness runtime with agent hexagons connects via dotted lines to execution environments for untrusted code in sandboxes. Two agent gateway mesh boxes flank the core: ingress to the left of the harness runtime and egress to the right of execution environments. Inside the broader agent platform box sit an identity provider feeding into the runtime, an agent registry updated upward by the runtime, and along the bottom memory, observability, and evals with memory connected to observability and observability connected to evals. Outside on the left, an Inputs box containing people, agents, events, and services calls into ingress. Outside on the right, APIs, MCP servers, and other agents connect bidirectionally through egress.">
+            <svg viewBox="0 0 1120 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Functional architecture of an agent platform. At the core, a harness runtime displays four agent hexagons paired with four harnesses (Codex, Pi, Claude, and Antigravity) connected via dotted lines to execution environments holding four distinct sandbox shapes (triangle, square, pentagon, and hexagon) for untrusted code. Two agent gateway mesh boxes flank the core: ingress to the left of the harness runtime and egress to the right of execution environments. Inside the broader agent platform box sit an identity provider feeding into the runtime, an agent registry updated upward by the runtime, and along the bottom memory, observability, and evals with memory connected to observability and observability connected to evals. Outside on the left, an Inputs box containing people, agents, events, and services calls into ingress. Outside on the right, APIs, MCP servers, and other agents connect bidirectionally through egress.">
 <g class="fragment f1"></g><g class="fragment f2"></g><g class="fragment f3"></g><g class="fragment f4"></g>
 <g class="st s2">
-  <rect x="204" y="14" width="712" height="482" class="o-plat a-fade" style="--d:0s;--t:0.45s" />
-  <text x="224" y="42" class="t-h a-fade" style="--d:0.05s">Agent platform</text>
+  <rect x="196" y="6" width="728" height="548" class="o-plat a-fade" style="--d:0s;--t:0.45s" />
+  <text x="214" y="34" class="t-h a-fade" style="--d:0.05s">Agent platform</text>
 </g>
 <g class="s0">
-  <g class="a-rise" style="--d:0.05s">
-    <rect x="334" y="168" width="186" height="206" class="o-box-a" />
-    <text x="350" y="194" class="t-name t-accent">Harness runtime</text>
+  <g class="a-rise" style="--d:0.04s;--t:0.36s">
+    <rect x="320" y="156" width="212" height="280" class="o-box-a" />
+    <text x="336" y="180" class="t-name t-accent">Harness runtime</text>
   </g>
-  <g class="a-pop" style="--d:0.2s"><polygon points="384,232 397,239.5 397,254.5 384,262 371,254.5 371,239.5" class="o-agent" /><circle cx="384" cy="247" r="3" class="o-agent-dot" /></g>
-  <g class="a-pop" style="--d:0.32s"><polygon points="442,275 455,282.5 455,297.5 442,305 429,297.5 429,282.5" class="o-agent" /><circle cx="442" cy="290" r="3" class="o-agent-dot" /></g>
-  <g class="a-pop" style="--d:0.44s"><polygon points="384,318 397,325.5 397,340.5 384,348 371,340.5 371,325.5" class="o-agent" /><circle cx="384" cy="333" r="3" class="o-agent-dot" /></g>
-  <g class="a-rise" style="--d:0.52s">
-    <rect x="556" y="168" width="230" height="206" class="o-sandbox" />
-    <text x="570" y="194" class="t-name">Execution environments</text>
-    <text x="570" y="218" class="t-note">Untrusted code in sandboxes</text>
-    <rect x="572" y="234" width="198" height="26" class="o-sandbox" />
-    <line x1="585" y1="247" x2="652" y2="247" class="o-code-line" />
-    <line x1="664" y1="247" x2="704" y2="247" class="o-code-line" />
-    <rect x="572" y="277" width="198" height="26" class="o-sandbox" />
-    <line x1="585" y1="290" x2="668" y2="290" class="o-code-line" />
-    <line x1="680" y1="290" x2="720" y2="290" class="o-code-line" />
-    <rect x="572" y="320" width="198" height="26" class="o-sandbox" />
-    <line x1="585" y1="333" x2="646" y2="333" class="o-code-line" />
-    <line x1="658" y1="333" x2="710" y2="333" class="o-code-line" />
+  <g class="a-pop" style="--d:0.10s;--t:0.22s"><polygon points="496,232 509.9,240 509.9,256 496,264 482.1,256 482.1,240" class="o-agent" /><circle cx="496" cy="248" r="3" class="o-agent-dot" /></g>
+  <g class="a-pop" style="--d:0.16s;--t:0.22s"><polygon points="496,281 509.9,289 509.9,305 496,313 482.1,305 482.1,289" class="o-agent" /><circle cx="496" cy="297" r="3" class="o-agent-dot" /></g>
+  <g class="a-pop" style="--d:0.22s;--t:0.22s"><polygon points="496,330 509.9,338 509.9,354 496,362 482.1,354 482.1,338" class="o-agent" /><circle cx="496" cy="346" r="3" class="o-agent-dot" /></g>
+  <g class="a-pop" style="--d:0.28s;--t:0.22s"><polygon points="496,379 509.9,387 509.9,403 496,411 482.1,403 482.1,387" class="o-agent" /><circle cx="496" cy="395" r="3" class="o-agent-dot" /></g>
+  <g class="a-rise" style="--d:0.68s;--t:0.32s">
+    <g class="o-harness-logo" transform="translate(336 238) scale(0.8333)"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" /></g>
+    <text x="366" y="254" class="t-harness">Codex</text>
   </g>
-  <path d="M403,247 L564,247" class="l-dot-exec a-fade" style="--d:0.7s;--t:0.35s" />
-  <path d="M461,290 L564,290" class="l-dot-exec a-fade" style="--d:0.82s;--t:0.35s" />
-  <path d="M403,333 L564,333" class="l-dot-exec a-fade" style="--d:0.94s;--t:0.35s" />
-  <path d="M561,243 L569,247 L561,251 M561,286 L569,290 L561,294 M561,329 L569,333 L561,337" class="l-route-q a-fade" style="--d:1s" />
+  <g class="a-rise" style="--d:0.80s;--t:0.32s">
+    <g class="o-harness-logo" transform="translate(337 288) scale(0.75)"><path d="M17 12H12V7H2V2H17V12ZM22 22H17V12H22V22ZM7 22H2V7H7V12H12V17H7V22Z" /></g>
+    <text x="366" y="303" class="t-harness">Pi</text>
+  </g>
+  <g class="a-rise" style="--d:0.92s;--t:0.32s">
+    <g class="o-harness-logo" transform="translate(336 336) scale(0.8333)"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" /></g>
+    <text x="366" y="352" class="t-harness">Claude</text>
+  </g>
+  <g class="a-rise" style="--d:1.04s;--t:0.32s">
+    <g class="o-harness-logo" transform="translate(336 385) scale(0.8333)"><path d="M19.94 20.59c1.09.82 2.73.27 1.23-1.23C16.67 15 17.62 3 12.03 3S7.39 15 2.89 19.36c-1.64 1.64.14 2.05 1.23 1.23c4.23-2.86 3.95-7.91 7.91-7.91s3.68 5.05 7.91 7.91Z" /></g>
+    <text x="366" y="401" class="t-harness">Antigravity</text>
+  </g>
+  <g class="a-rise" style="--d:1.18s;--t:0.42s">
+    <rect x="564" y="156" width="236" height="280" class="o-sandbox" />
+    <text x="578" y="180" class="t-name">Execution environments</text>
+    <text x="578" y="206" class="t-note">Untrusted code in sandboxes</text>
+    <polygon points="626,226 651,269.5 601,269.5" class="o-sandbox" />
+    <rect x="719" y="276" width="42" height="42" class="o-sandbox" />
+    <polygon points="626,323 649.8,340.3 640.7,368.2 611.3,368.2 602.2,340.3" class="o-sandbox" />
+    <polygon points="765,395 752.5,416.7 727.5,416.7 715,395 727.5,373.3 752.5,373.3" class="o-sandbox" />
+  </g>
+  <path d="M516,248 L603,248" class="l-dot-exec a-fade" style="--d:1.38s;--t:0.28s" />
+  <path d="M516,297 L708,297" class="l-dot-exec a-fade" style="--d:1.45s;--t:0.28s" />
+  <path d="M516,346 L593,346" class="l-dot-exec a-fade" style="--d:1.52s;--t:0.28s" />
+  <path d="M516,395 L704,395" class="l-dot-exec a-fade" style="--d:1.59s;--t:0.28s" />
+  <path d="M600,244 L608,248 L600,252 M705,293 L713,297 L705,301 M590,342 L598,346 L590,350 M701,391 L709,395 L701,399" class="l-route-q a-fade" style="--d:1.68s;--t:0.24s" />
 </g>
 <g class="st s1">
   <g class="a-rise" style="--d:0.05s">
-    <rect x="222" y="168" width="94" height="206" class="o-gw" />
-    <text x="269" y="196" class="t-note mid">Ingress</text>
-    <text x="269" y="250" class="t-line t-strong t-accent mid">Agent</text>
-    <text x="269" y="276" class="t-line t-strong t-accent mid">gateway</text>
-    <text x="269" y="302" class="t-line t-strong t-accent mid">mesh</text>
+    <rect x="212" y="156" width="90" height="280" class="o-gw" />
+    <text x="257" y="182" class="t-note mid">Ingress</text>
+    <text x="257" y="268" class="t-line t-strong t-accent mid">Agent</text>
+    <text x="257" y="296" class="t-line t-strong t-accent mid">gateway</text>
+    <text x="257" y="324" class="t-line t-strong t-accent mid">mesh</text>
   </g>
-  <path d="M316,271 L332,271 L325,267 M332,271 L325,275" class="l-route a-draw" pathLength="1" style="--d:0.25s;--t:0.25s" />
+  <path d="M302,296 L318,296 L311,292 M318,296 L311,300" class="l-route a-draw" pathLength="1" style="--d:0.25s;--t:0.25s" />
   <g class="a-rise" style="--d:0.35s">
-    <rect x="804" y="168" width="94" height="206" class="o-gw" />
-    <text x="851" y="196" class="t-note mid">Egress</text>
-    <text x="851" y="250" class="t-line t-strong t-accent mid">Agent</text>
-    <text x="851" y="276" class="t-line t-strong t-accent mid">gateway</text>
-    <text x="851" y="302" class="t-line t-strong t-accent mid">mesh</text>
+    <rect x="818" y="156" width="90" height="280" class="o-gw" />
+    <text x="863" y="182" class="t-note mid">Egress</text>
+    <text x="863" y="268" class="t-line t-strong t-accent mid">Agent</text>
+    <text x="863" y="296" class="t-line t-strong t-accent mid">gateway</text>
+    <text x="863" y="324" class="t-line t-strong t-accent mid">mesh</text>
   </g>
-  <path d="M788,271 L802,271 M794,267 L788,271 L794,275 M796,267 L802,271 L796,275" class="l-route a-draw" pathLength="1" style="--d:0.55s;--t:0.25s" />
-  <path d="M500,165 L500,155 Q500,149 506,149 L845,149 Q851,149 851,155 L851,165 M496,158 L500,165 L504,158 M847,158 L851,165 L855,158" class="l-route-q a-draw" pathLength="1" style="--d:0.65s;--t:0.4s" />
+  <path d="M802,296 L816,296 M808,292 L802,296 L808,300 M810,292 L816,296 L810,300" class="l-route a-draw" pathLength="1" style="--d:0.55s;--t:0.25s" />
+  <path d="M504,153 L504,144 Q504,138 510,138 L857,138 Q863,138 863,144 L863,153 M500,146 L504,153 L508,146 M859,146 L863,153 L867,146" class="l-route-q a-draw" pathLength="1" style="--d:0.65s;--t:0.4s" />
 </g>
 <g class="st s2">
   <g class="a-rise" style="--d:0.15s">
-    <rect x="222" y="56" width="318" height="50" class="o-box" />
-    <text x="381" y="87" class="t-name mid">Identity provider</text>
+    <rect x="212" y="48" width="328" height="48" class="o-box" />
+    <text x="376" y="78" class="t-name mid">Identity provider</text>
   </g>
-  <path d="M402,106 L402,165 L397.5,156 M402,165 L406.5,156" class="l-route a-draw" pathLength="1" style="--d:0.3s;--t:0.3s" />
+  <path d="M396,96 L396,153 L391.5,144 M396,153 L400.5,144" class="l-route a-draw" pathLength="1" style="--d:0.3s;--t:0.3s" />
   <g class="a-rise" style="--d:0.4s">
-    <rect x="580" y="56" width="318" height="50" class="o-box" />
-    <text x="739" y="87" class="t-name mid">Agent registry</text>
+    <rect x="580" y="48" width="328" height="48" class="o-box" />
+    <text x="744" y="78" class="t-name mid">Agent registry</text>
   </g>
-  <path d="M464,168 L464,135 Q464,127 472,127 L731,127 Q739,127 739,119 L739,109 L734.5,118 M739,109 L743.5,118" class="l-route a-draw" pathLength="1" style="--d:0.55s;--t:0.45s" />
+  <path d="M462,156 L462,126 Q462,118 470,118 L736,118 Q744,118 744,110 L744,99 L739.5,108 M744,99 L748.5,108" class="l-route a-draw" pathLength="1" style="--d:0.55s;--t:0.45s" />
 </g>
 <g class="st s3">
   <g class="a-rise" style="--d:0.05s">
-    <rect x="464" y="426" width="192" height="52" class="o-box" />
-    <text x="560" y="458" class="t-name mid">Observability</text>
+    <rect x="459" y="484" width="202" height="52" class="o-box" />
+    <text x="560" y="516" class="t-name mid">Observability</text>
   </g>
-  <path d="M492,374 L492,423 L488,415 M492,423 L496,415" class="l-route-q a-draw" pathLength="1" style="--d:0.2s;--t:0.25s" />
-  <path d="M608,374 L608,423 L604,415 M608,423 L612,415" class="l-route-q a-draw" pathLength="1" style="--d:0.28s;--t:0.25s" />
+  <path d="M496,436 L496,481 L492,473 M496,481 L500,473" class="l-route-q a-draw" pathLength="1" style="--d:0.2s;--t:0.25s" />
+  <path d="M612,436 L612,481 L608,473 M612,481 L616,473" class="l-route-q a-draw" pathLength="1" style="--d:0.28s;--t:0.25s" />
   <g class="a-rise" style="--d:0.38s">
-    <rect x="706" y="426" width="192" height="52" class="o-box" />
-    <text x="802" y="458" class="t-name mid">Evals</text>
+    <rect x="706" y="484" width="202" height="52" class="o-box" />
+    <text x="807" y="516" class="t-name mid">Evals</text>
   </g>
-  <path d="M659,452 L703,452 M667,448 L659,452 L667,456 M695,448 L703,452 L695,456" class="l-route a-draw" pathLength="1" style="--d:0.52s;--t:0.25s" />
+  <path d="M664,510 L703,510 M672,506 L664,510 L672,514 M695,506 L703,510 L695,514" class="l-route a-draw" pathLength="1" style="--d:0.52s;--t:0.25s" />
   <g class="a-rise" style="--d:0.62s">
-    <rect x="222" y="426" width="192" height="52" class="o-box" />
-    <text x="318" y="458" class="t-name mid">Memory</text>
+    <rect x="212" y="484" width="202" height="52" class="o-box" />
+    <text x="313" y="516" class="t-name mid">Memory</text>
   </g>
-  <path d="M378,377 L378,423 M374,385 L378,377 L382,385 M374,415 L378,423 L382,415" class="l-route-q a-draw" pathLength="1" style="--d:0.75s;--t:0.25s" />
-  <path d="M417,452 L461,452 M425,448 L417,452 L425,456 M453,448 L461,452 L453,456" class="l-route a-draw" pathLength="1" style="--d:0.82s;--t:0.25s" />
+  <path d="M368,439 L368,481 M364,447 L368,439 L372,447 M364,473 L368,481 L372,473" class="l-route-q a-draw" pathLength="1" style="--d:0.75s;--t:0.25s" />
+  <path d="M417,510 L456,510 M425,506 L417,510 L425,514 M448,506 L456,510 L448,514" class="l-route a-draw" pathLength="1" style="--d:0.82s;--t:0.25s" />
 </g>
 <g class="st s4">
   <g class="a-rise" style="--d:0.05s">
-    <rect x="6" y="136" width="166" height="270" class="o-box" />
-    <text x="22" y="166" class="t-name">Inputs</text>
-    <line x1="22" y1="178" x2="156" y2="178" class="l-rule" />
-    <circle cx="34" cy="208" r="5" class="o-person" />
-    <path d="M24,225 C24,217 44,217 44,225 Z" class="o-person" />
-    <text x="56" y="220" class="t-line">People</text>
-    <polygon points="34,254 43.5,259.5 43.5,270.5 34,276 24.5,270.5 24.5,259.5" class="o-agent" />
-    <circle cx="34" cy="265" r="2.2" class="o-agent-dot" />
-    <text x="56" y="271" class="t-line">Agents</text>
-    <rect x="22" y="307" width="24" height="14" class="o-log-q" />
-    <line x1="30" y1="307" x2="30" y2="321" class="l-edge" />
-    <line x1="38" y1="307" x2="38" y2="321" class="l-edge" />
-    <text x="56" y="320" class="t-line">Events</text>
-    <rect x="24" y="354" width="20" height="20" class="o-doc" />
-    <line x1="28" y1="361" x2="40" y2="361" class="o-code-line" />
-    <line x1="28" y1="367" x2="37" y2="367" class="o-code-line" />
-    <text x="56" y="370" class="t-line">Services</text>
+    <rect x="6" y="156" width="160" height="280" class="o-box" />
+    <text x="22" y="186" class="t-name">Inputs</text>
+    <line x1="22" y1="198" x2="150" y2="198" class="l-rule" />
+    <circle cx="34" cy="229" r="5" class="o-person" />
+    <path d="M24,246 C24,238 44,238 44,246 Z" class="o-person" />
+    <text x="56" y="242" class="t-line">People</text>
+    <polygon points="34,275 43.5,280.5 43.5,291.5 34,297 24.5,291.5 24.5,280.5" class="o-agent" />
+    <circle cx="34" cy="286" r="2.2" class="o-agent-dot" />
+    <text x="56" y="292" class="t-line">Agents</text>
+    <rect x="22" y="329" width="24" height="14" class="o-log-q" />
+    <line x1="30" y1="329" x2="30" y2="343" class="l-edge" />
+    <line x1="38" y1="329" x2="38" y2="343" class="l-edge" />
+    <text x="56" y="342" class="t-line">Events</text>
+    <rect x="24" y="376" width="20" height="20" class="o-doc" />
+    <line x1="28" y1="383" x2="40" y2="383" class="o-code-line" />
+    <line x1="28" y1="389" x2="37" y2="389" class="o-code-line" />
+    <text x="56" y="392" class="t-line">Services</text>
   </g>
-  <path d="M172,271 L219,271 L210,266.5 M219,271 L210,275.5" class="l-route a-draw" pathLength="1" style="--d:0.25s;--t:0.3s" />
+  <path d="M166,296 L209,296 L200,291.5 M209,296 L200,300.5" class="l-route a-draw" pathLength="1" style="--d:0.25s;--t:0.3s" />
   <g class="a-rise" style="--d:0.42s">
-    <rect x="948" y="136" width="166" height="270" class="o-box" />
-    <text x="964" y="166" class="t-name">External</text>
-    <line x1="964" y1="178" x2="1098" y2="178" class="l-rule" />
-    <rect x="964" y="210" width="20" height="20" class="o-doc" />
-    <line x1="968" y1="217" x2="980" y2="217" class="o-code-line" />
-    <line x1="968" y1="223" x2="977" y2="223" class="o-code-line" />
-    <text x="994" y="226" class="t-line">APIs</text>
-    <circle cx="968" cy="278" r="3.5" class="o-node" />
-    <circle cx="981" cy="271" r="3" class="o-node" />
-    <circle cx="981" cy="285" r="3" class="o-node" />
-    <line x1="971" y1="276.5" x2="978" y2="272.5" class="l-ink2" />
-    <line x1="971" y1="279.5" x2="978" y2="283.5" class="l-ink2" />
-    <text x="994" y="284" class="t-line">MCP servers</text>
-    <polygon points="974,325 983.5,330.5 983.5,341.5 974,347 964.5,341.5 964.5,330.5" class="o-agent-o" />
-    <circle cx="974" cy="336" r="2.2" class="o-agent-o-dot" />
-    <text x="994" y="342" class="t-line">Other agents</text>
+    <rect x="954" y="156" width="160" height="280" class="o-box" />
+    <text x="968" y="186" class="t-name">External</text>
+    <line x1="968" y1="198" x2="1100" y2="198" class="l-rule" />
+    <rect x="968" y="238" width="20" height="20" class="o-doc" />
+    <line x1="972" y1="245" x2="984" y2="245" class="o-code-line" />
+    <line x1="972" y1="251" x2="981" y2="251" class="o-code-line" />
+    <text x="996" y="254" class="t-line">APIs</text>
+    <circle cx="972" cy="310" r="3.5" class="o-node" />
+    <circle cx="985" cy="303" r="3" class="o-node" />
+    <circle cx="985" cy="317" r="3" class="o-node" />
+    <line x1="975" y1="308.5" x2="982" y2="304.5" class="l-ink2" />
+    <line x1="975" y1="311.5" x2="982" y2="315.5" class="l-ink2" />
+    <text x="996" y="316" class="t-line">MCP servers</text>
+    <polygon points="978,361 987.5,366.5 987.5,377.5 978,383 968.5,377.5 968.5,366.5" class="o-agent-o" />
+    <circle cx="978" cy="372" r="2.2" class="o-agent-o-dot" />
+    <text x="996" y="378" class="t-line">Other agents</text>
   </g>
-  <path d="M901,271 L945,271 M910,266.5 L901,271 L910,275.5 M936,266.5 L945,271 L936,275.5" class="l-route a-draw" pathLength="1" style="--d:0.6s;--t:0.3s" />
+  <path d="M911,296 L951,296 M920,291.5 L911,296 L920,300.5 M942,291.5 L951,296 L942,300.5" class="l-route a-draw" pathLength="1" style="--d:0.6s;--t:0.3s" />
 </g>
 </svg>
           </figure>
