@@ -2025,6 +2025,318 @@
         line-height: 1.3;
         font-variant-numeric: lining-nums proportional-nums;
       }
+
+      /* Slide 20: Declare an agent: MAP APIs & SDKs */
+      .fig.is-mapapi svg {
+        max-height: max(320px, 74cqh);
+        width: 100%;
+        margin: 0 auto;
+      }
+      .fig.is-mapapi .o-harness-logo {
+        fill: var(--ink-2);
+      }
+      .ma-panel {
+        fill: var(--fig-surface);
+        stroke: var(--fig-accent-70);
+        stroke-width: 1.5;
+      }
+      .ma-pocket {
+        fill: none;
+        stroke: var(--fig-accent-70);
+        stroke-width: 1.25;
+        stroke-linecap: round;
+        stroke-dasharray: 1 5;
+      }
+      .ma-pocket-t {
+        font-size: 14.5px;
+        font-weight: 560;
+        fill: var(--ink);
+      }
+      .ma-dot {
+        fill: var(--fig-accent-45);
+      }
+      .ma-group {
+        font-size: 15px;
+        font-weight: 560;
+        fill: var(--ink-2);
+      }
+      .ma-caller {
+        font-size: 14.5px;
+        fill: var(--ink);
+      }
+      .ma-glyph {
+        fill: var(--paper);
+        stroke: var(--ink-2);
+        stroke-width: 1.25;
+      }
+      .ma-glyph-s {
+        fill: none;
+        stroke: var(--ink-3);
+        stroke-width: 1;
+      }
+      .ma-glyph-a {
+        fill: none;
+        stroke: var(--data-2);
+        stroke-width: 1.4;
+        stroke-linecap: round;
+      }
+      .ma-glyph-f {
+        fill: var(--data-2);
+      }
+      .fig .ma-glyph-t {
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        font-weight: 600;
+        fill: var(--data-2);
+      }
+      .fig .ma-glyph-ti {
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        font-weight: 600;
+        fill: var(--paper);
+      }
+      .ma-conn {
+        fill: none;
+        stroke: var(--fig-accent-70);
+        stroke-width: 1.35;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .ma-door {
+        fill: var(--fig-tint);
+        stroke: var(--data-2);
+        stroke-width: 1.25;
+      }
+      .fig .ma-doort {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 600;
+        fill: var(--data-2);
+      }
+      .ma-sock {
+        fill: var(--paper);
+        stroke: var(--data-2);
+        stroke-width: 1.4;
+      }
+      .ma-sockb {
+        fill: var(--data-2);
+      }
+      .ma-railk {
+        font-size: 14px;
+        font-weight: 560;
+        fill: var(--data-2);
+      }
+      .ma-rail {
+        fill: var(--fig-accent-45);
+      }
+      .ma-rail-lit {
+        fill: var(--data-2);
+        transform-box: fill-box;
+        transform-origin: left center;
+      }
+      .ma-raill {
+        font-size: 13.5px;
+        fill: var(--ink-2);
+      }
+      .ma-ag {
+        fill: var(--data-2);
+        stroke: var(--data-2);
+        stroke-width: 1.1;
+        stroke-linejoin: round;
+      }
+      .ma-ag-dot {
+        fill: var(--paper);
+      }
+      .ma-agb {
+        fill: var(--fig-tint);
+        stroke: var(--data-2);
+        stroke-width: 1.2;
+        stroke-linejoin: round;
+      }
+      .ma-pop,
+      .ma-ring,
+      .ma-card {
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .ma-ring {
+        fill: none;
+        stroke: var(--data-2);
+        stroke-width: 1.3;
+        stroke-linejoin: round;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .ma-hit {
+        fill: var(--data-2);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .ma-pulse {
+        fill: none;
+        stroke: var(--data-2);
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-dasharray: 0.24 2;
+        stroke-dashoffset: 0.24;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .ma-card {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .ma-card-bg {
+        fill: var(--paper);
+        stroke: var(--data-2);
+        stroke-width: 1.5;
+      }
+      .ma-tag {
+        fill: var(--data-2);
+      }
+      .fig .ma-tagt {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        font-weight: 600;
+        fill: var(--paper);
+      }
+      .ma-from {
+        font-size: 13px;
+        fill: var(--ink-2);
+      }
+      .fig .ma-code {
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        fill: var(--ink);
+        white-space: pre;
+      }
+      .ma-kw {
+        fill: var(--data-2);
+        font-weight: 600;
+      }
+      .ma-fl {
+        font-size: 13px;
+        fill: var(--ink-2);
+      }
+      .ma-fv {
+        fill: var(--fig-surface);
+        stroke: var(--rule);
+        stroke-width: 1;
+      }
+      .ma-fvt {
+        font-size: 13px;
+        fill: var(--ink);
+      }
+      .ma-btn {
+        fill: var(--data-2);
+      }
+      @keyframes ma-card-flight {
+        0% {
+          opacity: 0;
+          transform: translate(var(--sx, 0px), var(--sy, 0px)) scale(0.18);
+        }
+        14% {
+          opacity: 1;
+          transform: translate(0, 0) scale(1.015);
+        }
+        18% {
+          opacity: 1;
+          transform: translate(0, 0) scale(1);
+        }
+        74% {
+          opacity: 1;
+          transform: translate(0, 0) scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(0.12);
+        }
+      }
+      @keyframes ma-pop {
+        0% {
+          opacity: 0;
+          transform: scale(0.15);
+        }
+        46% {
+          opacity: 1;
+          transform: scale(1.26);
+        }
+        74% {
+          transform: scale(0.94);
+        }
+        100% {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes ma-ring {
+        0% {
+          opacity: 0;
+          transform: scale(1);
+        }
+        8% {
+          opacity: 0.72;
+          transform: scale(1.06);
+        }
+        100% {
+          opacity: 0;
+          transform: scale(2.6);
+        }
+      }
+      @keyframes ma-pulse {
+        0% {
+          opacity: 0;
+          stroke-dashoffset: 0.24;
+        }
+        12% {
+          opacity: 1;
+        }
+        88% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          stroke-dashoffset: -1;
+        }
+      }
+      @keyframes ma-hit {
+        0% {
+          opacity: 0;
+        }
+        25% {
+          opacity: 0.85;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+      .slide.is-active:has(.f1.is-live) .s1 .ma-card,
+      .slide.is-active:has(.f2.is-live) .s2 .ma-card,
+      .slide.is-active:has(.f3.is-live) .s3 .ma-card {
+        animation: ma-card-flight var(--t, 1.52s) var(--ease) var(--d, 0.08s) both;
+      }
+      .slide.is-active:has(.f1.is-live) .s1 .ma-pop,
+      .slide.is-active:has(.f2.is-live) .s2 .ma-pop,
+      .slide.is-active:has(.f3.is-live) .s3 .ma-pop,
+      .slide.is-active:has(.f4.is-live) .s4 .ma-pop {
+        animation: ma-pop var(--t, 0.44s) var(--ease) var(--d, 0s) both;
+      }
+      .slide.is-active:has(.f1.is-live) .s1 .ma-ring,
+      .slide.is-active:has(.f2.is-live) .s2 .ma-ring,
+      .slide.is-active:has(.f3.is-live) .s3 .ma-ring {
+        animation: ma-ring var(--t, 0.6s) ease-out var(--d, 0s) both;
+      }
+      .slide.is-active:has(.f1.is-live) .s1 .ma-pulse,
+      .slide.is-active:has(.f2.is-live) .s2 .ma-pulse,
+      .slide.is-active:has(.f3.is-live) .s3 .ma-pulse {
+        animation: ma-pulse var(--t, 0.36s) linear var(--d, 0s) both;
+      }
+      .slide.is-active:has(.f1.is-live) .s1 .ma-hit,
+      .slide.is-active:has(.f2.is-live) .s2 .ma-hit,
+      .slide.is-active:has(.f3.is-live) .s3 .ma-hit {
+        animation: ma-hit var(--t, 0.48s) ease-out var(--d, 0s) both;
+      }
+
       /* End Round 5 */
 
       /* Presenter notes drawer (toggle with s), pinned to the bottom edge for rehearsal */
@@ -2084,6 +2396,7 @@
 
       /* Clean 16:9 Print and PDF Export */
       @media print {
+        .ma-card, .ma-ring, .ma-pulse, .ma-hit { display: none !important; }
         @page {
           size: 13.333in 7.5in;
           margin: 0;
@@ -3897,7 +4210,162 @@
         </div>
       </section>
 
-      <!-- Slide 20: The runtime powering Flea Circus: MAP walkthrough video + live link -->
+      <!-- Slide 20: Declare an agent: MAP APIs & SDKs (doors + held folding cards + wave fleet) -->
+      <section
+        class="slide is-wide"
+        data-part="MAP APIs &amp; SDKs"
+        data-title="Declare an agent: MAP APIs &amp; SDKs"
+        data-desc="Three doors into MAP: agents over MCP, people in the MAP console UI, and services via REST API, TypeScript SDK, and Python SDK. Each request enters as a specification card and folds into a running agent inside domain pockets with shared policy, identity, runtime, observability, evals, blackboards, memory, and sandboxes."
+        data-notes="MAP APIs and SDKs (about 1:30). Before we look at the live MAP console walkthrough, here is how callers actually declare and summon agents on MAP. On the left, three clean doors sit on the edge of the platform: agents calling over MCP (Codex, Pi, Claude, Antigravity, Park Boss, Concierge), people using the MAP console UI, and services calling the REST API, TypeScript SDK, or Python SDK. Click 1: a service posts to /api/sessions or calls map.sessions.create with kind, harness, and sandbox, and the declaration folds straight into a running agent inside Flea Circus. Click 2: a person declares a coder v26 agent on gVisor in the MAP console UI, folding into Developers. Click 3: an agent calls mcp://map/summon_agent to prompt, order, or cancel work in Operations, and that agent itself summons sub-agents over MCP. Click 4: the full fleet fills across every domain pocket, solid hexagons from outside and outlined hexagons summoned by agents on MAP, with policy, identity, durable runtime, observability, evals, blackboards, memory, and sandboxes built in for every single one."
+      >
+        <div class="z-main">
+          <h2>Declare an agent: MAP APIs &amp; SDKs</h2>
+          <figure class="fig is-mapapi">
+            <svg viewBox="0 0 1140 468" preserveAspectRatio="xMidYMid meet" role="img" aria-label="MAP APIs and SDKs architecture. On the left, three caller groups connect to three doors on the left edge of the MAP panel: Agents (Codex, Pi, Claude, Antigravity, Park Boss, Concierge) connect to the MCP door; People (MAP console) connect to the UI door; Services (REST API, TypeScript SDK, Python SDK) connect to the API door. Inside MAP sit six dotted domain pockets (Flea Circus, Catalog, Developers, Storefront, Operations, Support) and a bottom rail of eight built-in capabilities: Policy, Identity, Durable runtime, Observability, Evals, Blackboards, Memory, and Sandboxes. Click 1 sends a POST /api/sessions SDK card from the API door that folds into an agent hexagon in Flea Circus. Click 2 sends a MAP console spec card from the UI door into Developers. Click 3 sends an mcp://map/summon_agent card from the MCP door into Operations, spawning agent-summoned sub-agents. Click 4 fills all six domain pockets in a left-to-right wave of solid (from outside) and outlined (by agents on MAP over MCP) hexagons.">
+<g class="fragment f1"></g><g class="fragment f2"></g><g class="fragment f3"></g><g class="fragment f4"></g>
+<g class="s0">
+  <rect class="ma-panel a-fade" style="--d:0.04s" x="274" y="4" width="862" height="458" />
+  <text class="t-h t-accent a-fade" style="--d:0.08s" x="294" y="33">MAP</text>
+  <text class="t-note a-fade" style="--d:0.10s" x="294" y="59">Managed Agents Platform</text>
+  <g class="a-fade" style="--d:0.12s">
+    <polygon class="ma-ag" points="736.8,38.0 733.4,43.9 726.6,43.9 723.2,38.0 726.6,32.1 733.4,32.1" /><circle class="ma-ag-dot" cx="730.0" cy="38.0" r="1.9" />
+    <text class="t-note" x="744" y="43">From outside</text>
+    <polygon class="ma-agb" points="864.8,38.0 861.4,43.9 854.6,43.9 851.2,38.0 854.6,32.1 861.4,32.1" />
+    <text class="t-note" x="872" y="43">By agents on MAP, over MCP</text>
+  </g>
+  <g class="a-fade" style="--d:0.16s">
+  <rect class="ma-pocket" x="294" y="70" width="266" height="140" /><text class="ma-pocket-t" x="306" y="93">Flea Circus</text>
+  <rect class="ma-pocket" x="572" y="70" width="266" height="140" /><text class="ma-pocket-t" x="584" y="93">Catalog</text>
+  <rect class="ma-pocket" x="850" y="70" width="266" height="140" /><text class="ma-pocket-t" x="862" y="93">Developers</text>
+  <rect class="ma-pocket" x="294" y="222" width="266" height="140" /><text class="ma-pocket-t" x="306" y="245">Storefront</text>
+  <rect class="ma-pocket" x="572" y="222" width="266" height="140" /><text class="ma-pocket-t" x="584" y="245">Operations</text>
+  <rect class="ma-pocket" x="850" y="222" width="266" height="140" /><text class="ma-pocket-t" x="862" y="245">Support</text>
+  </g>
+  <g class="a-fade" style="--d:0.22s"><circle class="ma-dot" cx="312.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="334.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="356.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="378.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="400.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="422.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="444.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="466.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="488.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="510.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="532.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="323.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="345.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="367.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="389.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="411.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="433.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="455.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="477.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="499.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="521.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="543.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="312.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="334.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="356.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="378.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="400.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="422.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="444.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="466.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="488.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="510.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="532.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="323.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="345.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="367.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="389.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="411.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="433.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="455.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="477.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="499.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="521.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="543.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="312.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="334.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="356.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="378.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="400.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="422.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="444.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="466.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="488.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="510.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="532.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="590.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="612.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="634.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="656.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="678.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="700.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="722.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="744.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="766.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="788.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="810.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="601.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="623.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="645.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="667.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="689.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="711.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="733.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="755.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="777.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="799.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="821.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="590.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="612.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="634.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="656.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="678.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="700.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="722.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="744.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="766.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="788.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="810.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="601.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="623.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="645.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="667.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="689.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="711.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="733.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="755.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="777.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="799.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="821.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="590.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="612.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="634.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="656.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="678.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="700.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="722.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="744.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="766.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="788.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="810.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="868.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="890.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="912.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="934.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="956.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="978.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="1000.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="1022.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="1044.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="1066.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="1088.0" cy="113.0" r="1.45" /><circle class="ma-dot" cx="879.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="901.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="923.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="945.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="967.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="989.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="1011.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="1033.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="1055.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="1077.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="1099.0" cy="133.0" r="1.45" /><circle class="ma-dot" cx="868.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="890.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="912.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="934.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="956.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="978.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="1000.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="1022.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="1044.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="1066.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="1088.0" cy="153.0" r="1.45" /><circle class="ma-dot" cx="879.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="901.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="923.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="945.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="967.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="989.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="1011.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="1033.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="1055.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="1077.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="1099.0" cy="173.0" r="1.45" /><circle class="ma-dot" cx="868.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="890.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="912.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="934.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="956.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="978.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="1000.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="1022.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="1044.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="1066.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="1088.0" cy="193.0" r="1.45" /><circle class="ma-dot" cx="312.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="334.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="356.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="378.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="400.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="422.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="444.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="466.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="488.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="510.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="532.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="323.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="345.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="367.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="389.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="411.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="433.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="455.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="477.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="499.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="521.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="543.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="312.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="334.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="356.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="378.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="400.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="422.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="444.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="466.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="488.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="510.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="532.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="323.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="345.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="367.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="389.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="411.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="433.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="455.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="477.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="499.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="521.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="543.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="312.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="334.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="356.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="378.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="400.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="422.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="444.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="466.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="488.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="510.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="532.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="590.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="612.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="634.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="656.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="678.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="700.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="722.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="744.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="766.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="788.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="810.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="601.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="623.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="645.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="667.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="689.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="711.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="733.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="755.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="777.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="799.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="821.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="590.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="612.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="634.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="656.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="678.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="700.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="722.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="744.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="766.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="788.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="810.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="601.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="623.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="645.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="667.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="689.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="711.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="733.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="755.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="777.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="799.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="821.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="590.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="612.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="634.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="656.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="678.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="700.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="722.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="744.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="766.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="788.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="810.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="868.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="890.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="912.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="934.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="956.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="978.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="1000.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="1022.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="1044.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="1066.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="1088.0" cy="265.0" r="1.45" /><circle class="ma-dot" cx="879.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="901.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="923.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="945.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="967.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="989.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="1011.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="1033.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="1055.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="1077.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="1099.0" cy="285.0" r="1.45" /><circle class="ma-dot" cx="868.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="890.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="912.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="934.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="956.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="978.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="1000.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="1022.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="1044.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="1066.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="1088.0" cy="305.0" r="1.45" /><circle class="ma-dot" cx="879.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="901.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="923.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="945.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="967.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="989.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="1011.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="1033.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="1055.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="1077.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="1099.0" cy="325.0" r="1.45" /><circle class="ma-dot" cx="868.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="890.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="912.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="934.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="956.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="978.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="1000.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="1022.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="1044.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="1066.0" cy="345.0" r="1.45" /><circle class="ma-dot" cx="1088.0" cy="345.0" r="1.45" /></g>
+  <g class="a-fade" style="--d:0.26s">
+    <text class="ma-railk" x="294" y="394">Built in for every agent</text>
+    <rect class="ma-rail" x="294" y="405" width="74" height="5" /><text class="ma-raill mid" x="331.0" y="431">Policy</text><rect class="ma-rail" x="374" y="405" width="86" height="5" /><text class="ma-raill mid" x="417.0" y="431">Identity</text><rect class="ma-rail" x="466" y="405" width="146" height="5" /><text class="ma-raill mid" x="539.0" y="431">Durable runtime</text><rect class="ma-rail" x="618" y="405" width="128" height="5" /><text class="ma-raill mid" x="682.0" y="431">Observability</text><rect class="ma-rail" x="752" y="405" width="68" height="5" /><text class="ma-raill mid" x="786.0" y="431">Evals</text><rect class="ma-rail" x="826" y="405" width="112" height="5" /><text class="ma-raill mid" x="882.0" y="431">Blackboards</text><rect class="ma-rail" x="944" y="405" width="84" height="5" /><text class="ma-raill mid" x="986.0" y="431">Memory</text><rect class="ma-rail" x="1034" y="405" width="82" height="5" /><text class="ma-raill mid" x="1075.0" y="431">Sandboxes</text>
+  </g>
+  <g class="a-fade" style="--d:0.10s">
+    <text class="ma-group" x="2" y="14">Agents</text>
+    <g class="o-harness-logo" transform="translate(8 27) scale(0.6667)"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" /></g>
+    <text class="ma-caller" x="34" y="40">Codex</text>
+    <g class="o-harness-logo" transform="translate(8 53) scale(0.6667)"><path d="M17 12H12V7H2V2H17V12ZM22 22H17V12H22V22ZM7 22H2V7H7V12H12V17H7V22Z" /></g>
+    <text class="ma-caller" x="34" y="66">Pi</text>
+    <g class="o-harness-logo" transform="translate(8 79) scale(0.6667)"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" /></g>
+    <text class="ma-caller" x="34" y="92">Claude</text>
+    <g class="o-harness-logo" transform="translate(8 105) scale(0.6667)"><path d="M19.94 20.59c1.09.82 2.73.27 1.23-1.23C16.67 15 17.62 3 12.03 3S7.39 15 2.89 19.36c-1.64 1.64.14 2.05 1.23 1.23c4.23-2.86 3.95-7.91 7.91-7.91s3.68 5.05 7.91 7.91Z" /></g>
+    <text class="ma-caller" x="34" y="118">Antigravity</text>
+    <polygon class="ma-agb" points="23.2,139.0 19.6,145.2 12.4,145.2 8.8,139.0 12.4,132.8 19.6,132.8" />
+    <text class="ma-caller" x="34" y="144">Park Boss</text>
+    <polygon class="ma-ag" points="23.2,165.0 19.6,171.2 12.4,171.2 8.8,165.0 12.4,158.8 19.6,158.8" /><circle class="ma-ag-dot" cx="16.0" cy="165.0" r="1.9" />
+    <text class="ma-caller" x="34" y="170">Concierge</text>
+
+    <text class="ma-group" x="2" y="224">People</text>
+    <rect class="ma-glyph" x="4" y="239" width="24" height="18" />
+    <line class="ma-glyph-s" x1="4" y1="244.5" x2="28" y2="244.5" />
+    <line class="ma-glyph-a" x1="8" y1="249" x2="18" y2="249" />
+    <line class="ma-glyph-a" x1="8" y1="253" x2="14" y2="253" />
+    <rect class="ma-glyph-f" x="20" y="250" width="5" height="4" />
+    <text class="ma-caller" x="34" y="253">MAP console</text>
+
+    <text class="ma-group" x="2" y="304">Services</text>
+    <rect class="ma-glyph" x="4" y="317" width="24" height="18" />
+    <text class="ma-glyph-t mid" x="16" y="330">{ }</text>
+    <text class="ma-caller" x="34" y="331">REST API</text>
+    <rect class="ma-glyph-f" x="4" y="345" width="24" height="18" />
+    <text class="ma-glyph-ti mid" x="16" y="358">TS</text>
+    <text class="ma-caller" x="34" y="359">TypeScript SDK</text>
+    <rect class="ma-glyph-f" x="4" y="373" width="24" height="18" />
+    <text class="ma-glyph-ti mid" x="16" y="386">PY</text>
+    <text class="ma-caller" x="34" y="387">Python SDK</text>
+  </g>
+  <g class="a-fade" style="--d:0.18s">
+    <path class="ma-conn" d="M148,35 L156,35 L156,165 L148,165 M156,100 H192 M238,100 H268" />
+    <rect class="ma-door" x="192" y="89" width="46" height="22" />
+    <text class="ma-doort mid" x="215" y="104.5">MCP</text>
+    <rect class="ma-sock" x="268" y="86" width="12" height="28" />
+    <rect class="ma-sockb" x="272.5" y="92" width="3" height="16" />
+
+    <path class="ma-conn" d="M148,248 H192 M238,248 H268" />
+    <rect class="ma-door" x="192" y="237" width="46" height="22" />
+    <text class="ma-doort mid" x="215" y="252.5">UI</text>
+    <rect class="ma-sock" x="268" y="234" width="12" height="28" />
+    <rect class="ma-sockb" x="272.5" y="240" width="3" height="16" />
+
+    <path class="ma-conn" d="M148,326 L156,326 L156,382 L148,382 M156,354 H192 M238,354 H268" />
+    <rect class="ma-door" x="192" y="343" width="46" height="22" />
+    <text class="ma-doort mid" x="215" y="358.5">API</text>
+    <rect class="ma-sock" x="268" y="340" width="12" height="28" />
+    <rect class="ma-sockb" x="272.5" y="346" width="3" height="16" />
+  </g>
+</g>
+<g class="st s1">
+  <path class="ma-pulse" style="--d:0s" pathLength="1" d="M156,354 H268" />
+  <rect class="ma-hit" style="--d:0.24s" x="268" y="340" width="12" height="28" />
+  <g transform="rotate(-1.1 524 307)">
+    <g class="ma-card" style="--sx:-250.0px;--sy:47.0px;--tx:-157.0px;--ty:-174.0px;--d:0.08s;--t:1.52s">
+      <rect class="ma-card-bg" x="342" y="250" width="364" height="114" />
+      <rect class="ma-tag" x="352" y="259" width="76" height="19" />
+      <text class="ma-tagt mid" x="390" y="272.5">API / SDK</text>
+      <text class="ma-from" x="436" y="272.5">from Services</text>
+      <text class="ma-code" x="354" y="302"><tspan class="ma-kw">POST</tspan> /api/sessions</text>
+      <text class="ma-code" x="354" y="326"><tspan class="ma-kw">map</tspan>.sessions.<tspan class="ma-kw">create</tspan>({ kind: "coaster",</text>
+      <text class="ma-code" x="354" y="350">  harness: "codex", sandbox: "gvisor" })</text>
+    </g>
+  </g>
+  <g class="ma-pop" style="--d:1.48s"><polygon class="ma-ag" points="374.4,133.0 370.7,139.4 363.3,139.4 359.6,133.0 363.3,126.6 370.7,126.6" /><circle class="ma-ag-dot" cx="367.0" cy="133.0" r="1.9" /></g><polygon class="ma-ring" style="--d:1.52s" points="374.4,133.0 370.7,139.4 363.3,139.4 359.6,133.0 363.3,126.6 370.7,126.6" /><polygon class="ma-ring" style="--d:1.58s" points="374.4,133.0 370.7,139.4 363.3,139.4 359.6,133.0 363.3,126.6 370.7,126.6" /><g class="ma-pop" style="--d:1.66s"><polygon class="ma-ag" points="641.4,153.0 637.7,159.4 630.3,159.4 626.6,153.0 630.3,146.6 637.7,146.6" /><circle class="ma-ag-dot" cx="634.0" cy="153.0" r="1.9" /></g><polygon class="ma-ring" style="--d:1.70s" points="641.4,153.0 637.7,159.4 630.3,159.4 626.6,153.0 630.3,146.6 637.7,146.6" /><g class="ma-pop" style="--d:1.74s"><polygon class="ma-ag" points="352.4,285.0 348.7,291.4 341.3,291.4 337.6,285.0 341.3,278.6 348.7,278.6" /><circle class="ma-ag-dot" cx="345.0" cy="285.0" r="1.9" /></g><polygon class="ma-ring" style="--d:1.78s" points="352.4,285.0 348.7,291.4 341.3,291.4 337.6,285.0 341.3,278.6 348.7,278.6" />
+</g>
+<g class="st s2">
+  <path class="ma-pulse" style="--d:0s" pathLength="1" d="M148,248 H268" />
+  <rect class="ma-hit" style="--d:0.24s" x="268" y="234" width="12" height="28" />
+  <g transform="rotate(1.0 606 160)">
+    <g class="ma-card" style="--sx:-332.0px;--sy:88.0px;--tx:306.0px;--ty:-7.0px;--d:0.08s;--t:1.52s">
+      <rect class="ma-card-bg" x="444" y="102" width="324" height="116" />
+      <rect class="ma-tag" x="454" y="111" width="30" height="19" />
+      <text class="ma-tagt mid" x="469" y="124.5">UI</text>
+      <text class="ma-from" x="492" y="124.5">MAP console, from People</text>
+      <text class="ma-fl" x="456" y="151">Kind</text>
+      <rect class="ma-fv" x="518" y="137" width="136" height="20" />
+      <text class="ma-code" x="525" y="151">coder v26</text>
+      <text class="ma-fl" x="456" y="177">Env</text>
+      <rect class="ma-fv" x="518" y="163" width="136" height="20" />
+      <text class="ma-code" x="525" y="177">gvisor</text>
+      <text class="ma-fl" x="456" y="203">Tenant</text>
+      <rect class="ma-fv" x="518" y="189" width="136" height="20" />
+      <text class="ma-fvt" x="525" y="203">Developers</text>
+      <rect class="ma-btn" x="664" y="189" width="94" height="20" />
+      <text class="ma-tagt mid" x="711" y="203">Summon</text>
+    </g>
+  </g>
+  <g class="ma-pop" style="--d:1.48s"><polygon class="ma-ag" points="919.4,153.0 915.7,159.4 908.3,159.4 904.6,153.0 908.3,146.6 915.7,146.6" /><circle class="ma-ag-dot" cx="912.0" cy="153.0" r="1.9" /></g><polygon class="ma-ring" style="--d:1.52s" points="919.4,153.0 915.7,159.4 908.3,159.4 904.6,153.0 908.3,146.6 915.7,146.6" /><polygon class="ma-ring" style="--d:1.58s" points="919.4,153.0 915.7,159.4 908.3,159.4 904.6,153.0 908.3,146.6 915.7,146.6" />
+</g>
+<g class="st s3">
+  <path class="ma-pulse" style="--d:0s" pathLength="1" d="M156,100 H268" />
+  <rect class="ma-hit" style="--d:0.24s" x="268" y="86" width="12" height="28" />
+  <g transform="rotate(-1.1 511 154)">
+    <g class="ma-card" style="--sx:-237.0px;--sy:-54.0px;--tx:134.0px;--ty:131.0px;--d:0.08s;--t:1.52s">
+      <rect class="ma-card-bg" x="338" y="100" width="346" height="110" />
+      <rect class="ma-tag" x="348" y="109" width="42" height="19" />
+      <text class="ma-tagt mid" x="369" y="122.5">MCP</text>
+      <text class="ma-from" x="398" y="122.5">from Agents</text>
+      <text class="ma-code" x="350" y="151"><tspan class="ma-kw">mcp://</tspan>map/summon_agent</text>
+      <text class="ma-code" x="350" y="174">ops: ["prompt", "order", "cancel"]</text>
+      <text class="ma-code" x="350" y="197">tenant: "operations"</text>
+    </g>
+  </g>
+  <g class="ma-pop" style="--d:1.48s"><polygon class="ma-ag" points="652.4,285.0 648.7,291.4 641.3,291.4 637.6,285.0 641.3,278.6 648.7,278.6" /><circle class="ma-ag-dot" cx="645.0" cy="285.0" r="1.9" /></g><polygon class="ma-ring" style="--d:1.52s" points="652.4,285.0 648.7,291.4 641.3,291.4 637.6,285.0 641.3,278.6 648.7,278.6" /><polygon class="ma-ring" style="--d:1.58s" points="652.4,285.0 648.7,291.4 641.3,291.4 637.6,285.0 641.3,278.6 648.7,278.6" /><g class="ma-pop" style="--d:1.68s"><polygon class="ma-agb" points="674.4,285.0 670.7,291.4 663.3,291.4 659.6,285.0 663.3,278.6 670.7,278.6" /></g><polygon class="ma-ring" style="--d:1.72s" points="674.4,285.0 670.7,291.4 663.3,291.4 659.6,285.0 663.3,278.6 670.7,278.6" /><g class="ma-pop" style="--d:1.74s"><polygon class="ma-agb" points="641.4,305.0 637.7,311.4 630.3,311.4 626.6,305.0 630.3,298.6 637.7,298.6" /></g><polygon class="ma-ring" style="--d:1.78s" points="641.4,305.0 637.7,311.4 630.3,311.4 626.6,305.0 630.3,298.6 637.7,298.6" /><g class="ma-pop" style="--d:1.80s"><polygon class="ma-agb" points="663.4,305.0 659.7,311.4 652.3,311.4 648.6,305.0 652.3,298.6 659.7,298.6" /></g><polygon class="ma-ring" style="--d:1.84s" points="663.4,305.0 659.7,311.4 652.3,311.4 648.6,305.0 652.3,298.6 659.7,298.6" /><g class="ma-pop" style="--d:1.86s"><polygon class="ma-agb" points="619.4,305.0 615.7,311.4 608.3,311.4 604.6,305.0 608.3,298.6 615.7,298.6" /></g><polygon class="ma-ring" style="--d:1.90s" points="619.4,305.0 615.7,311.4 608.3,311.4 604.6,305.0 608.3,298.6 615.7,298.6" />
+</g>
+<g class="st s4">
+  <g class="ma-pop" style="--d:0.02s"><polygon class="ma-agb" points="319.4,113.0 315.7,119.4 308.3,119.4 304.6,113.0 308.3,106.6 315.7,106.6" /></g><g class="ma-pop" style="--d:0.07s"><polygon class="ma-agb" points="363.4,113.0 359.7,119.4 352.3,119.4 348.6,113.0 352.3,106.6 359.7,106.6" /></g><g class="ma-pop" style="--d:0.08s"><polygon class="ma-agb" points="385.4,113.0 381.7,119.4 374.3,119.4 370.6,113.0 374.3,106.6 381.7,106.6" /></g><g class="ma-pop" style="--d:0.09s"><polygon class="ma-ag" points="407.4,113.0 403.7,119.4 396.3,119.4 392.6,113.0 396.3,106.6 403.7,106.6" /><circle class="ma-ag-dot" cx="400.0" cy="113.0" r="1.9" /></g><g class="ma-pop" style="--d:0.13s"><polygon class="ma-agb" points="429.4,113.0 425.7,119.4 418.3,119.4 414.6,113.0 418.3,106.6 425.7,106.6" /></g><g class="ma-pop" style="--d:0.14s"><polygon class="ma-agb" points="473.4,113.0 469.7,119.4 462.3,119.4 458.6,113.0 462.3,106.6 469.7,106.6" /></g><g class="ma-pop" style="--d:0.20s"><polygon class="ma-ag" points="495.4,113.0 491.7,119.4 484.3,119.4 480.6,113.0 484.3,106.6 491.7,106.6" /><circle class="ma-ag-dot" cx="488.0" cy="113.0" r="1.9" /></g><g class="ma-pop" style="--d:0.16s"><polygon class="ma-agb" points="517.4,113.0 513.7,119.4 506.3,119.4 502.6,113.0 506.3,106.6 513.7,106.6" /></g><g class="ma-pop" style="--d:0.20s"><polygon class="ma-agb" points="539.4,113.0 535.7,119.4 528.3,119.4 524.6,113.0 528.3,106.6 535.7,106.6" /></g><g class="ma-pop" style="--d:0.02s"><polygon class="ma-agb" points="330.4,133.0 326.7,139.4 319.3,139.4 315.6,133.0 319.3,126.6 326.7,126.6" /></g><g class="ma-pop" style="--d:0.06s"><polygon class="ma-agb" points="352.4,133.0 348.7,139.4 341.3,139.4 337.6,133.0 341.3,126.6 348.7,126.6" /></g><g class="ma-pop" style="--d:0.14s"><polygon class="ma-agb" points="396.4,133.0 392.7,139.4 385.3,139.4 381.6,133.0 385.3,126.6 392.7,126.6" /></g><g class="ma-pop" style="--d:0.15s"><polygon class="ma-ag" points="418.4,133.0 414.7,139.4 407.3,139.4 403.6,133.0 407.3,126.6 414.7,126.6" /><circle class="ma-ag-dot" cx="411.0" cy="133.0" r="1.9" /></g><g class="ma-pop" style="--d:0.19s"><polygon class="ma-agb" points="462.4,133.0 458.7,139.4 451.3,139.4 447.6,133.0 451.3,126.6 458.7,126.6" /></g><g class="ma-pop" style="--d:0.24s"><polygon class="ma-agb" points="550.4,133.0 546.7,139.4 539.3,139.4 535.6,133.0 539.3,126.6 546.7,126.6" /></g><g class="ma-pop" style="--d:0.04s"><polygon class="ma-ag" points="363.4,153.0 359.7,159.4 352.3,159.4 348.6,153.0 352.3,146.6 359.7,146.6" /><circle class="ma-ag-dot" cx="356.0" cy="153.0" r="1.9" /></g><g class="ma-pop" style="--d:0.16s"><polygon class="ma-agb" points="385.4,153.0 381.7,159.4 374.3,159.4 370.6,153.0 374.3,146.6 381.7,146.6" /></g><g class="ma-pop" style="--d:0.11s"><polygon class="ma-ag" points="407.4,153.0 403.7,159.4 396.3,159.4 392.6,153.0 396.3,146.6 403.7,146.6" /><circle class="ma-ag-dot" cx="400.0" cy="153.0" r="1.9" /></g><g class="ma-pop" style="--d:0.14s"><polygon class="ma-ag" points="429.4,153.0 425.7,159.4 418.3,159.4 414.6,153.0 418.3,146.6 425.7,146.6" /><circle class="ma-ag-dot" cx="422.0" cy="153.0" r="1.9" /></g><g class="ma-pop" style="--d:0.16s"><polygon class="ma-agb" points="451.4,153.0 447.7,159.4 440.3,159.4 436.6,153.0 440.3,146.6 447.7,146.6" /></g><g class="ma-pop" style="--d:0.26s"><polygon class="ma-agb" points="473.4,153.0 469.7,159.4 462.3,159.4 458.6,153.0 462.3,146.6 469.7,146.6" /></g><g class="ma-pop" style="--d:0.20s"><polygon class="ma-agb" points="495.4,153.0 491.7,159.4 484.3,159.4 480.6,153.0 484.3,146.6 491.7,146.6" /></g><g class="ma-pop" style="--d:0.33s"><polygon class="ma-agb" points="539.4,153.0 535.7,159.4 528.3,159.4 524.6,153.0 528.3,146.6 535.7,146.6" /></g><g class="ma-pop" style="--d:0.05s"><polygon class="ma-agb" points="330.4,173.0 326.7,179.4 319.3,179.4 315.6,173.0 319.3,166.6 326.7,166.6" /></g><g class="ma-pop" style="--d:0.07s"><polygon class="ma-ag" points="352.4,173.0 348.7,179.4 341.3,179.4 337.6,173.0 341.3,166.6 348.7,166.6" /><circle class="ma-ag-dot" cx="345.0" cy="173.0" r="1.9" /></g><g class="ma-pop" style="--d:0.17s"><polygon class="ma-agb" points="374.4,173.0 370.7,179.4 363.3,179.4 359.6,173.0 363.3,166.6 370.7,166.6" /></g><g class="ma-pop" style="--d:0.17s"><polygon class="ma-agb" points="418.4,173.0 414.7,179.4 407.3,179.4 403.6,173.0 407.3,166.6 414.7,166.6" /></g><g class="ma-pop" style="--d:0.15s"><polygon class="ma-agb" points="440.4,173.0 436.7,179.4 429.3,179.4 425.6,173.0 429.3,166.6 436.7,166.6" /></g><g class="ma-pop" style="--d:0.21s"><polygon class="ma-agb" points="462.4,173.0 458.7,179.4 451.3,179.4 447.6,173.0 451.3,166.6 458.7,166.6" /></g><g class="ma-pop" style="--d:0.24s"><polygon class="ma-ag" points="506.4,173.0 502.7,179.4 495.3,179.4 491.6,173.0 495.3,166.6 502.7,166.6" /><circle class="ma-ag-dot" cx="499.0" cy="173.0" r="1.9" /></g><g class="ma-pop" style="--d:0.34s"><polygon class="ma-agb" points="528.4,173.0 524.7,179.4 517.3,179.4 513.6,173.0 517.3,166.6 524.7,166.6" /></g><g class="ma-pop" style="--d:0.29s"><polygon class="ma-agb" points="550.4,173.0 546.7,179.4 539.3,179.4 535.6,173.0 539.3,166.6 546.7,166.6" /></g><g class="ma-pop" style="--d:0.05s"><polygon class="ma-agb" points="319.4,193.0 315.7,199.4 308.3,199.4 304.6,193.0 308.3,186.6 315.7,186.6" /></g><g class="ma-pop" style="--d:0.11s"><polygon class="ma-agb" points="341.4,193.0 337.7,199.4 330.3,199.4 326.6,193.0 330.3,186.6 337.7,186.6" /></g><g class="ma-pop" style="--d:0.16s"><polygon class="ma-agb" points="363.4,193.0 359.7,199.4 352.3,199.4 348.6,193.0 352.3,186.6 359.7,186.6" /></g><g class="ma-pop" style="--d:0.16s"><polygon class="ma-agb" points="407.4,193.0 403.7,199.4 396.3,199.4 392.6,193.0 396.3,186.6 403.7,186.6" /></g><g class="ma-pop" style="--d:0.25s"><polygon class="ma-agb" points="429.4,193.0 425.7,199.4 418.3,199.4 414.6,193.0 418.3,186.6 425.7,186.6" /></g><g class="ma-pop" style="--d:0.26s"><polygon class="ma-ag" points="451.4,193.0 447.7,199.4 440.3,199.4 436.6,193.0 440.3,186.6 447.7,186.6" /><circle class="ma-ag-dot" cx="444.0" cy="193.0" r="1.9" /></g><g class="ma-pop" style="--d:0.25s"><polygon class="ma-agb" points="473.4,193.0 469.7,199.4 462.3,199.4 458.6,193.0 462.3,186.6 469.7,186.6" /></g><g class="ma-pop" style="--d:0.26s"><polygon class="ma-agb" points="495.4,193.0 491.7,199.4 484.3,199.4 480.6,193.0 484.3,186.6 491.7,186.6" /></g><g class="ma-pop" style="--d:0.31s"><polygon class="ma-agb" points="517.4,193.0 513.7,199.4 506.3,199.4 502.6,193.0 506.3,186.6 513.7,186.6" /></g><g class="ma-pop" style="--d:0.32s"><polygon class="ma-agb" points="539.4,193.0 535.7,199.4 528.3,199.4 524.6,193.0 528.3,186.6 535.7,186.6" /></g><g class="ma-pop" style="--d:0.35s"><polygon class="ma-agb" points="619.4,113.0 615.7,119.4 608.3,119.4 604.6,113.0 608.3,106.6 615.7,106.6" /></g><g class="ma-pop" style="--d:0.29s"><polygon class="ma-agb" points="641.4,113.0 637.7,119.4 630.3,119.4 626.6,113.0 630.3,106.6 637.7,106.6" /></g><g class="ma-pop" style="--d:0.38s"><polygon class="ma-agb" points="663.4,113.0 659.7,119.4 652.3,119.4 648.6,113.0 652.3,106.6 659.7,106.6" /></g><g class="ma-pop" style="--d:0.37s"><polygon class="ma-agb" points="685.4,113.0 681.7,119.4 674.3,119.4 670.6,113.0 674.3,106.6 681.7,106.6" /></g><g class="ma-pop" style="--d:0.45s"><polygon class="ma-agb" points="707.4,113.0 703.7,119.4 696.3,119.4 692.6,113.0 696.3,106.6 703.7,106.6" /></g><g class="ma-pop" style="--d:0.41s"><polygon class="ma-agb" points="751.4,113.0 747.7,119.4 740.3,119.4 736.6,113.0 740.3,106.6 747.7,106.6" /></g><g class="ma-pop" style="--d:0.51s"><polygon class="ma-agb" points="773.4,113.0 769.7,119.4 762.3,119.4 758.6,113.0 762.3,106.6 769.7,106.6" /></g><g class="ma-pop" style="--d:0.53s"><polygon class="ma-agb" points="795.4,113.0 791.7,119.4 784.3,119.4 780.6,113.0 784.3,106.6 791.7,106.6" /></g><g class="ma-pop" style="--d:0.58s"><polygon class="ma-agb" points="817.4,113.0 813.7,119.4 806.3,119.4 802.6,113.0 806.3,106.6 813.7,106.6" /></g><g class="ma-pop" style="--d:0.33s"><polygon class="ma-agb" points="608.4,133.0 604.7,139.4 597.3,139.4 593.6,133.0 597.3,126.6 604.7,126.6" /></g><g class="ma-pop" style="--d:0.40s"><polygon class="ma-agb" points="630.4,133.0 626.7,139.4 619.3,139.4 615.6,133.0 619.3,126.6 626.7,126.6" /></g><g class="ma-pop" style="--d:0.39s"><polygon class="ma-agb" points="652.4,133.0 648.7,139.4 641.3,139.4 637.6,133.0 641.3,126.6 648.7,126.6" /></g><g class="ma-pop" style="--d:0.38s"><polygon class="ma-agb" points="674.4,133.0 670.7,139.4 663.3,139.4 659.6,133.0 663.3,126.6 670.7,126.6" /></g><g class="ma-pop" style="--d:0.41s"><polygon class="ma-agb" points="696.4,133.0 692.7,139.4 685.3,139.4 681.6,133.0 685.3,126.6 692.7,126.6" /></g><g class="ma-pop" style="--d:0.42s"><polygon class="ma-ag" points="718.4,133.0 714.7,139.4 707.3,139.4 703.6,133.0 707.3,126.6 714.7,126.6" /><circle class="ma-ag-dot" cx="711.0" cy="133.0" r="1.9" /></g><g class="ma-pop" style="--d:0.47s"><polygon class="ma-agb" points="784.4,133.0 780.7,139.4 773.3,139.4 769.6,133.0 773.3,126.6 780.7,126.6" /></g><g class="ma-pop" style="--d:0.53s"><polygon class="ma-agb" points="828.4,133.0 824.7,139.4 817.3,139.4 813.6,133.0 817.3,126.6 824.7,126.6" /></g><g class="ma-pop" style="--d:0.39s"><polygon class="ma-agb" points="597.4,153.0 593.7,159.4 586.3,159.4 582.6,153.0 586.3,146.6 593.7,146.6" /></g><g class="ma-pop" style="--d:0.39s"><polygon class="ma-agb" points="619.4,153.0 615.7,159.4 608.3,159.4 604.6,153.0 608.3,146.6 615.7,146.6" /></g><g class="ma-pop" style="--d:0.40s"><polygon class="ma-agb" points="663.4,153.0 659.7,159.4 652.3,159.4 648.6,153.0 652.3,146.6 659.7,146.6" /></g><g class="ma-pop" style="--d:0.45s"><polygon class="ma-agb" points="685.4,153.0 681.7,159.4 674.3,159.4 670.6,153.0 674.3,146.6 681.7,146.6" /></g><g class="ma-pop" style="--d:0.52s"><polygon class="ma-agb" points="729.4,153.0 725.7,159.4 718.3,159.4 714.6,153.0 718.3,146.6 725.7,146.6" /></g><g class="ma-pop" style="--d:0.52s"><polygon class="ma-agb" points="751.4,153.0 747.7,159.4 740.3,159.4 736.6,153.0 740.3,146.6 747.7,146.6" /></g><g class="ma-pop" style="--d:0.55s"><polygon class="ma-agb" points="773.4,153.0 769.7,159.4 762.3,159.4 758.6,153.0 762.3,146.6 769.7,146.6" /></g><g class="ma-pop" style="--d:0.59s"><polygon class="ma-ag" points="795.4,153.0 791.7,159.4 784.3,159.4 780.6,153.0 784.3,146.6 791.7,146.6" /><circle class="ma-ag-dot" cx="788.0" cy="153.0" r="1.9" /></g><g class="ma-pop" style="--d:0.57s"><polygon class="ma-agb" points="817.4,153.0 813.7,159.4 806.3,159.4 802.6,153.0 806.3,146.6 813.7,146.6" /></g><g class="ma-pop" style="--d:0.35s"><polygon class="ma-agb" points="630.4,173.0 626.7,179.4 619.3,179.4 615.6,173.0 619.3,166.6 626.7,166.6" /></g><g class="ma-pop" style="--d:0.44s"><polygon class="ma-agb" points="652.4,173.0 648.7,179.4 641.3,179.4 637.6,173.0 641.3,166.6 648.7,166.6" /></g><g class="ma-pop" style="--d:0.40s"><polygon class="ma-agb" points="674.4,173.0 670.7,179.4 663.3,179.4 659.6,173.0 663.3,166.6 670.7,166.6" /></g><g class="ma-pop" style="--d:0.43s"><polygon class="ma-ag" points="696.4,173.0 692.7,179.4 685.3,179.4 681.6,173.0 685.3,166.6 692.7,166.6" /><circle class="ma-ag-dot" cx="689.0" cy="173.0" r="1.9" /></g><g class="ma-pop" style="--d:0.51s"><polygon class="ma-agb" points="718.4,173.0 714.7,179.4 707.3,179.4 703.6,173.0 707.3,166.6 714.7,166.6" /></g><g class="ma-pop" style="--d:0.54s"><polygon class="ma-agb" points="740.4,173.0 736.7,179.4 729.3,179.4 725.6,173.0 729.3,166.6 736.7,166.6" /></g><g class="ma-pop" style="--d:0.56s"><polygon class="ma-agb" points="762.4,173.0 758.7,179.4 751.3,179.4 747.6,173.0 751.3,166.6 758.7,166.6" /></g><g class="ma-pop" style="--d:0.52s"><polygon class="ma-agb" points="784.4,173.0 780.7,179.4 773.3,179.4 769.6,173.0 773.3,166.6 780.7,166.6" /></g><g class="ma-pop" style="--d:0.58s"><polygon class="ma-agb" points="806.4,173.0 802.7,179.4 795.3,179.4 791.6,173.0 795.3,166.6 802.7,166.6" /></g><g class="ma-pop" style="--d:0.62s"><polygon class="ma-ag" points="828.4,173.0 824.7,179.4 817.3,179.4 813.6,173.0 817.3,166.6 824.7,166.6" /><circle class="ma-ag-dot" cx="821.0" cy="173.0" r="1.9" /></g><g class="ma-pop" style="--d:0.43s"><polygon class="ma-agb" points="597.4,193.0 593.7,199.4 586.3,199.4 582.6,193.0 586.3,186.6 593.7,186.6" /></g><g class="ma-pop" style="--d:0.38s"><polygon class="ma-agb" points="619.4,193.0 615.7,199.4 608.3,199.4 604.6,193.0 608.3,186.6 615.7,186.6" /></g><g class="ma-pop" style="--d:0.47s"><polygon class="ma-ag" points="641.4,193.0 637.7,199.4 630.3,199.4 626.6,193.0 630.3,186.6 637.7,186.6" /><circle class="ma-ag-dot" cx="634.0" cy="193.0" r="1.9" /></g><g class="ma-pop" style="--d:0.43s"><polygon class="ma-ag" points="663.4,193.0 659.7,199.4 652.3,199.4 648.6,193.0 652.3,186.6 659.7,186.6" /><circle class="ma-ag-dot" cx="656.0" cy="193.0" r="1.9" /></g><g class="ma-pop" style="--d:0.49s"><polygon class="ma-ag" points="707.4,193.0 703.7,199.4 696.3,199.4 692.6,193.0 696.3,186.6 703.7,186.6" /><circle class="ma-ag-dot" cx="700.0" cy="193.0" r="1.9" /></g><g class="ma-pop" style="--d:0.55s"><polygon class="ma-agb" points="751.4,193.0 747.7,199.4 740.3,199.4 736.6,193.0 740.3,186.6 747.7,186.6" /></g><g class="ma-pop" style="--d:0.59s"><polygon class="ma-ag" points="773.4,193.0 769.7,199.4 762.3,199.4 758.6,193.0 762.3,186.6 769.7,186.6" /><circle class="ma-ag-dot" cx="766.0" cy="193.0" r="1.9" /></g><g class="ma-pop" style="--d:0.57s"><polygon class="ma-agb" points="817.4,193.0 813.7,199.4 806.3,199.4 802.6,193.0 806.3,186.6 813.7,186.6" /></g><g class="ma-pop" style="--d:0.60s"><polygon class="ma-ag" points="875.4,113.0 871.7,119.4 864.3,119.4 860.6,113.0 864.3,106.6 871.7,106.6" /><circle class="ma-ag-dot" cx="868.0" cy="113.0" r="1.9" /></g><g class="ma-pop" style="--d:0.63s"><polygon class="ma-ag" points="897.4,113.0 893.7,119.4 886.3,119.4 882.6,113.0 886.3,106.6 893.7,106.6" /><circle class="ma-ag-dot" cx="890.0" cy="113.0" r="1.9" /></g><g class="ma-pop" style="--d:0.64s"><polygon class="ma-agb" points="941.4,113.0 937.7,119.4 930.3,119.4 926.6,113.0 930.3,106.6 937.7,106.6" /></g><g class="ma-pop" style="--d:0.68s"><polygon class="ma-agb" points="963.4,113.0 959.7,119.4 952.3,119.4 948.6,113.0 952.3,106.6 959.7,106.6" /></g><g class="ma-pop" style="--d:0.72s"><polygon class="ma-agb" points="985.4,113.0 981.7,119.4 974.3,119.4 970.6,113.0 974.3,106.6 981.7,106.6" /></g><g class="ma-pop" style="--d:0.74s"><polygon class="ma-agb" points="1007.4,113.0 1003.7,119.4 996.3,119.4 992.6,113.0 996.3,106.6 1003.7,106.6" /></g><g class="ma-pop" style="--d:0.79s"><polygon class="ma-agb" points="1029.4,113.0 1025.7,119.4 1018.3,119.4 1014.6,113.0 1018.3,106.6 1025.7,106.6" /></g><g class="ma-pop" style="--d:0.77s"><polygon class="ma-agb" points="1051.4,113.0 1047.7,119.4 1040.3,119.4 1036.6,113.0 1040.3,106.6 1047.7,106.6" /></g><g class="ma-pop" style="--d:0.80s"><polygon class="ma-ag" points="1073.4,113.0 1069.7,119.4 1062.3,119.4 1058.6,113.0 1062.3,106.6 1069.7,106.6" /><circle class="ma-ag-dot" cx="1066.0" cy="113.0" r="1.9" /></g><g class="ma-pop" style="--d:0.80s"><polygon class="ma-agb" points="1095.4,113.0 1091.7,119.4 1084.3,119.4 1080.6,113.0 1084.3,106.6 1091.7,106.6" /></g><g class="ma-pop" style="--d:0.58s"><polygon class="ma-agb" points="886.4,133.0 882.7,139.4 875.3,139.4 871.6,133.0 875.3,126.6 882.7,126.6" /></g><g class="ma-pop" style="--d:0.60s"><polygon class="ma-ag" points="908.4,133.0 904.7,139.4 897.3,139.4 893.6,133.0 897.3,126.6 904.7,126.6" /><circle class="ma-ag-dot" cx="901.0" cy="133.0" r="1.9" /></g><g class="ma-pop" style="--d:0.70s"><polygon class="ma-agb" points="930.4,133.0 926.7,139.4 919.3,139.4 915.6,133.0 919.3,126.6 926.7,126.6" /></g><g class="ma-pop" style="--d:0.77s"><polygon class="ma-agb" points="974.4,133.0 970.7,139.4 963.3,139.4 959.6,133.0 963.3,126.6 970.7,126.6" /></g><g class="ma-pop" style="--d:0.72s"><polygon class="ma-agb" points="996.4,133.0 992.7,139.4 985.3,139.4 981.6,133.0 985.3,126.6 992.7,126.6" /></g><g class="ma-pop" style="--d:0.84s"><polygon class="ma-agb" points="1040.4,133.0 1036.7,139.4 1029.3,139.4 1025.6,133.0 1029.3,126.6 1036.7,126.6" /></g><g class="ma-pop" style="--d:0.86s"><polygon class="ma-agb" points="1062.4,133.0 1058.7,139.4 1051.3,139.4 1047.6,133.0 1051.3,126.6 1058.7,126.6" /></g><g class="ma-pop" style="--d:0.88s"><polygon class="ma-agb" points="1084.4,133.0 1080.7,139.4 1073.3,139.4 1069.6,133.0 1073.3,126.6 1080.7,126.6" /></g><g class="ma-pop" style="--d:0.61s"><polygon class="ma-agb" points="875.4,153.0 871.7,159.4 864.3,159.4 860.6,153.0 864.3,146.6 871.7,146.6" /></g><g class="ma-pop" style="--d:0.66s"><polygon class="ma-agb" points="897.4,153.0 893.7,159.4 886.3,159.4 882.6,153.0 886.3,146.6 893.7,146.6" /></g><g class="ma-pop" style="--d:0.75s"><polygon class="ma-agb" points="941.4,153.0 937.7,159.4 930.3,159.4 926.6,153.0 930.3,146.6 937.7,146.6" /></g><g class="ma-pop" style="--d:0.78s"><polygon class="ma-agb" points="963.4,153.0 959.7,159.4 952.3,159.4 948.6,153.0 952.3,146.6 959.7,146.6" /></g><g class="ma-pop" style="--d:0.80s"><polygon class="ma-ag" points="1029.4,153.0 1025.7,159.4 1018.3,159.4 1014.6,153.0 1018.3,146.6 1025.7,146.6" /><circle class="ma-ag-dot" cx="1022.0" cy="153.0" r="1.9" /></g><g class="ma-pop" style="--d:0.81s"><polygon class="ma-agb" points="1073.4,153.0 1069.7,159.4 1062.3,159.4 1058.6,153.0 1062.3,146.6 1069.7,146.6" /></g><g class="ma-pop" style="--d:0.91s"><polygon class="ma-ag" points="1095.4,153.0 1091.7,159.4 1084.3,159.4 1080.6,153.0 1084.3,146.6 1091.7,146.6" /><circle class="ma-ag-dot" cx="1088.0" cy="153.0" r="1.9" /></g><g class="ma-pop" style="--d:0.62s"><polygon class="ma-agb" points="886.4,173.0 882.7,179.4 875.3,179.4 871.6,173.0 875.3,166.6 882.7,166.6" /></g><g class="ma-pop" style="--d:0.66s"><polygon class="ma-agb" points="908.4,173.0 904.7,179.4 897.3,179.4 893.6,173.0 897.3,166.6 904.7,166.6" /></g><g class="ma-pop" style="--d:0.69s"><polygon class="ma-agb" points="930.4,173.0 926.7,179.4 919.3,179.4 915.6,173.0 919.3,166.6 926.7,166.6" /></g><g class="ma-pop" style="--d:0.80s"><polygon class="ma-agb" points="974.4,173.0 970.7,179.4 963.3,179.4 959.6,173.0 963.3,166.6 970.7,166.6" /></g><g class="ma-pop" style="--d:0.79s"><polygon class="ma-agb" points="996.4,173.0 992.7,179.4 985.3,179.4 981.6,173.0 985.3,166.6 992.7,166.6" /></g><g class="ma-pop" style="--d:0.85s"><polygon class="ma-agb" points="1018.4,173.0 1014.7,179.4 1007.3,179.4 1003.6,173.0 1007.3,166.6 1014.7,166.6" /></g><g class="ma-pop" style="--d:0.86s"><polygon class="ma-agb" points="1062.4,173.0 1058.7,179.4 1051.3,179.4 1047.6,173.0 1051.3,166.6 1058.7,166.6" /></g><g class="ma-pop" style="--d:0.90s"><polygon class="ma-agb" points="1084.4,173.0 1080.7,179.4 1073.3,179.4 1069.6,173.0 1073.3,166.6 1080.7,166.6" /></g><g class="ma-pop" style="--d:0.73s"><polygon class="ma-agb" points="875.4,193.0 871.7,199.4 864.3,199.4 860.6,193.0 864.3,186.6 871.7,186.6" /></g><g class="ma-pop" style="--d:0.75s"><polygon class="ma-agb" points="897.4,193.0 893.7,199.4 886.3,199.4 882.6,193.0 886.3,186.6 893.7,186.6" /></g><g class="ma-pop" style="--d:0.75s"><polygon class="ma-agb" points="941.4,193.0 937.7,199.4 930.3,199.4 926.6,193.0 930.3,186.6 937.7,186.6" /></g><g class="ma-pop" style="--d:0.78s"><polygon class="ma-agb" points="963.4,193.0 959.7,199.4 952.3,199.4 948.6,193.0 952.3,186.6 959.7,186.6" /></g><g class="ma-pop" style="--d:0.76s"><polygon class="ma-agb" points="985.4,193.0 981.7,199.4 974.3,199.4 970.6,193.0 974.3,186.6 981.7,186.6" /></g><g class="ma-pop" style="--d:0.84s"><polygon class="ma-agb" points="1007.4,193.0 1003.7,199.4 996.3,199.4 992.6,193.0 996.3,186.6 1003.7,186.6" /></g><g class="ma-pop" style="--d:0.83s"><polygon class="ma-ag" points="1029.4,193.0 1025.7,199.4 1018.3,199.4 1014.6,193.0 1018.3,186.6 1025.7,186.6" /><circle class="ma-ag-dot" cx="1022.0" cy="193.0" r="1.9" /></g><g class="ma-pop" style="--d:0.85s"><polygon class="ma-agb" points="1051.4,193.0 1047.7,199.4 1040.3,199.4 1036.6,193.0 1040.3,186.6 1047.7,186.6" /></g><g class="ma-pop" style="--d:0.89s"><polygon class="ma-agb" points="1073.4,193.0 1069.7,199.4 1062.3,199.4 1058.6,193.0 1062.3,186.6 1069.7,186.6" /></g><g class="ma-pop" style="--d:0.91s"><polygon class="ma-ag" points="1095.4,193.0 1091.7,199.4 1084.3,199.4 1080.6,193.0 1084.3,186.6 1091.7,186.6" /><circle class="ma-ag-dot" cx="1088.0" cy="193.0" r="1.9" /></g><g class="ma-pop" style="--d:0.02s"><polygon class="ma-agb" points="319.4,265.0 315.7,271.4 308.3,271.4 304.6,265.0 308.3,258.6 315.7,258.6" /></g><g class="ma-pop" style="--d:0.04s"><polygon class="ma-agb" points="341.4,265.0 337.7,271.4 330.3,271.4 326.6,265.0 330.3,258.6 337.7,258.6" /></g><g class="ma-pop" style="--d:0.05s"><polygon class="ma-ag" points="363.4,265.0 359.7,271.4 352.3,271.4 348.6,265.0 352.3,258.6 359.7,258.6" /><circle class="ma-ag-dot" cx="356.0" cy="265.0" r="1.9" /></g><g class="ma-pop" style="--d:0.13s"><polygon class="ma-agb" points="407.4,265.0 403.7,271.4 396.3,271.4 392.6,265.0 396.3,258.6 403.7,258.6" /></g><g class="ma-pop" style="--d:0.08s"><polygon class="ma-ag" points="429.4,265.0 425.7,271.4 418.3,271.4 414.6,265.0 418.3,258.6 425.7,258.6" /><circle class="ma-ag-dot" cx="422.0" cy="265.0" r="1.9" /></g><g class="ma-pop" style="--d:0.14s"><polygon class="ma-agb" points="451.4,265.0 447.7,271.4 440.3,271.4 436.6,265.0 440.3,258.6 447.7,258.6" /></g><g class="ma-pop" style="--d:0.21s"><polygon class="ma-ag" points="473.4,265.0 469.7,271.4 462.3,271.4 458.6,265.0 462.3,258.6 469.7,258.6" /><circle class="ma-ag-dot" cx="466.0" cy="265.0" r="1.9" /></g><g class="ma-pop" style="--d:0.20s"><polygon class="ma-agb" points="495.4,265.0 491.7,271.4 484.3,271.4 480.6,265.0 484.3,258.6 491.7,258.6" /></g><g class="ma-pop" style="--d:0.23s"><polygon class="ma-agb" points="517.4,265.0 513.7,271.4 506.3,271.4 502.6,265.0 506.3,258.6 513.7,258.6" /></g><g class="ma-pop" style="--d:0.02s"><polygon class="ma-agb" points="330.4,285.0 326.7,291.4 319.3,291.4 315.6,285.0 319.3,278.6 326.7,278.6" /></g><g class="ma-pop" style="--d:0.09s"><polygon class="ma-agb" points="374.4,285.0 370.7,291.4 363.3,291.4 359.6,285.0 363.3,278.6 370.7,278.6" /></g><g class="ma-pop" style="--d:0.13s"><polygon class="ma-agb" points="396.4,285.0 392.7,291.4 385.3,291.4 381.6,285.0 385.3,278.6 392.7,278.6" /></g><g class="ma-pop" style="--d:0.20s"><polygon class="ma-ag" points="440.4,285.0 436.7,291.4 429.3,291.4 425.6,285.0 429.3,278.6 436.7,278.6" /><circle class="ma-ag-dot" cx="433.0" cy="285.0" r="1.9" /></g><g class="ma-pop" style="--d:0.21s"><polygon class="ma-agb" points="462.4,285.0 458.7,291.4 451.3,291.4 447.6,285.0 451.3,278.6 458.7,278.6" /></g><g class="ma-pop" style="--d:0.20s"><polygon class="ma-agb" points="484.4,285.0 480.7,291.4 473.3,291.4 469.6,285.0 473.3,278.6 480.7,278.6" /></g><g class="ma-pop" style="--d:0.27s"><polygon class="ma-agb" points="506.4,285.0 502.7,291.4 495.3,291.4 491.6,285.0 495.3,278.6 502.7,278.6" /></g><g class="ma-pop" style="--d:0.28s"><polygon class="ma-ag" points="528.4,285.0 524.7,291.4 517.3,291.4 513.6,285.0 517.3,278.6 524.7,278.6" /><circle class="ma-ag-dot" cx="521.0" cy="285.0" r="1.9" /></g><g class="ma-pop" style="--d:0.07s"><polygon class="ma-agb" points="319.4,305.0 315.7,311.4 308.3,311.4 304.6,305.0 308.3,298.6 315.7,298.6" /></g><g class="ma-pop" style="--d:0.09s"><polygon class="ma-agb" points="363.4,305.0 359.7,311.4 352.3,311.4 348.6,305.0 352.3,298.6 359.7,298.6" /></g><g class="ma-pop" style="--d:0.10s"><polygon class="ma-agb" points="407.4,305.0 403.7,311.4 396.3,311.4 392.6,305.0 396.3,298.6 403.7,298.6" /></g><g class="ma-pop" style="--d:0.11s"><polygon class="ma-ag" points="429.4,305.0 425.7,311.4 418.3,311.4 414.6,305.0 418.3,298.6 425.7,298.6" /><circle class="ma-ag-dot" cx="422.0" cy="305.0" r="1.9" /></g><g class="ma-pop" style="--d:0.21s"><polygon class="ma-agb" points="451.4,305.0 447.7,311.4 440.3,311.4 436.6,305.0 440.3,298.6 447.7,298.6" /></g><g class="ma-pop" style="--d:0.20s"><polygon class="ma-ag" points="473.4,305.0 469.7,311.4 462.3,311.4 458.6,305.0 462.3,298.6 469.7,298.6" /><circle class="ma-ag-dot" cx="466.0" cy="305.0" r="1.9" /></g><g class="ma-pop" style="--d:0.18s"><polygon class="ma-ag" points="495.4,305.0 491.7,311.4 484.3,311.4 480.6,305.0 484.3,298.6 491.7,298.6" /><circle class="ma-ag-dot" cx="488.0" cy="305.0" r="1.9" /></g><g class="ma-pop" style="--d:0.25s"><polygon class="ma-agb" points="517.4,305.0 513.7,311.4 506.3,311.4 502.6,305.0 506.3,298.6 513.7,298.6" /></g><g class="ma-pop" style="--d:0.28s"><polygon class="ma-agb" points="539.4,305.0 535.7,311.4 528.3,311.4 524.6,305.0 528.3,298.6 535.7,298.6" /></g><g class="ma-pop" style="--d:0.04s"><polygon class="ma-agb" points="330.4,325.0 326.7,331.4 319.3,331.4 315.6,325.0 319.3,318.6 326.7,318.6" /></g><g class="ma-pop" style="--d:0.11s"><polygon class="ma-ag" points="396.4,325.0 392.7,331.4 385.3,331.4 381.6,325.0 385.3,318.6 392.7,318.6" /><circle class="ma-ag-dot" cx="389.0" cy="325.0" r="1.9" /></g><g class="ma-pop" style="--d:0.18s"><polygon class="ma-agb" points="440.4,325.0 436.7,331.4 429.3,331.4 425.6,325.0 429.3,318.6 436.7,318.6" /></g><g class="ma-pop" style="--d:0.21s"><polygon class="ma-agb" points="462.4,325.0 458.7,331.4 451.3,331.4 447.6,325.0 451.3,318.6 458.7,318.6" /></g><g class="ma-pop" style="--d:0.25s"><polygon class="ma-ag" points="506.4,325.0 502.7,331.4 495.3,331.4 491.6,325.0 495.3,318.6 502.7,318.6" /><circle class="ma-ag-dot" cx="499.0" cy="325.0" r="1.9" /></g><g class="ma-pop" style="--d:0.31s"><polygon class="ma-agb" points="528.4,325.0 524.7,331.4 517.3,331.4 513.6,325.0 517.3,318.6 524.7,318.6" /></g><g class="ma-pop" style="--d:0.31s"><polygon class="ma-agb" points="550.4,325.0 546.7,331.4 539.3,331.4 535.6,325.0 539.3,318.6 546.7,318.6" /></g><g class="ma-pop" style="--d:0.14s"><polygon class="ma-agb" points="319.4,345.0 315.7,351.4 308.3,351.4 304.6,345.0 308.3,338.6 315.7,338.6" /></g><g class="ma-pop" style="--d:0.09s"><polygon class="ma-agb" points="341.4,345.0 337.7,351.4 330.3,351.4 326.6,345.0 330.3,338.6 337.7,338.6" /></g><g class="ma-pop" style="--d:0.15s"><polygon class="ma-agb" points="363.4,345.0 359.7,351.4 352.3,351.4 348.6,345.0 352.3,338.6 359.7,338.6" /></g><g class="ma-pop" style="--d:0.18s"><polygon class="ma-agb" points="385.4,345.0 381.7,351.4 374.3,351.4 370.6,345.0 374.3,338.6 381.7,338.6" /></g><g class="ma-pop" style="--d:0.18s"><polygon class="ma-agb" points="407.4,345.0 403.7,351.4 396.3,351.4 392.6,345.0 396.3,338.6 403.7,338.6" /></g><g class="ma-pop" style="--d:0.26s"><polygon class="ma-ag" points="451.4,345.0 447.7,351.4 440.3,351.4 436.6,345.0 440.3,338.6 447.7,338.6" /><circle class="ma-ag-dot" cx="444.0" cy="345.0" r="1.9" /></g><g class="ma-pop" style="--d:0.25s"><polygon class="ma-agb" points="473.4,345.0 469.7,351.4 462.3,351.4 458.6,345.0 462.3,338.6 469.7,338.6" /></g><g class="ma-pop" style="--d:0.25s"><polygon class="ma-agb" points="495.4,345.0 491.7,351.4 484.3,351.4 480.6,345.0 484.3,338.6 491.7,338.6" /></g><g class="ma-pop" style="--d:0.33s"><polygon class="ma-agb" points="517.4,345.0 513.7,351.4 506.3,351.4 502.6,345.0 506.3,338.6 513.7,338.6" /></g><g class="ma-pop" style="--d:0.29s"><polygon class="ma-agb" points="539.4,345.0 535.7,351.4 528.3,351.4 524.6,345.0 528.3,338.6 535.7,338.6" /></g><g class="ma-pop" style="--d:0.34s"><polygon class="ma-agb" points="597.4,265.0 593.7,271.4 586.3,271.4 582.6,265.0 586.3,258.6 593.7,258.6" /></g><g class="ma-pop" style="--d:0.37s"><polygon class="ma-agb" points="619.4,265.0 615.7,271.4 608.3,271.4 604.6,265.0 608.3,258.6 615.7,258.6" /></g><g class="ma-pop" style="--d:0.29s"><polygon class="ma-agb" points="641.4,265.0 637.7,271.4 630.3,271.4 626.6,265.0 630.3,258.6 637.7,258.6" /></g><g class="ma-pop" style="--d:0.34s"><polygon class="ma-agb" points="663.4,265.0 659.7,271.4 652.3,271.4 648.6,265.0 652.3,258.6 659.7,258.6" /></g><g class="ma-pop" style="--d:0.43s"><polygon class="ma-agb" points="685.4,265.0 681.7,271.4 674.3,271.4 670.6,265.0 674.3,258.6 681.7,258.6" /></g><g class="ma-pop" style="--d:0.41s"><polygon class="ma-agb" points="707.4,265.0 703.7,271.4 696.3,271.4 692.6,265.0 696.3,258.6 703.7,258.6" /></g><g class="ma-pop" style="--d:0.39s"><polygon class="ma-ag" points="729.4,265.0 725.7,271.4 718.3,271.4 714.6,265.0 718.3,258.6 725.7,258.6" /><circle class="ma-ag-dot" cx="722.0" cy="265.0" r="1.9" /></g><g class="ma-pop" style="--d:0.44s"><polygon class="ma-ag" points="751.4,265.0 747.7,271.4 740.3,271.4 736.6,265.0 740.3,258.6 747.7,258.6" /><circle class="ma-ag-dot" cx="744.0" cy="265.0" r="1.9" /></g><g class="ma-pop" style="--d:0.47s"><polygon class="ma-agb" points="795.4,265.0 791.7,271.4 784.3,271.4 780.6,265.0 784.3,258.6 791.7,258.6" /></g><g class="ma-pop" style="--d:0.52s"><polygon class="ma-agb" points="817.4,265.0 813.7,271.4 806.3,271.4 802.6,265.0 806.3,258.6 813.7,258.6" /></g><g class="ma-pop" style="--d:0.33s"><polygon class="ma-agb" points="608.4,285.0 604.7,291.4 597.3,291.4 593.6,285.0 597.3,278.6 604.7,278.6" /></g><g class="ma-pop" style="--d:0.35s"><polygon class="ma-agb" points="630.4,285.0 626.7,291.4 619.3,291.4 615.6,285.0 619.3,278.6 626.7,278.6" /></g><g class="ma-pop" style="--d:0.37s"><polygon class="ma-agb" points="696.4,285.0 692.7,291.4 685.3,291.4 681.6,285.0 685.3,278.6 692.7,278.6" /></g><g class="ma-pop" style="--d:0.58s"><polygon class="ma-agb" points="828.4,285.0 824.7,291.4 817.3,291.4 813.6,285.0 817.3,278.6 824.7,278.6" /></g><g class="ma-pop" style="--d:0.39s"><polygon class="ma-agb" points="597.4,305.0 593.7,311.4 586.3,311.4 582.6,305.0 586.3,298.6 593.7,298.6" /></g><g class="ma-pop" style="--d:0.40s"><polygon class="ma-agb" points="685.4,305.0 681.7,311.4 674.3,311.4 670.6,305.0 674.3,298.6 681.7,298.6" /></g><g class="ma-pop" style="--d:0.42s"><polygon class="ma-agb" points="707.4,305.0 703.7,311.4 696.3,311.4 692.6,305.0 696.3,298.6 703.7,298.6" /></g><g class="ma-pop" style="--d:0.46s"><polygon class="ma-agb" points="729.4,305.0 725.7,311.4 718.3,311.4 714.6,305.0 718.3,298.6 725.7,298.6" /></g><g class="ma-pop" style="--d:0.49s"><polygon class="ma-ag" points="751.4,305.0 747.7,311.4 740.3,311.4 736.6,305.0 740.3,298.6 747.7,298.6" /><circle class="ma-ag-dot" cx="744.0" cy="305.0" r="1.9" /></g><g class="ma-pop" style="--d:0.56s"><polygon class="ma-agb" points="795.4,305.0 791.7,311.4 784.3,311.4 780.6,305.0 784.3,298.6 791.7,298.6" /></g><g class="ma-pop" style="--d:0.61s"><polygon class="ma-agb" points="817.4,305.0 813.7,311.4 806.3,311.4 802.6,305.0 806.3,298.6 813.7,298.6" /></g><g class="ma-pop" style="--d:0.34s"><polygon class="ma-agb" points="608.4,325.0 604.7,331.4 597.3,331.4 593.6,325.0 597.3,318.6 604.7,318.6" /></g><g class="ma-pop" style="--d:0.44s"><polygon class="ma-agb" points="652.4,325.0 648.7,331.4 641.3,331.4 637.6,325.0 641.3,318.6 648.7,318.6" /></g><g class="ma-pop" style="--d:0.46s"><polygon class="ma-ag" points="674.4,325.0 670.7,331.4 663.3,331.4 659.6,325.0 663.3,318.6 670.7,318.6" /><circle class="ma-ag-dot" cx="667.0" cy="325.0" r="1.9" /></g><g class="ma-pop" style="--d:0.44s"><polygon class="ma-agb" points="696.4,325.0 692.7,331.4 685.3,331.4 681.6,325.0 685.3,318.6 692.7,318.6" /></g><g class="ma-pop" style="--d:0.53s"><polygon class="ma-agb" points="718.4,325.0 714.7,331.4 707.3,331.4 703.6,325.0 707.3,318.6 714.7,318.6" /></g><g class="ma-pop" style="--d:0.49s"><polygon class="ma-agb" points="740.4,325.0 736.7,331.4 729.3,331.4 725.6,325.0 729.3,318.6 736.7,318.6" /></g><g class="ma-pop" style="--d:0.59s"><polygon class="ma-ag" points="762.4,325.0 758.7,331.4 751.3,331.4 747.6,325.0 751.3,318.6 758.7,318.6" /><circle class="ma-ag-dot" cx="755.0" cy="325.0" r="1.9" /></g><g class="ma-pop" style="--d:0.56s"><polygon class="ma-agb" points="784.4,325.0 780.7,331.4 773.3,331.4 769.6,325.0 773.3,318.6 780.7,318.6" /></g><g class="ma-pop" style="--d:0.61s"><polygon class="ma-agb" points="828.4,325.0 824.7,331.4 817.3,331.4 813.6,325.0 817.3,318.6 824.7,318.6" /></g><g class="ma-pop" style="--d:0.45s"><polygon class="ma-ag" points="619.4,345.0 615.7,351.4 608.3,351.4 604.6,345.0 608.3,338.6 615.7,338.6" /><circle class="ma-ag-dot" cx="612.0" cy="345.0" r="1.9" /></g><g class="ma-pop" style="--d:0.38s"><polygon class="ma-agb" points="641.4,345.0 637.7,351.4 630.3,351.4 626.6,345.0 630.3,338.6 637.7,338.6" /></g><g class="ma-pop" style="--d:0.44s"><polygon class="ma-agb" points="685.4,345.0 681.7,351.4 674.3,351.4 670.6,345.0 674.3,338.6 681.7,338.6" /></g><g class="ma-pop" style="--d:0.52s"><polygon class="ma-agb" points="707.4,345.0 703.7,351.4 696.3,351.4 692.6,345.0 696.3,338.6 703.7,338.6" /></g><g class="ma-pop" style="--d:0.52s"><polygon class="ma-ag" points="729.4,345.0 725.7,351.4 718.3,351.4 714.6,345.0 718.3,338.6 725.7,338.6" /><circle class="ma-ag-dot" cx="722.0" cy="345.0" r="1.9" /></g><g class="ma-pop" style="--d:0.52s"><polygon class="ma-ag" points="751.4,345.0 747.7,351.4 740.3,351.4 736.6,345.0 740.3,338.6 747.7,338.6" /><circle class="ma-ag-dot" cx="744.0" cy="345.0" r="1.9" /></g><g class="ma-pop" style="--d:0.52s"><polygon class="ma-ag" points="773.4,345.0 769.7,351.4 762.3,351.4 758.6,345.0 762.3,338.6 769.7,338.6" /><circle class="ma-ag-dot" cx="766.0" cy="345.0" r="1.9" /></g><g class="ma-pop" style="--d:0.58s"><polygon class="ma-agb" points="817.4,345.0 813.7,351.4 806.3,351.4 802.6,345.0 806.3,338.6 813.7,338.6" /></g><g class="ma-pop" style="--d:0.57s"><polygon class="ma-agb" points="897.4,265.0 893.7,271.4 886.3,271.4 882.6,265.0 886.3,258.6 893.7,258.6" /></g><g class="ma-pop" style="--d:0.64s"><polygon class="ma-ag" points="941.4,265.0 937.7,271.4 930.3,271.4 926.6,265.0 930.3,258.6 937.7,258.6" /><circle class="ma-ag-dot" cx="934.0" cy="265.0" r="1.9" /></g><g class="ma-pop" style="--d:0.73s"><polygon class="ma-agb" points="963.4,265.0 959.7,271.4 952.3,271.4 948.6,265.0 952.3,258.6 959.7,258.6" /></g><g class="ma-pop" style="--d:0.66s"><polygon class="ma-agb" points="985.4,265.0 981.7,271.4 974.3,271.4 970.6,265.0 974.3,258.6 981.7,258.6" /></g><g class="ma-pop" style="--d:0.79s"><polygon class="ma-agb" points="1029.4,265.0 1025.7,271.4 1018.3,271.4 1014.6,265.0 1018.3,258.6 1025.7,258.6" /></g><g class="ma-pop" style="--d:0.81s"><polygon class="ma-ag" points="1073.4,265.0 1069.7,271.4 1062.3,271.4 1058.6,265.0 1062.3,258.6 1069.7,258.6" /><circle class="ma-ag-dot" cx="1066.0" cy="265.0" r="1.9" /></g><g class="ma-pop" style="--d:0.85s"><polygon class="ma-agb" points="1095.4,265.0 1091.7,271.4 1084.3,271.4 1080.6,265.0 1084.3,258.6 1091.7,258.6" /></g><g class="ma-pop" style="--d:0.61s"><polygon class="ma-agb" points="908.4,285.0 904.7,291.4 897.3,291.4 893.6,285.0 897.3,278.6 904.7,278.6" /></g><g class="ma-pop" style="--d:0.67s"><polygon class="ma-agb" points="930.4,285.0 926.7,291.4 919.3,291.4 915.6,285.0 919.3,278.6 926.7,278.6" /></g><g class="ma-pop" style="--d:0.65s"><polygon class="ma-ag" points="952.4,285.0 948.7,291.4 941.3,291.4 937.6,285.0 941.3,278.6 948.7,278.6" /><circle class="ma-ag-dot" cx="945.0" cy="285.0" r="1.9" /></g><g class="ma-pop" style="--d:0.73s"><polygon class="ma-agb" points="974.4,285.0 970.7,291.4 963.3,291.4 959.6,285.0 963.3,278.6 970.7,278.6" /></g><g class="ma-pop" style="--d:0.69s"><polygon class="ma-ag" points="996.4,285.0 992.7,291.4 985.3,291.4 981.6,285.0 985.3,278.6 992.7,278.6" /><circle class="ma-ag-dot" cx="989.0" cy="285.0" r="1.9" /></g><g class="ma-pop" style="--d:0.80s"><polygon class="ma-agb" points="1040.4,285.0 1036.7,291.4 1029.3,291.4 1025.6,285.0 1029.3,278.6 1036.7,278.6" /></g><g class="ma-pop" style="--d:0.78s"><polygon class="ma-agb" points="1062.4,285.0 1058.7,291.4 1051.3,291.4 1047.6,285.0 1051.3,278.6 1058.7,278.6" /></g><g class="ma-pop" style="--d:0.79s"><polygon class="ma-agb" points="1084.4,285.0 1080.7,291.4 1073.3,291.4 1069.6,285.0 1073.3,278.6 1080.7,278.6" /></g><g class="ma-pop" style="--d:0.91s"><polygon class="ma-agb" points="1106.4,285.0 1102.7,291.4 1095.3,291.4 1091.6,285.0 1095.3,278.6 1102.7,278.6" /></g><g class="ma-pop" style="--d:0.67s"><polygon class="ma-agb" points="919.4,305.0 915.7,311.4 908.3,311.4 904.6,305.0 908.3,298.6 915.7,298.6" /></g><g class="ma-pop" style="--d:0.67s"><polygon class="ma-agb" points="941.4,305.0 937.7,311.4 930.3,311.4 926.6,305.0 930.3,298.6 937.7,298.6" /></g><g class="ma-pop" style="--d:0.76s"><polygon class="ma-agb" points="963.4,305.0 959.7,311.4 952.3,311.4 948.6,305.0 952.3,298.6 959.7,298.6" /></g><g class="ma-pop" style="--d:0.78s"><polygon class="ma-agb" points="985.4,305.0 981.7,311.4 974.3,311.4 970.6,305.0 974.3,298.6 981.7,298.6" /></g><g class="ma-pop" style="--d:0.80s"><polygon class="ma-agb" points="1029.4,305.0 1025.7,311.4 1018.3,311.4 1014.6,305.0 1018.3,298.6 1025.7,298.6" /></g><g class="ma-pop" style="--d:0.83s"><polygon class="ma-agb" points="1073.4,305.0 1069.7,311.4 1062.3,311.4 1058.6,305.0 1062.3,298.6 1069.7,298.6" /></g><g class="ma-pop" style="--d:0.82s"><polygon class="ma-agb" points="1095.4,305.0 1091.7,311.4 1084.3,311.4 1080.6,305.0 1084.3,298.6 1091.7,298.6" /></g><g class="ma-pop" style="--d:0.68s"><polygon class="ma-agb" points="886.4,325.0 882.7,331.4 875.3,331.4 871.6,325.0 875.3,318.6 882.7,318.6" /></g><g class="ma-pop" style="--d:0.64s"><polygon class="ma-agb" points="908.4,325.0 904.7,331.4 897.3,331.4 893.6,325.0 897.3,318.6 904.7,318.6" /></g><g class="ma-pop" style="--d:0.72s"><polygon class="ma-agb" points="930.4,325.0 926.7,331.4 919.3,331.4 915.6,325.0 919.3,318.6 926.7,318.6" /></g><g class="ma-pop" style="--d:0.79s"><polygon class="ma-agb" points="996.4,325.0 992.7,331.4 985.3,331.4 981.6,325.0 985.3,318.6 992.7,318.6" /></g><g class="ma-pop" style="--d:0.86s"><polygon class="ma-agb" points="1040.4,325.0 1036.7,331.4 1029.3,331.4 1025.6,325.0 1029.3,318.6 1036.7,318.6" /></g><g class="ma-pop" style="--d:0.89s"><polygon class="ma-ag" points="1062.4,325.0 1058.7,331.4 1051.3,331.4 1047.6,325.0 1051.3,318.6 1058.7,318.6" /><circle class="ma-ag-dot" cx="1055.0" cy="325.0" r="1.9" /></g><g class="ma-pop" style="--d:0.90s"><polygon class="ma-agb" points="1084.4,325.0 1080.7,331.4 1073.3,331.4 1069.6,325.0 1073.3,318.6 1080.7,318.6" /></g><g class="ma-pop" style="--d:0.66s"><polygon class="ma-agb" points="875.4,345.0 871.7,351.4 864.3,351.4 860.6,345.0 864.3,338.6 871.7,338.6" /></g><g class="ma-pop" style="--d:0.75s"><polygon class="ma-ag" points="897.4,345.0 893.7,351.4 886.3,351.4 882.6,345.0 886.3,338.6 893.7,338.6" /><circle class="ma-ag-dot" cx="890.0" cy="345.0" r="1.9" /></g><g class="ma-pop" style="--d:0.77s"><polygon class="ma-agb" points="919.4,345.0 915.7,351.4 908.3,351.4 904.6,345.0 908.3,338.6 915.7,338.6" /></g><g class="ma-pop" style="--d:0.80s"><polygon class="ma-agb" points="963.4,345.0 959.7,351.4 952.3,351.4 948.6,345.0 952.3,338.6 959.7,338.6" /></g><g class="ma-pop" style="--d:0.82s"><polygon class="ma-agb" points="1007.4,345.0 1003.7,351.4 996.3,351.4 992.6,345.0 996.3,338.6 1003.7,338.6" /></g><g class="ma-pop" style="--d:0.91s"><polygon class="ma-agb" points="1073.4,345.0 1069.7,351.4 1062.3,351.4 1058.6,345.0 1062.3,338.6 1069.7,338.6" /></g>
+  <rect class="ma-rail-lit a-grow-x" style="--d:0.25s;--t:0.35s" x="294" y="405" width="74" height="5" /><rect class="ma-rail-lit a-grow-x" style="--d:0.33s;--t:0.35s" x="374" y="405" width="86" height="5" /><rect class="ma-rail-lit a-grow-x" style="--d:0.41s;--t:0.35s" x="466" y="405" width="146" height="5" /><rect class="ma-rail-lit a-grow-x" style="--d:0.49s;--t:0.35s" x="618" y="405" width="128" height="5" /><rect class="ma-rail-lit a-grow-x" style="--d:0.57s;--t:0.35s" x="752" y="405" width="68" height="5" /><rect class="ma-rail-lit a-grow-x" style="--d:0.65s;--t:0.35s" x="826" y="405" width="112" height="5" /><rect class="ma-rail-lit a-grow-x" style="--d:0.73s;--t:0.35s" x="944" y="405" width="84" height="5" /><rect class="ma-rail-lit a-grow-x" style="--d:0.81s;--t:0.35s" x="1034" y="405" width="82" height="5" />
+</g>
+</svg>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Slide 21: The runtime powering Flea Circus: MAP walkthrough video + live link -->
       <section
         class="slide is-wide"
         data-part="MAP Runtime"
@@ -4248,33 +4716,6 @@
             </div>
           </div>
         </div>
-      </section>
-
-      <!-- Slide 26: Where This Breaks -->
-      <section
-        class="slide"
-        data-part="Counterarguments"
-        data-title="Where this breaks"
-        data-desc="One firsthand failure and the three competing bets on the harness layer."
-        data-notes="Act 5A (36:30). Share one firsthand platform failure and what changed. Present Martin Casado's three hypotheses honestly (Jul 2026) and explain why domain ontology, policy boundaries, verification verdicts, and product surfaces survive whichever runtime wins."
-      >
-        <div class="z-main s0">
-          <h2>Where this breaks</h2>
-          <div class="placeholder-note a-fade" style="--d:0.1s">
-            Firsthand case not yet chosen.
-            <span>One real platform failure and what we deleted.</span>
-          </div>
-          <h3 class="bet-head a-fade" style="--d:0.3s">Three bets on the harness <span>(Martin Casado)</span></h3>
-          <ul class="bet-list">
-            <li class="a-fade" style="--d:0.4s">Models absorb the harness.</li>
-            <li class="a-fade" style="--d:0.5s">Vertical stacks out-execute platforms.</li>
-            <li class="a-fade" style="--d:0.6s">Independent platforms hold the middle.</li>
-          </ul>
-        </div>
-        <aside class="z-margin s0">
-          <p class="a-fade" style="--d:0.8s"><strong>What survives all three bets.</strong></p>
-          <p class="a-fade" style="--d:0.9s">Your ontology, your policy boundary, your verification verdicts, and your task fabric.</p>
-        </aside>
       </section>
 
       <!-- Slide 26: Closing, two challenges in reversed order (held through Q&A) -->
