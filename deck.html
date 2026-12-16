@@ -1863,6 +1863,112 @@
         }
       }
 
+      /* Slide 19: execution spectrum monospace code snippets */
+      .fig .t-code {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        fill: var(--ink);
+      }
+      .fig .t-code-c {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        fill: var(--ink-3);
+      }
+
+      /* Slide 20: MAP runtime walkthrough video + live link */
+      .map-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        margin-bottom: clamp(0.65rem, 1.8cqh, 1.25rem);
+      }
+      .map-head h2 {
+        margin: 0;
+      }
+      .map-live-link {
+        font-size: max(0.95rem, min(1.3cqw, 2.3cqh));
+        font-weight: var(--w-strong);
+        color: var(--signal);
+        text-decoration: underline;
+        text-decoration-thickness: 1.5px;
+        text-underline-offset: 0.18em;
+        white-space: nowrap;
+      }
+      .map-live-link:hover,
+      .map-live-link:focus-visible {
+        color: var(--ink);
+      }
+      .map-vid-wrap {
+        position: relative;
+        width: 100%;
+        max-width: min(100%, calc(72cqh * 16 / 10));
+        max-height: 72cqh;
+        aspect-ratio: 16 / 10;
+        margin: 0 auto;
+        border: var(--hair);
+        background: var(--paper) url('img/map-console-poster.jpg') center / contain no-repeat;
+      }
+      .map-vid-wrap .vid-stage:focus:not(:focus-visible) {
+        outline: none;
+      }
+
+      /* Slide 22: Flea Circus concrete architecture + Dogwood temporal policy */
+      .fig.is-fc-stack svg {
+        max-height: max(230px, 50cqh);
+      }
+      .fc-policy-row {
+        margin-top: clamp(0.75rem, 2cqh, 1.35rem);
+        padding-top: clamp(0.65rem, 1.6cqh, 1.05rem);
+        border-top: var(--hair);
+        display: grid;
+        grid-template-columns: minmax(0, 1.88fr) minmax(0, 1fr);
+        column-gap: clamp(1.5rem, 3.2cqw, 3rem);
+        align-items: start;
+      }
+      .fc-policy {
+        margin: 0;
+        font-family: var(--font-mono);
+        font-size: max(0.66rem, min(0.94cqw, 1.68cqh));
+        line-height: 1.5;
+        color: var(--ink);
+        white-space: pre;
+        overflow-x: auto;
+      }
+      .fc-policy .pk {
+        color: var(--data-2);
+        font-weight: 400;
+      }
+      .fc-policy .pa {
+        color: var(--ink-3);
+      }
+      .fc-pol-head {
+        margin: 0;
+        font-size: max(1rem, min(1.38cqw, 2.45cqh));
+        font-weight: var(--w-strong);
+        line-height: 1.25;
+        color: var(--ink);
+      }
+      .fc-pol-body {
+        margin: 0.35em 0 0;
+        font-size: max(0.9rem, min(1.18cqw, 2.1cqh));
+        line-height: 1.4;
+        color: var(--ink-2);
+        text-wrap: pretty;
+      }
+      .fc-pol-body code {
+        font-family: var(--font-mono);
+        font-size: 0.88em;
+        color: var(--data-2);
+      }
+      @container stage (max-width: 900px) {
+        .fc-policy-row {
+          grid-template-columns: minmax(0, 1fr);
+          row-gap: 0.9rem;
+        }
+      }
+
       /* Slides 19 to 23: boundaries, spans, and fences */
       .o-fr-dot { fill: none; stroke: var(--fig-accent-70); stroke-width: 1.5; stroke-dasharray: 0.5 4; stroke-linecap: round; }
       .o-fr-thin { fill: none; stroke: var(--data-2); stroke-width: 1.25; }
@@ -1874,18 +1980,46 @@
       .o-cell-k { fill: var(--fig-accent-45); stroke: var(--fig-accent-70); stroke-width: 1.2; }
       .fig .t-noun { font-size: 25px; font-weight: 560; }
 
-      /* Slide 27: five platform demands beside four product demands */
-      .two-col.demand .ledger-list li {
-        padding: 0.6rem 0;
-        font-size: clamp(1.02rem, 0.8rem + 0.55cqw, 1.3rem);
+      /* Slide 26: Closing two challenges in reversed order (Platform first, then Software and work) */
+      .conclude-cols {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(2.8rem, 5.8cqw, 5.5rem);
+        align-items: start;
+      }
+      .slide .conclude-col .ch-lead {
+        margin: 0 0 clamp(0.65rem, 1.8cqh, 1.15rem);
+        font-size: max(1.12rem, min(1.75cqw, 3.1cqh));
+        line-height: 1.25;
+        color: var(--ink-2);
+      }
+      .slide .conclude-head {
+        margin: 0;
+        font-size: max(2rem, min(3.7cqw, 6.6cqh));
+        font-weight: 480;
+        line-height: 1.07;
+        letter-spacing: -0.024em;
+        word-spacing: normal;
+        color: var(--ink);
+      }
+      .conclude-col .ch-rule {
+        margin: clamp(1.1rem, 3.1cqh, 2rem) 0 clamp(1.05rem, 2.8cqh, 1.85rem);
+        width: 100%;
+      }
+      .conclude-col .ch-rule.is-steel {
+        border-top: 2px solid var(--data-2);
+      }
+      .conclude-col .ledger-list li {
+        padding: clamp(0.55rem, 1.35cqh, 0.82rem) 0;
+        font-size: clamp(1.05rem, 0.82rem + 0.62cqw, 1.38rem);
         line-height: 1.36;
         text-wrap: pretty;
       }
-      .two-col.demand .ledger-list li:first-child {
+      .conclude-col .ledger-list li:first-child {
         padding-top: 0;
       }
       .demand-url {
-        margin: clamp(1.1rem, 3.4cqh, 2.4rem) 0 0;
+        margin: clamp(1.35rem, 3.8cqh, 2.5rem) 0 0;
         text-align: right;
         font-size: clamp(1.15rem, 0.85rem + 0.7cqw, 1.6rem);
         line-height: 1.3;
@@ -1925,7 +2059,8 @@
           overflow-y: auto;
           row-gap: 1.5rem;
         }
-        .two-col {
+        .two-col,
+        .conclude-cols {
           grid-template-columns: minmax(0, 1fr);
         }
         .flea {
@@ -3417,12 +3552,12 @@
         class="slide is-wide"
         data-part="Platform Stack"
         data-title="Functional view of an agent platform"
-        data-desc="Harness runtime hosting agent hexagons interspersed with real harness logos and on-demand execution environments with distinct sandbox shapes, flanked by ingress and egress agent gateway mesh boxes, backed by identity, registry, memory, observability and evals, and blackboards, mediating inputs (including timers) and outputs (APIs, MCP servers, other agents, artifacts, events, and people)."
-        data-notes="Functional architecture (about 2:00). Before diving into each hard problem, here is the functional view of an agent platform stack. Start at the core: a harness runtime holding running agents, making room for real harnesses like Codex, Pi, Claude, and Antigravity, with dotted lines out to ephemeral execution environments whenever an agent needs to run untrusted code in different flavors of sandboxes. Click: flanking both sides are agent gateway mesh boxes, one at ingress to the left of the harness runtime and one at egress to the right of the execution environments, mediating all communication into and out of agents without making the runtime or sandboxes part of the mesh. Click: zoom out to the broader agent platform. Above sit the identity provider, feeding scoped credentials down into the runtime, and the agent registry, where the runtime registers agents upward. Click: along the bottom sit observability and evals combined in the center, fed by the runtime and sandboxes; memory on the left backing the harness runtime and linked to observability and evals; and blackboards on the right with bidirectional state flow up and down to the execution environments. Click: outside the platform, inputs on the left (people, agents, events, services, and timers) call in through ingress, and outputs on the right (APIs, MCP servers, other agents, artifacts, events, and people) connect bidirectionally through egress. Now let’s unpack the hardest pieces of this stack."
+        data-desc="Harness runtime hosting agent hexagons interspersed with real harness logos and on-demand execution environments with distinct sandbox shapes, flanked by ingress and egress agent gateway mesh boxes, backed by identity, registry, memory, observability and evals, and blackboards, mediating inputs (people, agents, events, services, timers, and tasks) and outputs (APIs, MCP servers, other agents, artifacts, events, people, and tasks)."
+        data-notes="Functional architecture (about 2:00). Before diving into each hard problem, here is the functional view of an agent platform stack. Start at the core: a harness runtime holding running agents, making room for real harnesses like Codex, Pi, Claude, and Antigravity, with dotted lines out to ephemeral execution environments whenever an agent needs to run untrusted code in different flavors of sandboxes. Click: flanking both sides are agent gateway mesh boxes, one at ingress to the left of the harness runtime and one at egress to the right of the execution environments, mediating all communication into and out of agents without making the runtime or sandboxes part of the mesh. Click: zoom out to the broader agent platform. Above sit the identity provider, feeding scoped credentials down into the runtime, and the agent registry, where the runtime registers agents upward. Click: along the bottom sit observability and evals combined in the center, fed by the runtime and sandboxes; memory on the left backing the harness runtime and linked to observability and evals; and blackboards on the right with bidirectional state flow up and down to the execution environments. Click: outside the platform, inputs on the left (people, agents, events, services, timers, and tasks) call in through ingress, and outputs on the right (APIs, MCP servers, other agents, artifacts, events, people, and tasks) connect bidirectionally through egress. Now let’s unpack the hardest pieces of this stack."
       >
         <div class="z-main">
           <figure class="fig is-arch">
-            <svg viewBox="0 0 1120 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Functional architecture of an agent platform. At the core, a harness runtime displays four agent hexagons interspersed organically with four monochrome harness logos (Codex, Pi, Claude, and Antigravity), connected via dotted lines to execution environments holding four distinct sandbox shapes (triangle, square, pentagon, and hexagon) for untrusted code. Two agent gateway mesh boxes flank the core: ingress to the left of the harness runtime and egress to the right of execution environments. Inside the broader agent platform box sit an identity provider feeding into the runtime, an agent registry updated upward by the runtime, and along the bottom memory (linked to harness runtime and observability and evals), observability and evals (fed by runtime and execution environments), and blackboards (connected bidirectionally up and down to execution environments). Outside on the left, an Inputs box containing people, agents, events, services, and timers calls into ingress. Outside on the right, an Outputs box containing APIs, MCP servers, other agents, artifacts, events, and people connects bidirectionally through egress.">
+            <svg viewBox="0 0 1120 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Functional architecture of an agent platform. At the core, a harness runtime displays four agent hexagons interspersed organically with four monochrome harness logos (Codex, Pi, Claude, and Antigravity), connected via dotted lines to execution environments holding four distinct sandbox shapes (triangle, square, pentagon, and hexagon) for untrusted code. Two agent gateway mesh boxes flank the core: ingress to the left of the harness runtime and egress to the right of execution environments. Inside the broader agent platform box sit an identity provider feeding into the runtime, an agent registry updated upward by the runtime, and along the bottom memory (linked to harness runtime and observability and evals), observability and evals (fed by runtime and execution environments), and blackboards (connected bidirectionally up and down to execution environments). Outside on the left, an Inputs box containing people, agents, events, services, timers, and tasks calls into ingress. Outside on the right, an Outputs box containing APIs, MCP servers, other agents, artifacts, events, people, and tasks connects bidirectionally through egress.">
 <g class="fragment f1"></g><g class="fragment f2"></g><g class="fragment f3"></g><g class="fragment f4"></g>
 <g class="st s2">
   <rect x="196" y="6" width="728" height="548" class="o-plat a-fade" style="--d:0s;--t:0.45s" />
@@ -3508,58 +3643,70 @@
 </g>
 <g class="st s4">
   <g class="a-rise" style="--d:0.05s">
-    <rect x="6" y="142" width="160" height="308" class="o-box" />
-    <text x="22" y="170" class="t-name">Inputs</text>
-    <line x1="22" y1="182" x2="150" y2="182" class="l-rule" />
-    <circle cx="34" cy="209" r="5" class="o-person" />
-    <path d="M24,226 C24,218 44,218 44,226 Z" class="o-person" />
-    <text x="56" y="222" class="t-line">People</text>
-    <polygon points="34,254 43.5,259.5 43.5,270.5 34,276 24.5,270.5 24.5,259.5" class="o-agent" />
-    <circle cx="34" cy="265" r="2.2" class="o-agent-dot" />
-    <text x="56" y="271" class="t-line">Agents</text>
-    <rect x="22" y="307" width="24" height="14" class="o-log-q" />
-    <line x1="30" y1="307" x2="30" y2="321" class="l-edge" />
-    <line x1="38" y1="307" x2="38" y2="321" class="l-edge" />
-    <text x="56" y="320" class="t-line">Events</text>
-    <rect x="24" y="353" width="20" height="20" class="o-doc" />
-    <line x1="28" y1="360" x2="40" y2="360" class="o-code-line" />
-    <line x1="28" y1="366" x2="37" y2="366" class="o-code-line" />
-    <text x="56" y="369" class="t-line">Services</text>
-    <line x1="31" y1="400" x2="37" y2="400" class="l-ink2" />
-    <circle cx="34" cy="412" r="9.5" class="o-doc" />
-    <path d="M34,406.5 L34,412 L38.5,414.5" class="l-ink2" />
-    <text x="56" y="418" class="t-line">Timers</text>
+    <rect x="6" y="124" width="160" height="344" class="o-box" />
+    <text x="22" y="152" class="t-name">Inputs</text>
+    <line x1="22" y1="164" x2="150" y2="164" class="l-rule" />
+    <circle cx="34" cy="191" r="5" class="o-person" />
+    <path d="M24,208 C24,200 44,200 44,208 Z" class="o-person" />
+    <text x="56" y="204" class="t-line">People</text>
+    <polygon points="34,233 43.5,238.5 43.5,249.5 34,255 24.5,249.5 24.5,238.5" class="o-agent" />
+    <circle cx="34" cy="244" r="2.2" class="o-agent-dot" />
+    <text x="56" y="250" class="t-line">Agents</text>
+    <rect x="22" y="283" width="24" height="14" class="o-log-q" />
+    <line x1="30" y1="283" x2="30" y2="297" class="l-edge" />
+    <line x1="38" y1="283" x2="38" y2="297" class="l-edge" />
+    <text x="56" y="296" class="t-line">Events</text>
+    <rect x="24" y="326" width="20" height="20" class="o-doc" />
+    <line x1="28" y1="333" x2="40" y2="333" class="o-code-line" />
+    <line x1="28" y1="339" x2="37" y2="339" class="o-code-line" />
+    <text x="56" y="342" class="t-line">Services</text>
+    <line x1="31" y1="370" x2="37" y2="370" class="l-ink2" />
+    <circle cx="34" cy="382" r="9.5" class="o-doc" />
+    <path d="M34,376.5 L34,382 L38.5,384.5" class="l-ink2" />
+    <text x="56" y="388" class="t-line">Timers</text>
+    <rect x="24.5" y="418.5" width="19" height="19" class="o-doc" />
+    <path d="M27.5,425.2 L29.5,427.2 L33,423.4" class="l-ink2" />
+    <line x1="35.5" y1="425.2" x2="40.5" y2="425.2" class="o-code-line" />
+    <path d="M27.5,432 L29.5,434 L33,430.2" class="l-ink2" />
+    <line x1="35.5" y1="432" x2="40.5" y2="432" class="o-code-line" />
+    <text x="56" y="434" class="t-line">Tasks</text>
   </g>
   <path d="M166,296 L209,296 L200,291.5 M209,296 L200,300.5" class="l-route a-draw" pathLength="1" style="--d:0.25s;--t:0.3s" />
   <g class="a-rise" style="--d:0.42s">
-    <rect x="954" y="142" width="160" height="308" class="o-box" />
-    <text x="968" y="170" class="t-name">Outputs</text>
-    <line x1="968" y1="182" x2="1100" y2="182" class="l-rule" />
-    <rect x="969" y="202" width="18" height="18" class="o-doc" />
-    <line x1="973" y1="208.5" x2="983" y2="208.5" class="o-code-line" />
-    <line x1="973" y1="214" x2="980.5" y2="214" class="o-code-line" />
-    <text x="996" y="217" class="t-line">APIs</text>
-    <circle cx="972" cy="252" r="3.2" class="o-node" />
-    <circle cx="984" cy="246" r="2.8" class="o-node" />
-    <circle cx="984" cy="258" r="2.8" class="o-node" />
-    <line x1="974.8" y1="250.6" x2="981.3" y2="247.4" class="l-ink2" />
-    <line x1="974.8" y1="253.4" x2="981.3" y2="256.6" class="l-ink2" />
-    <text x="996" y="258" class="t-line">MCP servers</text>
-    <polygon points="978,283 986.7,288 986.7,298 978,303 969.3,298 969.3,288" class="o-agent-o" />
-    <circle cx="978" cy="293" r="2" class="o-agent-o-dot" />
-    <text x="996" y="299" class="t-line">Other agents</text>
-    <path d="M970,324 L981,324 L986,329 L986,344 L970,344 Z" class="o-doc" />
-    <path d="M981,324 L981,329 L986,329" class="o-doc-fold" />
-    <line x1="973.5" y1="334" x2="982.5" y2="334" class="o-code-line" />
-    <line x1="973.5" y1="339" x2="980" y2="339" class="o-code-line" />
-    <text x="996" y="340" class="t-line">Artifacts</text>
-    <rect x="967" y="369" width="22" height="12" class="o-log-q" />
-    <line x1="974.3" y1="369" x2="974.3" y2="381" class="l-edge" />
-    <line x1="981.7" y1="369" x2="981.7" y2="381" class="l-edge" />
-    <text x="996" y="381" class="t-line">Events</text>
-    <circle cx="978" cy="410" r="4.5" class="o-person" />
-    <path d="M969,424 C969,417 987,417 987,424 Z" class="o-person" />
-    <text x="996" y="422" class="t-line">People</text>
+    <rect x="954" y="124" width="160" height="344" class="o-box" />
+    <text x="968" y="152" class="t-name">Outputs</text>
+    <line x1="968" y1="164" x2="1100" y2="164" class="l-rule" />
+    <rect x="969" y="185" width="18" height="18" class="o-doc" />
+    <line x1="973" y1="191.5" x2="983" y2="191.5" class="o-code-line" />
+    <line x1="973" y1="197" x2="980.5" y2="197" class="o-code-line" />
+    <text x="996" y="200" class="t-line">APIs</text>
+    <circle cx="972" cy="234" r="3.2" class="o-node" />
+    <circle cx="984" cy="228" r="2.8" class="o-node" />
+    <circle cx="984" cy="240" r="2.8" class="o-node" />
+    <line x1="974.8" y1="232.6" x2="981.3" y2="229.4" class="l-ink2" />
+    <line x1="974.8" y1="235.4" x2="981.3" y2="238.6" class="l-ink2" />
+    <text x="996" y="240" class="t-line">MCP servers</text>
+    <polygon points="978,264 986.7,269 986.7,279 978,284 969.3,279 969.3,269" class="o-agent-o" />
+    <circle cx="978" cy="274" r="2" class="o-agent-o-dot" />
+    <text x="996" y="280" class="t-line">Other agents</text>
+    <path d="M970,304 L981,304 L986,309 L986,324 L970,324 Z" class="o-doc" />
+    <path d="M981,304 L981,309 L986,309" class="o-doc-fold" />
+    <line x1="973.5" y1="314" x2="982.5" y2="314" class="o-code-line" />
+    <line x1="973.5" y1="319" x2="980" y2="319" class="o-code-line" />
+    <text x="996" y="320" class="t-line">Artifacts</text>
+    <rect x="967" y="348" width="22" height="12" class="o-log-q" />
+    <line x1="974.3" y1="348" x2="974.3" y2="360" class="l-edge" />
+    <line x1="981.7" y1="348" x2="981.7" y2="360" class="l-edge" />
+    <text x="996" y="360" class="t-line">Events</text>
+    <circle cx="978" cy="388" r="4.5" class="o-person" />
+    <path d="M969,402 C969,395 987,395 987,402 Z" class="o-person" />
+    <text x="996" y="400" class="t-line">People</text>
+    <rect x="969" y="425" width="18" height="18" class="o-doc" />
+    <path d="M971.8,431.4 L973.6,433.2 L976.8,429.6" class="l-ink2" />
+    <line x1="979.2" y1="431.4" x2="984.2" y2="431.4" class="o-code-line" />
+    <path d="M971.8,437.8 L973.6,439.6 L976.8,436" class="l-ink2" />
+    <line x1="979.2" y1="437.8" x2="984.2" y2="437.8" class="o-code-line" />
+    <text x="996" y="440" class="t-line">Tasks</text>
   </g>
   <path d="M911,296 L951,296 M920,291.5 L911,296 L920,300.5 M942,291.5 L951,296 L942,300.5" class="l-route a-draw" pathLength="1" style="--d:0.6s;--t:0.3s" />
 </g>
@@ -3574,12 +3721,12 @@
         data-part="Brain and Hands"
         data-title="Active brain, lazy hands"
         data-desc="Demand a runtime that decouples an active brain holding agent definition, harness, and session from lazy, secret-free sandbox hands fronted by an egress proxy and vault."
-        data-notes="Demand 1 (about 2:00). Active brain, lazy hands. Anthropic’s Scaling Managed Agents made this the canonical pattern, and you should demand it of any agent runtime you buy or build. Start on the left with the active brain: the agent definition declaring role, tools, and constraints; the stateless harness loop dispatching tool calls; and the durable append-only session log. Cheap to keep alive across hours or weeks of waiting. Click: when an agent actually needs to execute code or run a tool, the harness reaches out over dotted lines to lazy hands, ephemeral sandboxes spun up on demand in the exact flavor the task needs, from Monty and V8 or WASM up through gVisor and Firecracker, holding zero secrets inside. To the right of the sandboxes sits the proxy and vault: scoped credentials injected only on egress, with default-deny egress policy. Click: this split gives you four foundational runtime capabilities. Logical, virtual agents decoupled from physical compute; a decoupled lifecycle where session, harness, and execution scale independently; no credentials visible inside the sandbox; and a first-class agent identity attached to every action."
+        data-notes="Demand 1 (about 2:00). Active brain, lazy hands. Anthropic’s Scaling Managed Agents made this the canonical pattern, and you should demand it of any agent runtime you buy or build. Start on the left with the active brain: the agent definition declaring role, tools, and constraints; the stateless harness loop dispatching tool calls; and the durable append-only session log. Cheap to keep alive across hours or weeks of waiting. Click: when an agent actually needs to execute code or run a tool, the harness reaches out over dotted lines to lazy hands, ephemeral sandboxes spun up on demand in the exact flavor the task needs, from Monty and V8 or WASM up through gVisor and Firecracker, holding zero secrets inside. To the right of the sandboxes sits the proxy and vault: scoped credentials injected only on egress, with default-deny egress policy. Click: this split gives you four foundational runtime capabilities. Logical, virtual agents decoupled from physical compute; a decoupled lifecycle where session, harness, and execution scale independently; no credentials visible inside the sandbox; and direct lifecycle control to suspend, resume, and terminate agents from the control plane."
       >
         <div class="z-main">
           <h2>Active brain, lazy hands</h2>
           <figure class="fig is-brain">
-            <svg viewBox="0 0 1120 356" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Left to right architecture of Active brain, lazy hands. On the left, the Active brain solid zone holds Agent definition (role, tools, constraints), Harness (stateless loop and tool dispatch with an agent hexagon), and Session (durable append-only event log with filled and open cells and a cursor). First click: dotted lines connect Harness directly into the Lazy hands dashed zone holding four distinct dashed sandbox shapes for different flavors: triangle for Monty, square for V8 / WASM, pentagon for gVisor, and hexagon for Firecracker, with zero secrets inside. To the right of Lazy hands sits Proxy and vault enforcing scoped credentials and default-deny egress, with an outward egress arrow to the right. Second click: four runtime capabilities appear below the diagram: logical virtual agents, decoupled lifecycle, no visible credentials, and agent identity.">
+            <svg viewBox="0 0 1120 356" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Left to right architecture of Active brain, lazy hands. On the left, the Active brain solid zone holds Agent definition (role, tools, constraints), Harness (stateless loop and tool dispatch with an agent hexagon), and Session (durable append-only event log with filled and open cells and a cursor). First click: dotted lines connect Harness directly into the Lazy hands dashed zone holding four distinct dashed sandbox shapes for different flavors: triangle for Monty, square for V8 / WASM, pentagon for gVisor, and hexagon for Firecracker, with zero secrets inside. To the right of Lazy hands sits Proxy and vault enforcing scoped credentials and default-deny egress, with an outward egress arrow to the right. Second click: four runtime capabilities appear below the diagram: logical virtual agents, decoupled lifecycle, no visible credentials, and lifecycle control.">
 <g class="fragment f1"></g><g class="fragment f2"></g>
 <g class="s0">
   <text x="4" y="28" class="t-h a-fade" style="--d:0s">Active brain</text>
@@ -3671,32 +3818,119 @@
               <p class="rc-def">Secrets stay inside the egress proxy.</p>
             </li>
             <li class="a-rise" style="--d:0.34s">
-              <p class="rc-name">Agent identity</p>
-              <p class="rc-def">Scoped principal attached to every action.</p>
+              <p class="rc-name">Lifecycle control</p>
+              <p class="rc-def">Suspend, resume, and terminate agents from the control plane.</p>
             </li>
           </ul>
         </div>
       </section>
 
-      <!-- Slide 19: Bring your own sandbox. Four nested boundaries along one axis, one rung per click -->
+      <!-- Slide 19: Execution spectrum: sandbox tradeoffs. Four nested boundaries with concrete virtualization snippets -->
       <section
         class="slide is-wide"
         data-part="Execution Spectrum"
-        data-title="Bring your own sandbox"
-        data-desc="Four rungs of isolation, from interpreter to microVM, each a nested boundary around the same code."
-        data-notes="Demand 2 (about 2:30). Once you decouple the hands, the next question is what kind of hands. Demand clean bring-your-own-sandbox integration across an execution spectrum, escalating isolation only when a task needs it, like Cloudflare’s Project Think execution ladder. Rung 1, an interpreter: microseconds, program virtualization, QuickJS or Pydantic Monty (a Rust Python bytecode VM), zero ambient OS access; fast transforms and tool glue. Click: rung 2, an isolate: under a millisecond and about 100 times container density, V8 isolates in Cloudflare Dynamic Workers or WASM, for high fan-out untrusted code. Click: rung 3, the OS and kernel boundary: 10 to 500 milliseconds with full POSIX and CLI. Landlock, seccomp, macOS Seatbelt, and NVIDIA OpenShell, or user-space kernels with gVisor and Google Agent Substrate, which snapshots and resumes idle actors in under 500 milliseconds. Click: rung 4, a microVM: Firecracker and Cloud Hypervisor, the strongest multi-tenant boundary, for arbitrary repos, builds, and browsers. Prediction: no single tier will win, and it will not fragment into thirty; startup latency, density, and isolation trade off too sharply. Two or three rungs will dominate. Demand bring-your-own-sandbox."
+        data-title="Execution spectrum: sandbox tradeoffs"
+        data-desc="Four rungs of isolation from interpreter to microVM, each showing the concrete level of virtualization inside nested boundaries."
+        data-notes="Demand 2 (about 2:30). Execution spectrum: sandbox tradeoffs. Once you decouple the hands, the next question is what kind of hands. Demand clean bring-your-own-sandbox integration across an execution spectrum, escalating isolation only when a task needs it, like Cloudflare’s Project Think execution ladder. Rung 1, an interpreter: microseconds, program virtualization over a restricted Python or JS subset, QuickJS or Pydantic Monty, zero ambient OS access; fast transforms and tool glue. Click: rung 2, an isolate: under a millisecond and about 100 times container density, V8 isolates or WASM running a fetch handler inside a JS isolate boundary. Click: rung 3, the OS and kernel boundary: 10 to 500 milliseconds with full POSIX and CLI, trapping syscalls like open and execve through Landlock, seccomp, NVIDIA OpenShell, or user-space kernels like gVisor and Google Agent Substrate. Click: rung 4, a microVM: Firecracker and Cloud Hypervisor, booting a full guest Linux kernel with virtio-net and virtio-blk for arbitrary repos, builds, and browsers. Prediction: no single tier will win, and it will not fragment into thirty; two or three rungs will dominate."
       >
         <div class="z-main">
-          <h2>Bring your own sandbox</h2>
+          <h2>Execution spectrum: sandbox tradeoffs</h2>
           <figure class="fig is-stage">
-            <svg viewBox="0 0 1100 366" preserveAspectRatio="xMinYMid meet" role="img" aria-label="One axis runs from faster and denser on the left to a stronger boundary on the right. Four rungs draw the same code inside more nested boundaries: an interpreter in a dotted program frame, QuickJS and Monty. On click, an isolate in one thin boundary, V8 and WASM. On click, the OS and kernel in a double boundary, Landlock, OpenShell, and gVisor. On click, a microVM in a heavy triple boundary, Firecracker and Cloud Hypervisor.">
+            <svg viewBox="0 0 1120 374" preserveAspectRatio="xMidYMid meet" role="img" aria-label="One axis runs from faster and denser on the left to a stronger boundary on the right. Four rungs show concrete virtualization code inside nested boundaries: an interpreter (QuickJS, Monty) virtualizing a Python subset; on click, an isolate (V8, WASM) running a JS isolate fetch handler; on click, OS and kernel (Landlock, OpenShell, gVisor) trapping open and execve syscalls; on click, a microVM (Firecracker, Cloud Hypervisor) virtualizing a guest kernel with vmlinux, rootfs, and virtio devices.">
 <g class="fragment f1"></g><g class="fragment f2"></g><g class="fragment f3"></g>
-<g class="s0"><text x="0" y="18" class="t-note a-fade" style="--d:0s">Faster, denser</text><text x="1100" y="18" class="t-note end a-fade" style="--d:0s">Stronger boundary</text><path d="M3,36 L1097,36 L1088,40.6 M1097,36 L1088,31.4 M3,36 L12,31.4 M3,36 L12,40.6" class="l-ink2 a-fade" style="--d:0.05s" /><circle cx="137.5" cy="36" r="4.5" class="o-node-a a-pop" style="--d:0.20s" /><g class="a-pop" style="--d:0.25s;--t:0.45s"><rect x="49.5" y="110" width="176" height="136" class="o-fr-dot" /><rect x="67.5" y="128" width="140" height="100" class="o-box" /><line x1="87.5" y1="160" x2="181.5" y2="160" class="o-code-line" /><line x1="87.5" y1="178" x2="155.5" y2="178" class="o-code-line" /><line x1="87.5" y1="196" x2="133.5" y2="196" class="o-code-line" /></g><text x="137.5" y="330" class="t-h mid a-fade" style="--d:0.40s">Interpreter</text><text x="137.5" y="356" class="t-gloss mid a-fade" style="--d:0.45s">QuickJS, Monty</text></g>
-<g class="st s1"><circle cx="412.5" cy="36" r="4.5" class="o-node-a a-pop" style="--d:0.00s" /><g class="a-pop" style="--d:0.05s;--t:0.45s"><rect x="324.5" y="110" width="176" height="136" class="o-fr-thin" /><rect x="342.5" y="128" width="140" height="100" class="o-box" /><line x1="362.5" y1="160" x2="456.5" y2="160" class="o-code-line" /><line x1="362.5" y1="178" x2="430.5" y2="178" class="o-code-line" /><line x1="362.5" y1="196" x2="408.5" y2="196" class="o-code-line" /></g><text x="412.5" y="330" class="t-h mid a-fade" style="--d:0.20s">Isolate</text><text x="412.5" y="356" class="t-gloss mid a-fade" style="--d:0.25s">V8, WASM</text></g>
-<g class="st s2"><circle cx="687.5" cy="36" r="4.5" class="o-node-a a-pop" style="--d:0.00s" /><g class="a-pop" style="--d:0.05s;--t:0.45s"><rect x="583.5" y="94" width="208" height="168" class="o-fr-thin" /><rect x="599.5" y="110" width="176" height="136" class="o-fr-thin" /><rect x="617.5" y="128" width="140" height="100" class="o-box" /><line x1="637.5" y1="160" x2="731.5" y2="160" class="o-code-line" /><line x1="637.5" y1="178" x2="705.5" y2="178" class="o-code-line" /><line x1="637.5" y1="196" x2="683.5" y2="196" class="o-code-line" /></g><text x="687.5" y="330" class="t-h mid a-fade" style="--d:0.20s">OS and kernel</text><text x="687.5" y="356" class="t-gloss mid a-fade" style="--d:0.25s">Landlock, OpenShell, gVisor</text></g>
-<g class="st s3"><circle cx="962.5" cy="36" r="4.5" class="o-node-a a-pop" style="--d:0.00s" /><g class="a-pop" style="--d:0.05s;--t:0.45s"><rect x="836.5" y="72" width="252" height="212" class="o-fr-k" /><rect x="858.5" y="94" width="208" height="168" class="o-fr-thin" /><rect x="874.5" y="110" width="176" height="136" class="o-fr-thin" /><rect x="892.5" y="128" width="140" height="100" class="o-box" /><line x1="912.5" y1="160" x2="1006.5" y2="160" class="o-code-line" /><line x1="912.5" y1="178" x2="980.5" y2="178" class="o-code-line" /><line x1="912.5" y1="196" x2="958.5" y2="196" class="o-code-line" /></g><text x="962.5" y="330" class="t-h mid a-fade" style="--d:0.20s">MicroVM</text><text x="962.5" y="356" class="t-gloss mid a-fade" style="--d:0.25s">Firecracker, Cloud Hypervisor</text></g>
+<g class="s0">
+  <text x="10" y="18" class="t-note a-fade" style="--d:0s">Faster, denser</text>
+  <text x="1110" y="18" class="t-note end a-fade" style="--d:0s">Stronger boundary</text>
+  <path d="M13,36 L1107,36 L1098,40.6 M1107,36 L1098,31.4 M13,36 L22,31.4 M13,36 L22,40.6" class="l-ink2 a-fade" style="--d:0.05s" />
+  <circle cx="140" cy="36" r="4.5" class="o-node-a a-pop" style="--d:0.20s" />
+  <g class="a-pop" style="--d:0.25s;--t:0.45s">
+    <rect x="48" y="114" width="184" height="132" class="o-fr-dot" />
+    <rect x="62" y="128" width="156" height="104" class="o-box" />
+    <text x="74" y="158" class="t-code">def calc(x):</text>
+    <text x="74" y="181" class="t-code" xml:space="preserve">  return x * 2</text>
+    <text x="74" y="206" class="t-code-c"># Python subset</text>
+  </g>
+  <text x="140" y="332" class="t-h mid a-fade" style="--d:0.40s">Interpreter</text>
+  <text x="140" y="360" class="t-gloss mid a-fade" style="--d:0.45s">QuickJS, Monty</text>
+</g>
+<g class="st s1">
+  <circle cx="420" cy="36" r="4.5" class="o-node-a a-pop" style="--d:0.00s" />
+  <g class="a-pop" style="--d:0.05s;--t:0.45s">
+    <rect x="328" y="114" width="184" height="132" class="o-fr-thin" />
+    <rect x="342" y="128" width="156" height="104" class="o-box" />
+    <text x="354" y="158" class="t-code">export default {</text>
+    <text x="354" y="181" class="t-code" xml:space="preserve">  fetch(req) {}</text>
+    <text x="354" y="206" class="t-code-c">} // JS isolate</text>
+  </g>
+  <text x="420" y="332" class="t-h mid a-fade" style="--d:0.20s">Isolate</text>
+  <text x="420" y="360" class="t-gloss mid a-fade" style="--d:0.25s">V8, WASM</text>
+</g>
+<g class="st s2">
+  <circle cx="700" cy="36" r="4.5" class="o-node-a a-pop" style="--d:0.00s" />
+  <g class="a-pop" style="--d:0.05s;--t:0.45s">
+    <rect x="594" y="100" width="212" height="160" class="o-fr-thin" />
+    <rect x="608" y="114" width="184" height="132" class="o-fr-thin" />
+    <rect x="622" y="128" width="156" height="104" class="o-box" />
+    <text x="634" y="158" class="t-code">open("/data", RO)</text>
+    <text x="634" y="181" class="t-code">execve("python")</text>
+    <text x="634" y="206" class="t-code-c"># syscall trap</text>
+  </g>
+  <text x="700" y="332" class="t-h mid a-fade" style="--d:0.20s">OS and kernel</text>
+  <text x="700" y="360" class="t-gloss mid a-fade" style="--d:0.25s">Landlock, OpenShell, gVisor</text>
+</g>
+<g class="st s3">
+  <circle cx="980" cy="36" r="4.5" class="o-node-a a-pop" style="--d:0.00s" />
+  <g class="a-pop" style="--d:0.05s;--t:0.45s">
+    <rect x="856" y="82" width="248" height="196" class="o-fr-k" />
+    <rect x="874" y="100" width="212" height="160" class="o-fr-thin" />
+    <rect x="888" y="114" width="184" height="132" class="o-fr-thin" />
+    <rect x="902" y="128" width="156" height="104" class="o-box" />
+    <text x="914" y="158" class="t-code">vmlinux + rootfs</text>
+    <text x="914" y="181" class="t-code">virtio-net / blk</text>
+    <text x="914" y="206" class="t-code-c"># guest kernel</text>
+  </g>
+  <text x="980" y="332" class="t-h mid a-fade" style="--d:0.20s">MicroVM</text>
+  <text x="980" y="360" class="t-gloss mid a-fade" style="--d:0.25s">Firecracker, Cloud Hypervisor</text>
+</g>
 </svg>
           </figure>
+        </div>
+      </section>
+
+      <!-- Slide 20: The runtime powering Flea Circus: MAP walkthrough video + live link -->
+      <section
+        class="slide is-wide"
+        data-part="MAP Runtime"
+        data-title="The runtime powering Flea Circus: MAP"
+        data-desc="Walkthrough of the MAP console powering Flea Circus: agent specs, harnesses, warm-pool gVisor sandboxes, sessions, tool policies, and blackboards."
+        data-notes="MAP walkthrough (about 1:30). Here is the runtime actually powering Flea Circus right now: MAP, a Managed Agent Platform prototype running on GKE with warm-pool gVisor sandboxes. You can click into the live console at 34.11.121.224. Notice how every concept from the last three slides shows up directly in the console: declared agent specifications with swappable harnesses like Pi and Codex, durable sessions, warm-pool gVisor sandbox telemetry with sub-second spin-up and pause/resume, per-tool policy controls, and live blackboards waking up agent observers."
+      >
+        <div class="z-main">
+          <div class="map-head">
+            <h2>The runtime powering Flea Circus: MAP</h2>
+            <a class="map-live-link" href="http://34.11.121.224/" target="_blank" rel="noopener">Live MAP console: 34.11.121.224 &#8599;</a>
+          </div>
+          <div class="map-vid-wrap">
+            <video
+              class="vid-stage"
+              muted
+              loop
+              playsinline
+              controls
+              preload="metadata"
+              poster="./img/map-console-poster.jpg"
+              aria-label="Walkthrough of the MAP console powering Flea Circus: agent fleet, specifications, gVisor sandbox telemetry, tool policies, and blackboards."
+            >
+              <source src="./video/map-console-walkthrough.mp4" type="video/mp4" />
+            </video>
+            <img
+              class="vid-print-poster"
+              src="./img/map-console-poster.jpg"
+              width="1440"
+              height="900"
+              alt="MAP console showing Flea Circus agent specifications, gVisor sandbox telemetry, and blackboards"
+            />
+          </div>
         </div>
       </section>
 
@@ -3845,24 +4079,109 @@
         </div>
       </section>
 
-      <!-- Slide 21: A killed agent can still write. A trace outside the sandbox, then revoke, then a stale write meets the fence -->
+      <!-- Slide 22: How Flea Circus enforces it. Concrete MAP + gVisor + Cedar/Dogwood gateway -> RollerCoaster Tycoon + Dogwood policy -->
       <section
         class="slide is-wide"
-        data-part="Provenance and Halting"
-        data-title="A killed agent can still write."
-        data-desc="A tamper-evident trace of the delegation tree, effect accounting, one revoke across the tree, and an epoch fence that rejects stale writes."
-        data-notes="Demand 4 (about 2:00). A killed agent can still write. At 10,000 agents, raw chat logs are unreadable and Ctrl-C does not exist. Demand three operational primitives outside the sandbox. First, tamper-evident cross-agent traces: an OTel provenance tree linking the human principal to the delegator agent, the child worker, and each tool call, with a signed receipt on every effect. Second, effect accounting: classify every action as read-only, revertible, compensatable, or irreversible, with receipts and cost attributed per goal. Here the tool call writes shared state under epoch 4. Click: global halting. The control plane revokes the whole delegation tree at once and advances the epoch fence to 5; every agent span ends at the cut. Click: the orphaned child worker still tries a late write. It carries epoch 4, the fence only accepts 5 and up, and the write is rejected before it lands. That is how you tell well-intentioned persistence from a runaway loop: fencing tokens, not hope."
+        data-part="Flea Circus Stack"
+        data-title="How Flea Circus enforces it"
+        data-desc="Flea Circus concrete architecture echoing Slide 17: MAP hosting Park Boss and worker agents connected to gVisor sandboxes, governed by an Agent gateway enforcing Cedar and Dogwood policies dynamically created by the Park Boss before reaching RollerCoaster Tycoon, with a live temporal policy."
+        data-notes="Flea Circus concrete enforcement (about 2:00). Here is how we actually wired this in Flea Circus, echoing the platform view from Slide 17. On the left, MAP is our harness runtime holding the autonomous Park Boss alongside summoned worker agents: Coaster Architect, Ride Builder, Concessions, and Landscaper. Worker agents reach out over dotted lines into gVisor sandboxes where they write Python code and emit tool calls against the live RollerCoaster Tycoon park. Click: right on the boundary sits our Agent gateway enforcing Cedar and Dogwood policies. Every worker call passes through it before mutating OpenRCT2, and notice the top arrow from Park Boss straight into the gateway: dynamic creation. When the Park Boss declares a new mandate or crisis, it writes a live Dogwood rule directly into the gateway. Click: here is one actual temporal policy enforced live. Once the Park Boss emits a civic mandate crisis, Dogwood forbids every build_coaster call until that required attraction has been built within the mandate window."
       >
         <div class="z-main">
-          <h2>A killed agent can still write.</h2>
-          <figure class="fig is-stage">
-            <svg viewBox="0 0 1100 412" preserveAspectRatio="xMinYMid meet" role="img" aria-label="An OTel trace shows the delegation tree as spans on one time axis: human principal, delegator, child at epoch 4, and its tool call, which writes shared state under epoch 4 through an epoch fence that accepts epoch 4 and up. A control plane sits above, outside the sandbox. Below, one hairline runs from read-only to revertible, compensatable, and irreversible effects. First click: the control plane revokes the tree, cutting every agent span while the human span continues, and advances the fence to epoch 5 and up. Second click: the orphaned child attempts a late write with epoch 4, and the fence rejects it.">
+          <h2>How Flea Circus enforces it</h2>
+          <figure class="fig is-fc-stack">
+            <svg viewBox="0 0 1120 330" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Concrete Flea Circus architecture. On the left, MAP harness runtime holds the Park Boss hexagon and four worker agent hexagons (Coaster Architect, Ride Builder, Concessions, and Landscaper). Dotted lines connect the four worker agents to gVisor sandboxes running Python code and tool calls. First click: an Agent gateway enforcing Cedar and Dogwood static and temporal policies drops between gVisor sandboxes and the external RollerCoaster Tycoon OpenRCT2 live park, receiving arrows from all four worker sandboxes and a top Dynamic creation arrow directly from Park Boss. Second click: a verbatim Dogwood temporal policy appears below, forbidding build_coaster until a mandated attraction is built within the mandate window.">
 <g class="fragment f1"></g><g class="fragment f2"></g>
-<g class="s0"><rect x="0" y="36" width="620" height="212" class="o-log a-fade" style="--d:0.05s;--t:0.4s" /><line x1="300" y1="48" x2="300" y2="238" class="l-guide a-fade" style="--d:0.1s" /><g class="a-fade" style="--d:0.2s"><g><path d="M16.2,86.9 C16.2,75.6 35.8,75.6 35.8,86.9 Z" class="o-person" /><circle cx="26" cy="69.5" r="5.7" class="o-person" /></g><text x="48" y="82" class="t-line">Human principal</text><rect x="300" y="70" width="300" height="12" class="o-span a-grow-x" style="--d:0.4s;--t:0.5s" /></g><g class="a-fade" style="--d:0.3s"><g><polygon points="44,112.5 54,118.3 54,129.8 44,135.5 34,129.8 34,118.3" class="o-agent" /><circle cx="44" cy="124" r="3.2" class="o-agent-dot" /></g><text x="66" y="130" class="t-line">Delegator</text><rect x="322" y="118" width="278" height="12" class="o-span a-grow-x" style="--d:0.5s;--t:0.5s" /><path d="M26,90 V124 H29" class="l-hair" /></g><g class="a-fade" style="--d:0.4s"><g><polygon points="62,160.5 72,166.3 72,177.8 62,183.5 52,177.8 52,166.3" class="o-agent-o" /><circle cx="62" cy="172" r="3.2" class="o-agent-o-dot" /></g><text x="84" y="178" class="t-line">Child (epoch 4)</text><rect x="348" y="166" width="252" height="12" class="o-span a-grow-x" style="--d:0.6s;--t:0.5s" /><path d="M44,138 V172 H47" class="l-hair" /></g><g class="a-fade" style="--d:0.5s"><g><rect x="69" y="210" width="22" height="20" class="o-box-k" /><line x1="73.4" y1="216.4" x2="86.6" y2="216.4" class="o-code-line" /><line x1="73.4" y1="220.4" x2="82.6" y2="220.4" class="o-code-line" /><line x1="73.4" y1="224.4" x2="79.6" y2="224.4" class="o-code-line" /></g><text x="102" y="226" class="t-line">Tool call</text><rect x="382" y="214" width="56" height="12" class="o-span a-grow-x" style="--d:0.7s;--t:0.5s" /><path d="M62,186 V220 H65" class="l-hair" /></g><rect x="836" y="112" width="8" height="170" class="o-fence a-fade" style="--d:0.5s" /><text x="840" y="306" class="t-name mid a-fade" style="--d:0.55s">Epoch fence</text><g class="x1"><text x="840" y="328" class="t-edge mid">epoch ≥ 4</text></g><rect x="900" y="142" width="200" height="108" class="o-box-k a-fade" style="--d:0.6s" /><text x="920" y="202" class="t-name a-fade" style="--d:0.65s">Shared state</text><g class="a-fade" style="--d:0.4s"><rect x="820" y="0" width="280" height="56" class="o-box-a" /><text x="840" y="34" class="t-name t-accent">Control plane</text></g><g class="d1"><path d="M584,220 L830,220 L821,224.6 M830,220 L821,215.4" class="l-route-q a-draw" pathLength="1" style="--d:0.8s;--t:0.45s" /><rect x="833" y="213" width="14" height="14" class="o-port a-pop" style="--d:1.1s" /><line x1="847" y1="220" x2="894" y2="220" class="l-route-q a-draw" pathLength="1" style="--d:1.15s;--t:0.15s" /></g><text x="638" y="244" class="t-edge a-fade" style="--d:1s">Write, epoch 4</text><line x1="0" y1="378" x2="1100" y2="378" class="l-hair a-fade" style="--d:0.9s" /><g class="a-fade" style="--d:1.00s"><circle cx="7" cy="378" r="6.5" class="o-node" /><text x="21" y="404" class="t-line">Read-only</text></g><g class="a-fade" style="--d:1.08s"><circle cx="299" cy="378" r="6.5" class="o-node-k" /><text x="313" y="404" class="t-line">Revertible</text></g><g class="a-fade" style="--d:1.16s"><circle cx="591" cy="378" r="6.5" class="o-node-a" /><text x="605" y="404" class="t-line">Compensatable</text></g><g class="a-fade" style="--d:1.24s"><circle cx="883" cy="378" r="6.5" class="o-node-i" /><text x="897" y="404" class="t-line">Irreversible</text></g></g>
-<g class="st s1"><path d="M840,56 L840,104 L835.4,95 M840,104 L844.6,95" class="l-route a-draw" pathLength="1" style="--d:0s;--t:0.3s" /><text x="852" y="86" class="t-edge a-fade" style="--d:0.2s">Advance epoch</text><text x="840" y="328" class="t-edge t-strong mid a-fade" style="--d:0.4s">epoch ≥ 5</text><path d="M820,28 H684 Q672,28 672,40 V88 Q672,100 660,100 H532 Q520,100 520,112 V190" class="l-route a-draw" pathLength="1" style="--d:0.1s;--t:0.6s" /><text x="696" y="20" class="t-edge a-fade" style="--d:0.25s">Revoke tree</text><rect x="523" y="117" width="79" height="14" class="o-span-cut a-fade" style="--d:0.6s;--t:0.3s" /><rect x="523" y="165" width="79" height="14" class="o-span-cut a-fade" style="--d:0.7s;--t:0.3s" /></g>
-<g class="st s2"><path d="M602,172 H822 L813,176.6 M822,172 L813,167.4" class="l-break a-draw" pathLength="1" style="--d:0s;--t:0.45s" /><g class="a-pop" style="--d:0.45s"><circle cx="840" cy="172" r="12" class="o-no" /><path d="M835.4,167.4 L844.6,176.6 M844.6,167.4 L835.4,176.6" class="o-no-mark" /></g><text x="814" y="158" class="t-name t-alert end a-fade" style="--d:0.5s">Stale write rejected</text></g>
+<g class="s0">
+  <g class="a-rise" style="--d:0.04s">
+    <rect x="4" y="48" width="282" height="272" class="o-box-a" />
+    <text x="20" y="74" class="t-name t-accent">MAP</text>
+    <text x="72" y="74" class="t-note">Harness runtime</text>
+    <text x="20" y="120" class="t-line t-strong t-accent">Park Boss</text>
+    <polygon points="254,101 265.3,107.5 265.3,120.5 254,127 242.7,120.5 242.7,107.5" class="o-agent-o" />
+    <circle cx="254" cy="114" r="2.6" class="o-agent-o-dot" />
+    <line x1="20" y1="140" x2="270" y2="140" class="l-rule" />
+    <text x="20" y="172" class="t-line">Coaster Architect</text>
+    <polygon points="254,154 264.4,160 264.4,172 254,178 243.6,172 243.6,160" class="o-agent" />
+    <circle cx="254" cy="166" r="2.4" class="o-agent-dot" />
+    <text x="20" y="212" class="t-line">Ride Builder</text>
+    <polygon points="254,194 264.4,200 264.4,212 254,218 243.6,212 243.6,200" class="o-agent" />
+    <circle cx="254" cy="206" r="2.4" class="o-agent-dot" />
+    <text x="20" y="252" class="t-line">Concessions</text>
+    <polygon points="254,234 264.4,240 264.4,252 254,258 243.6,252 243.6,240" class="o-agent" />
+    <circle cx="254" cy="246" r="2.4" class="o-agent-dot" />
+    <text x="20" y="292" class="t-line">Landscaper</text>
+    <polygon points="254,274 264.4,280 264.4,292 254,298 243.6,292 243.6,280" class="o-agent" />
+    <circle cx="254" cy="286" r="2.4" class="o-agent-dot" />
+  </g>
+  <g class="a-rise" style="--d:0.20s">
+    <rect x="340" y="48" width="260" height="272" class="o-sandbox" />
+    <text x="356" y="74" class="t-name">gVisor sandboxes</text>
+    <text x="356" y="100" class="t-note">Python code &amp; tool calls</text>
+    <rect x="366" y="151" width="212" height="30" class="o-sandbox" />
+    <text x="378" y="170" class="t-code">build_coaster(kind="loop")</text>
+    <rect x="366" y="191" width="212" height="30" class="o-sandbox" />
+    <text x="378" y="210" class="t-code">build_attraction("ferris")</text>
+    <rect x="366" y="231" width="212" height="30" class="o-sandbox" />
+    <text x="378" y="250" class="t-code">open_shop("burger", $8)</text>
+    <rect x="366" y="271" width="212" height="30" class="o-sandbox" />
+    <text x="378" y="290" class="t-code">place_path(x=42, y=19)</text>
+  </g>
+  <path d="M270,166 L357,166" class="l-dot-exec a-fade" style="--d:0.32s;--t:0.26s" />
+  <path d="M270,206 L357,206" class="l-dot-exec a-fade" style="--d:0.38s;--t:0.26s" />
+  <path d="M270,246 L357,246" class="l-dot-exec a-fade" style="--d:0.44s;--t:0.26s" />
+  <path d="M270,286 L357,286" class="l-dot-exec a-fade" style="--d:0.50s;--t:0.26s" />
+  <path d="M354,162 L362,166 L354,170 M354,202 L362,206 L354,210 M354,242 L362,246 L354,250 M354,282 L362,286 L354,290" class="l-route-q a-fade" style="--d:0.56s;--t:0.24s" />
+  <g class="x1">
+    <path d="M604,184 L886,184 L877,179.5 M886,184 L877,188.5" class="l-slot a-fade" style="--d:0.62s" />
+  </g>
+  <g class="a-rise" style="--d:0.52s">
+    <rect x="892" y="48" width="224" height="272" class="o-box" />
+    <text x="910" y="74" class="t-note">External world</text>
+    <text x="910" y="106" class="t-h">RollerCoaster</text>
+    <text x="910" y="139" class="t-h">Tycoon</text>
+    <line x1="910" y1="156" x2="1098" y2="156" class="l-rule" />
+    <text x="910" y="186" class="t-name t-accent">OpenRCT2 live park</text>
+    <text x="910" y="218" class="t-gloss">Rides &amp; coasters</text>
+    <text x="910" y="248" class="t-gloss">Guests &amp; ratings</text>
+    <text x="910" y="278" class="t-gloss">Park cash &amp; prices</text>
+    <text x="910" y="308" class="t-gloss">Shared map state</text>
+  </g>
+</g>
+<g class="st s1">
+  <g class="a-rise" style="--d:0.04s">
+    <rect x="656" y="48" width="180" height="272" class="o-gw" />
+    <text x="746" y="76" class="t-note mid">Agent gateway</text>
+    <text x="746" y="134" class="t-h t-accent mid">Cedar &amp;</text>
+    <text x="746" y="167" class="t-h t-accent mid">Dogwood</text>
+    <line x1="680" y1="186" x2="812" y2="186" class="l-rule" />
+    <text x="746" y="216" class="t-gloss mid">Policy enforcement</text>
+    <text x="746" y="246" class="t-note mid">Static &amp; temporal</text>
+    <text x="746" y="270" class="t-note mid">verdicts</text>
+  </g>
+  <path d="M578,166 L653,166 L645,162 M653,166 L645,170" class="l-route-q a-draw" pathLength="1" style="--d:0.20s;--t:0.24s" />
+  <path d="M578,206 L653,206 L645,202 M653,206 L645,210" class="l-route-q a-draw" pathLength="1" style="--d:0.26s;--t:0.24s" />
+  <path d="M578,246 L653,246 L645,242 M653,246 L645,250" class="l-route-q a-draw" pathLength="1" style="--d:0.32s;--t:0.24s" />
+  <path d="M578,286 L653,286 L645,282 M653,286 L645,290" class="l-route-q a-draw" pathLength="1" style="--d:0.38s;--t:0.24s" />
+  <path d="M254,98 L254,28 Q254,20 262,20 L738,20 Q746,20 746,28 L746,45 M741.5,37 L746,45 L750.5,37" class="l-route a-draw" pathLength="1" style="--d:0.44s;--t:0.50s" />
+  <text x="500" y="25" class="t-edge t-strong mid halo a-fade" style="--d:0.62s">Dynamic creation</text>
+  <path d="M838,184 L889,184 M847,179.5 L838,184 L847,188.5 M880,179.5 L889,184 L880,188.5" class="l-route a-draw" pathLength="1" style="--d:0.70s;--t:0.28s" />
+</g>
 </svg>
           </figure>
+          <div class="fc-policy-row st s2">
+            <pre class="fc-policy a-rise" style="--d:0.04s"><code><span class="pa">@id("civic_mandate_coasters")</span>
+<span class="pk">forbid</span>(principal, action == FleaCircus::Action::"build_coaster", resource)
+<span class="pk">when temporal</span> {
+  !FleaCircus::Action::"build_attraction"::response{ input.rideKind: "${id}" }
+  <span class="pk">since within</span> ${mw}s
+  FleaCircus::Action::"boss_crisis"::response{ input.crisisKind: "mandate:${id}" }
+};</code></pre>
+            <div class="a-rise" style="--d:0.18s">
+              <p class="fc-pol-head">Temporal policy, enforced live</p>
+              <p class="fc-pol-body">Once the Park Boss declares a civic mandate, forbid every <code>build_coaster</code> call until that required attraction is built within the mandate window.</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -3887,51 +4206,7 @@
         </div>
       </section>
 
-      <!-- Slide 23: Rent the runtime. Own the nouns. Swappable runtimes above four nouns you own -->
-      <section
-        class="slide is-wide"
-        data-part="Ontology and Memory"
-        data-title="Rent the runtime. Own the nouns."
-        data-desc="Agent runtimes are commoditizing and should stay swappable; the ontology, workspace, scoped context, and tested skills are yours to own."
-        data-notes="Demand 6 (about 2:00). Rent the runtime. Own the nouns. Runtimes like Claude Managed Agents, the OpenAI Agents API, and Google Agent Substrate are commoditizing quarterly: evaluate them and keep them swappable. What outlives every model release, and what you must own, is the semantic layer, decoupled from sandboxes. Ontology: entities, legal state transitions, and data-boundary rules. Workspace: shared, RBAC-scoped, versioned state and filesystems, decoupled from ephemeral sandboxes, so nothing is lost when a sandbox dies. Scoped context: the ephemeral working set of one session, isolated per task. Tested skills: offline-evaluated, engineer-approved code, kept strictly apart from session context. Click: a sandbox is torn down and a runtime can be swapped; the nouns you own stay intact."
-      >
-        <div class="z-main">
-          <h2>Rent the runtime. Own the nouns.</h2>
-          <figure class="fig is-stage">
-            <svg viewBox="0 0 1100 334" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Above, a dashed band to rent and swap: agent runtimes such as Claude Managed Agents, the OpenAI Agents API, and Agent Substrate, running ephemeral sandboxes. Below, four nouns: ontology, workspace, scoped context, and tested skills. On click, a sandbox is torn down, the band above recedes, and the four nouns sit inside a heavy boundary marked own.">
-<g class="fragment f1"></g>
-<g class="st s1"><rect x="0" y="194" width="1100" height="136" class="o-zone-k a-fade" style="--d:0s;--t:0.4s" /><text x="0" y="180" class="t-name t-accent a-fade" style="--d:0.2s">Own</text><rect x="936" y="66" width="66" height="44" class="o-cell-e a-fade" style="--d:0.2s" /></g>
-<g class="s0"><g class="d1"><rect x="0" y="34" width="1100" height="120" class="o-zone a-fade" style="--d:0.05s;--t:0.4s" /><g class="a-rise" style="--d:0.3s"><rect x="856" y="66" width="66" height="44" class="o-sandbox" /><line x1="866" y1="82" x2="904" y2="82" class="o-code-line" /><line x1="866" y1="94" x2="894" y2="94" class="o-code-line" /></g><g class="a-rise" style="--d:0.4s"><rect x="1016" y="66" width="66" height="44" class="o-sandbox" /><line x1="1026" y1="82" x2="1064" y2="82" class="o-code-line" /><line x1="1026" y1="94" x2="1054" y2="94" class="o-code-line" /></g><g class="x1"><rect x="936" y="66" width="66" height="44" class="o-sandbox" /><line x1="946" y1="82" x2="984" y2="82" class="o-code-line" /><line x1="946" y1="94" x2="974" y2="94" class="o-code-line" /></g></g><text x="0" y="20" class="t-name t-2 a-fade" style="--d:0s">Rent and swap</text><text x="28" y="86" class="t-h a-fade" style="--d:0.1s">Agent runtimes</text><text x="28" y="116" class="t-gloss a-fade" style="--d:0.15s">Claude Managed Agents, OpenAI Agents API, Agent Substrate</text><g class="a-rise" style="--d:0.50s"><rect x="16" y="210" width="255" height="104" class="o-layer" /><text x="144" y="271" class="t-noun mid">Ontology</text></g><g class="a-rise" style="--d:0.60s"><rect x="287" y="210" width="255" height="104" class="o-layer" /><text x="414" y="271" class="t-noun mid">Workspace</text></g><g class="a-rise" style="--d:0.70s"><rect x="558" y="210" width="255" height="104" class="o-layer" /><text x="686" y="271" class="t-noun mid">Scoped context</text></g><g class="a-rise" style="--d:0.80s"><rect x="829" y="210" width="255" height="104" class="o-layer" /><text x="956" y="271" class="t-noun mid">Tested skills</text></g></g>
-</svg>
-          </figure>
-        </div>
-      </section>
-
-      <!-- Slide 24: Unhobbling. Delete what the model outgrew -->
-      <section
-        class="slide"
-        data-part="Unhobbling"
-        data-title="Delete what the model outgrew"
-        data-desc="Prompt crutches add cost while tested code cuts both cost and latency."
-        data-notes="Demand 7 (about 2:00). Hard boundaries belong in deterministic platform infrastructure: sandboxes, Cedar and Dogwood policies, task boundaries. Model-compensating prompt crutches expire every quarter; delete them, and harden proven agent paths into tested code. Cite Lance Martin ('Unhobbling agent harnesses', Dec 2026): on Anthropic's support-desk benchmark, verification rituals added 23% cost, forced specialist delegation 55%, per-call reviewers 89%, and 80% of old Claude Code system prompt rules were deleted with zero eval loss. Cite Ramp Builders Blog: converting browser clicks to offline-evaluated, engineer-approved code cut median latency 41% and median model cost 65% on their accepted-site test bed."
-      >
-        <div class="z-main">
-          <h2>Delete what the model outgrew</h2>
-          <figure class="fig is-stage">
-            <svg viewBox="0 0 740 392" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Horizontal bars from two separate studies. Added cost from prompt crutches on the Anthropic support-desk benchmark: verification ritual plus 23 percent, forced specialist plus 55 percent, per-call reviewer plus 89 percent. On click, savings from tested code on the Ramp accepted-site test bed: median latency minus 41 percent, median model cost minus 65 percent.">
-<g class="fragment f1"></g>
-<g class="s0"><text x="0" y="22" class="t-name t-alert a-fade" style="--d:0s">Added cost from prompt crutches</text><line x1="224" y1="40" x2="224" y2="182" class="l-hair a-fade" style="--d:0.05s" /><g><text x="208" y="74" class="t-line t-2 end a-fade" style="--d:0.15s">Verification ritual</text><rect x="224" y="57" width="92" height="22" class="o-bar-x a-grow-x" style="--d:0.15s;--t:0.6s" /><text x="328" y="74" class="t-name num t-alert a-fade" style="--d:0.6s">+23%</text></g><g><text x="208" y="120" class="t-line t-2 end a-fade" style="--d:0.3s">Forced specialist</text><rect x="224" y="103" width="220" height="22" class="o-bar-x a-grow-x" style="--d:0.3s;--t:0.6s" /><text x="456" y="120" class="t-name num t-alert a-fade" style="--d:0.75s">+55%</text></g><g><text x="208" y="166" class="t-line t-2 end a-fade" style="--d:0.45s">Per-call reviewer</text><rect x="224" y="149" width="356" height="22" class="o-bar-x a-grow-x" style="--d:0.45s;--t:0.6s" /><text x="592" y="166" class="t-name num t-alert a-fade" style="--d:0.9s">+89%</text></g><line x1="0" y1="206" x2="720" y2="206" class="l-rule a-fade" style="--d:0.6s" /><text x="0" y="384" class="t-note a-fade" style="--d:0.7s">Two separate studies. Top: Anthropic support-desk benchmark. Bottom: Ramp accepted-site test bed.</text></g>
-<g class="st s1"><text x="0" y="240" class="t-name t-accent a-fade" style="--d:0s">Savings from tested code</text><line x1="224" y1="258" x2="224" y2="352" class="l-hair a-fade" style="--d:0.05s" /><g><text x="208" y="290" class="t-line t-2 end a-fade" style="--d:0.15s">Median latency</text><rect x="224" y="273" width="164" height="22" class="o-bar-a a-grow-x" style="--d:0.15s;--t:0.6s" /><text x="400" y="290" class="t-name num t-accent a-fade" style="--d:0.6s">-41%</text></g><g><text x="208" y="336" class="t-line t-2 end a-fade" style="--d:0.3s">Median model cost</text><rect x="224" y="319" width="260" height="22" class="o-bar-a a-grow-x" style="--d:0.3s;--t:0.6s" /><text x="496" y="336" class="t-name num t-accent a-fade" style="--d:0.75s">-65%</text></g></g>
-</svg>
-          </figure>
-        </div>
-        <aside class="z-margin">
-          <p><strong>Hard walls belong in code.</strong></p>
-          <p>Prompt crutches expire every quarter. Tested code stays fast.</p>
-        </aside>
-      </section>
-
-      <!-- Slide 25: Agent Software, Software Composed of Agents -->
+      <!-- Slide 24: Agent Software, Software Composed of Agents -->
       <section
         class="slide is-wide"
         data-part="Agent Software"
@@ -4002,30 +4277,33 @@
         </aside>
       </section>
 
-      <!-- Slide 27: Closing, what to demand on Monday (held through Q&A) -->
+      <!-- Slide 26: Closing, two challenges in reversed order (held through Q&A) -->
       <section
         class="slide is-wide"
-        data-part="What to Demand"
-        data-title="What to demand on Monday"
-        data-desc="What engineers and leaders should demand of their platforms and of their products."
-        data-notes="Closing (39:00 to 42:00), then hold through the 8-minute Q&amp;A with fleacircus.dev on screen. Echo the opening promise: whether you are turning tokens into lines of code or hunting company-level leverage, leave with concrete demands. Of your platform: an active brain and lazy hands; bring your own sandbox across the execution spectrum; runtime policy outside the prompt, and kill switches outside the sandbox that also stop late writes; Task as a first-class noun across people, agents, and code; own your ontology and tested skills, and delete prompt crutches every quarter. Of your products: software composed of agents, not just built by them; runtime flexibility inside hard policy walls; artifacts and receipts over chat sidebars; and proven paths hardened back into code."
+        data-part="Two Challenges"
+        data-title="Rethink platform, then software and work"
+        data-desc="First rethink our platform building blocks, then rethink the software and work we build."
+        data-notes="Closing (39:00 to 42:00), then hold through the 8-minute Q&amp;A with fleacircus.dev on screen. Bring back the two challenges from the middle of the talk, now in execution order. First, rethink our platform building blocks: active brain and lazy hands; bring your own sandbox across the execution spectrum; context-aware identity and policy enforced outside the sandbox; and Task as a first-class noun across people, agents, and code. Click: then rethink the software and work we build: software composed of agents rather than chat bolted onto forms; runtime flexibility inside hard policy walls; artifacts and receipts instead of raw chat transcripts; and proven paths hardened back into tested code. Hold on this slide with fleacircus.dev up for Q&amp;A."
       >
         <div class="z-main">
-          <h2>What to demand on Monday</h2>
-          <div class="two-col demand s0">
-            <div class="a-rise" style="--d:0.1s">
-              <h3 class="col-head">Of your platform</h3>
-              <ul class="ledger-list is-primary">
+          <span class="fragment f1"></span>
+          <div class="conclude-cols">
+            <div class="conclude-col is-platform s0">
+              <p class="ch-lead a-rise" style="--d:0.05s">First</p>
+              <h2 class="conclude-head a-rise" style="--d:0.14s"><span class="ch-line">Rethink our platform</span> <span class="ch-line">building blocks.</span></h2>
+              <hr class="ch-rule is-steel a-fade" style="--d:0.32s" />
+              <ul class="ledger-list is-primary a-rise" style="--d:0.42s">
                 <li>Active brain, lazy hands.</li>
                 <li>Bring your own sandbox.</li>
-                <li>Runtime policy, external kill switches.</li>
-                <li><code>Task</code> as a first-class noun.</li>
-                <li>Own your ontology. Delete crutches.</li>
+                <li>Context-aware identity and policy.</li>
+                <li>Task as a first-class noun.</li>
               </ul>
             </div>
-            <div class="a-rise" style="--d:0.3s">
-              <h3 class="col-head">Of your products</h3>
-              <ul class="ledger-list is-primary">
+            <div class="conclude-col is-software st s1">
+              <p class="ch-lead a-rise" style="--d:0.05s">Then</p>
+              <h2 class="conclude-head a-rise" style="--d:0.14s"><span class="ch-line">Rethink the software</span> <span class="ch-line">and work we build.</span></h2>
+              <hr class="ch-rule a-fade" style="--d:0.32s" />
+              <ul class="ledger-list is-primary a-rise" style="--d:0.42s">
                 <li>Software composed of agents.</li>
                 <li>Runtime flexibility inside hard walls.</li>
                 <li>Artifacts and receipts, not chat.</li>
@@ -4033,7 +4311,7 @@
               </ul>
             </div>
           </div>
-          <p class="demand-url s0"><a class="a-fade" style="--d:0.6s" href="https://fleacircus.dev">fleacircus.dev</a></p>
+          <p class="demand-url st s1"><a class="a-fade" style="--d:0.6s" href="https://fleacircus.dev">fleacircus.dev</a></p>
         </div>
       </section>
     </main>
@@ -4046,7 +4324,7 @@
       <div class="ov-inner">
         <header class="ov-bar">
           <p class="ov-where">
-            <span class="ov-pos" id="ovPos">Slide 1 of 27.</span> <span id="ovTitle">Don’t Build Agents, Summon Them</span>
+            <span class="ov-pos" id="ovPos">Slide 1 of 26.</span> <span id="ovTitle">Don’t Build Agents, Summon Them</span>
             <span class="ov-keys">Arrow keys choose a slide and Enter opens it. <kbd>r</kbd> replays a slide. <kbd>o</kbd> or <kbd>Escape</kbd> closes.</span>
           </p>
           <div class="ov-actions">
@@ -4118,7 +4396,7 @@
             p.catch(() => {
               // Autoplay with sound was refused: play muted and offer the sound key.
               v.muted = true
-              soundBtns[i].hidden = false
+              if (soundBtns[i]) soundBtns[i].hidden = false
               soundWord(i)
               return v.play().catch(() => {})
             })
@@ -4146,7 +4424,7 @@
             else v.pause()
           } else if (k === 'm' || k === 'M') {
             v.muted = !v.muted
-            soundBtns[index].hidden = false
+            if (soundBtns[index]) soundBtns[index].hidden = false
             soundWord(index)
           } else if (k === 'r' || k === 'R') {
             v.currentTime = 0
@@ -4486,10 +4764,10 @@
           }
         })
 
-        // Click the stage to advance; the left fifth goes back. Links and buttons keep their own clicks.
+        // Click the stage to advance; the left fifth goes back. Links, buttons, and video controls keep their own clicks.
         deck.addEventListener('click', (e) => {
           if (overview.open) return
-          if (e.target.closest('a, button, input, select, textarea, summary, [contenteditable]')) return
+          if (e.target.closest('a, button, video, input, select, textarea, summary, [contenteditable]')) return
           if (String(window.getSelection?.() || '')) return
           if (e.clientX < window.innerWidth * 0.2) prev()
           else next()
