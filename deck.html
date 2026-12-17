@@ -2395,13 +2395,177 @@
         flex: none;
       }
       :fullscreen .fs-trigger,
-      :-webkit-full-screen .fs-trigger {
+      :-webkit-full-screen .fs-trigger,
+      .is-native-stage .fs-trigger,
+      .is-presenter .fs-trigger {
         display: none;
       }
       @media print {
-        .fs-trigger {
+        .fs-trigger,
+        .pr-shell {
           display: none !important;
         }
+      }
+
+      /* Presenter console (?presenter): synced speaker notes, timer, current & next previews */
+      .pr-shell {
+        display: none;
+      }
+      .is-presenter .progress-track,
+      .is-presenter .notes-drawer {
+        display: none !important;
+      }
+      .is-presenter .pr-shell {
+        position: fixed;
+        inset: 0;
+        z-index: 5;
+        display: grid;
+        grid-template-rows: auto minmax(0, 56fr) minmax(0, 44fr);
+        background: var(--paper);
+        color: var(--ink);
+      }
+      .pr-bar {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1.25rem;
+        padding: 0.75rem 1.5rem;
+        border-bottom: var(--hair);
+        font-size: 0.95rem;
+        line-height: 1.3;
+      }
+      .pr-pos {
+        margin: 0;
+        color: var(--ink-2);
+        font-variant-numeric: lining-nums tabular-nums;
+      }
+      .pr-pos strong {
+        color: var(--ink);
+        font-weight: var(--w-strong);
+      }
+      .pr-timer-group {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.85rem;
+        font-variant-numeric: lining-nums tabular-nums;
+      }
+      .pr-clock {
+        font-family: var(--font-mono);
+        font-size: 1.15rem;
+        font-weight: 500;
+        color: var(--ink);
+      }
+      .pr-sync {
+        font-size: 0.85rem;
+        color: var(--ink-3);
+      }
+      .pr-sync.is-linked {
+        color: var(--signal);
+      }
+      .pr-actions {
+        display: flex;
+        align-items: baseline;
+        gap: 1rem;
+      }
+      .pr-stage {
+        display: grid;
+        grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+        gap: 1.5rem;
+        padding: 1.15rem 1.5rem 1rem;
+        min-height: 0;
+        border-bottom: var(--hair);
+      }
+      .pr-pane {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+        min-height: 0;
+        min-width: 0;
+      }
+      .pr-pane-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.75rem;
+        font-size: 0.88rem;
+        color: var(--ink-3);
+      }
+      .pr-pane-head strong {
+        color: var(--ink);
+        font-weight: var(--w-strong);
+      }
+      .pr-viewport {
+        position: relative;
+        flex: 1 1 auto;
+        min-height: 0;
+        width: 100%;
+        border: var(--hair);
+        background: var(--paper-2);
+        overflow: hidden;
+      }
+      .pr-viewport.is-current {
+        border-color: var(--ink);
+      }
+      .pr-frame {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 1280px;
+        height: 720px;
+        transform-origin: center center;
+        transform: translate(-50%, -50%) scale(var(--pr-scale, 0.4));
+        overflow: hidden;
+        background: var(--paper);
+        container: stage / size;
+      }
+      .pr-frame > .slide {
+        position: absolute;
+        inset: 0;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: none;
+      }
+      .pr-end {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: var(--ink-3);
+        font-size: 1rem;
+      }
+      /* Inside Presenter Mode, the live #deck renders inside the Current Slide preview viewport */
+      .is-presenter .deck {
+        position: absolute;
+        inset: auto;
+        left: 50%;
+        top: 50%;
+        width: 1280px;
+        height: 720px;
+        transform-origin: center center;
+        transform: translate(-50%, -50%) scale(var(--pr-cur-scale, 0.5));
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .pr-notes-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 1rem 1.5rem 1.25rem;
+        min-height: 0;
+        overflow-y: auto;
+      }
+      .pr-notes-label {
+        margin: 0;
+        font-size: 0.88rem;
+        color: var(--ink-3);
+      }
+      .pr-notes-body {
+        margin: 0;
+        max-width: 74ch;
+        font-size: clamp(1.12rem, 1.35vw, 1.48rem);
+        line-height: 1.52;
+        color: var(--ink);
+        text-wrap: pretty;
       }
 
       /* Narrow stages stack the two zones. A container query, so overview miniatures keep the projector layout. */
@@ -4802,6 +4966,39 @@
       <strong>Speaker notes.</strong> <span id="notesText"></span>
     </aside>
 
+    <section class="pr-shell" id="presenterShell" aria-label="Presenter console" hidden>
+      <header class="pr-bar">
+        <p class="pr-pos"><strong id="prPos">Slide 1 of 26</strong> <span id="prStep"></span> <span id="prTitle"></span></p>
+        <div class="pr-timer-group">
+          <span class="pr-clock" id="prClock">00:00</span>
+          <button type="button" class="word-btn" id="prTimerToggle">Start</button>
+          <button type="button" class="word-btn" id="prTimerReset">Reset</button>
+          <span class="pr-sync" id="prSync">Waiting for audience window</span>
+        </div>
+        <div class="pr-actions">
+          <button type="button" class="word-btn" id="prPrev">Prev</button>
+          <button type="button" class="word-btn" id="prNext">Next</button>
+          <button type="button" class="word-btn" id="prReplay">Replay<kbd>r</kbd></button>
+          <button type="button" class="word-btn" id="prTheme"><span id="prThemeWord">Dark</span><kbd>t</kbd></button>
+          <button type="button" class="word-btn" id="prOpenAudience">Audience</button>
+        </div>
+      </header>
+      <div class="pr-stage">
+        <div class="pr-pane">
+          <div class="pr-pane-head"><strong>Current slide</strong><span id="prCurMeta"></span></div>
+          <div class="pr-viewport is-current" id="prCurViewport"></div>
+        </div>
+        <div class="pr-pane">
+          <div class="pr-pane-head"><strong>Next slide</strong><span id="prNextMeta"></span></div>
+          <div class="pr-viewport" id="prNextViewport"></div>
+        </div>
+      </div>
+      <div class="pr-notes-wrap">
+        <p class="pr-notes-label">Speaker notes</p>
+        <p class="pr-notes-body" id="prNotes"></p>
+      </div>
+    </section>
+
     <button type="button" class="fs-trigger" id="fsTrigger" aria-label="Enter fullscreen" aria-keyshortcuts="f" title="Fullscreen (f)">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
         <path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" />
@@ -4814,9 +5011,10 @@
         <header class="ov-bar">
           <p class="ov-where">
             <span class="ov-pos" id="ovPos">Slide 1 of 26.</span> <span id="ovTitle">Don’t Build Agents, Summon Them</span>
-            <span class="ov-keys">Arrow keys choose a slide and Enter opens it. <kbd>r</kbd> replays a slide. <kbd>o</kbd> or <kbd>Escape</kbd> closes.</span>
+            <span class="ov-keys">Arrow keys choose a slide and Enter opens it. <kbd>r</kbd> replays a slide. <kbd>w</kbd> opens presenter view. <kbd>o</kbd> or <kbd>Escape</kbd> closes.</span>
           </p>
           <div class="ov-actions">
+            <button type="button" class="word-btn" id="ovPresenter" aria-keyshortcuts="w">Presenter<kbd>w</kbd></button>
             <button type="button" class="word-btn" id="ovNotes" aria-pressed="false" aria-keyshortcuts="s">Notes<kbd>s</kbd></button>
             <button type="button" class="word-btn" id="ovTheme" aria-keyshortcuts="t"><span id="ovThemeWord">Dark</span><kbd>t</kbd></button>
             <button type="button" class="word-btn" id="ovFull" aria-keyshortcuts="f"><span id="ovFullWord">Fullscreen</span><kbd>f</kbd></button>
@@ -4844,11 +5042,114 @@
         const ovFull = document.getElementById('ovFull')
         const ovFullWord = document.getElementById('ovFullWord')
         const ovClose = document.getElementById('ovClose')
+        const ovPresenter = document.getElementById('ovPresenter')
         const fsTrigger = document.getElementById('fsTrigger')
+        const presenterShell = document.getElementById('presenterShell')
+        const prPos = document.getElementById('prPos')
+        const prStep = document.getElementById('prStep')
+        const prTitle = document.getElementById('prTitle')
+        const prClock = document.getElementById('prClock')
+        const prTimerToggle = document.getElementById('prTimerToggle')
+        const prTimerReset = document.getElementById('prTimerReset')
+        const prSync = document.getElementById('prSync')
+        const prPrev = document.getElementById('prPrev')
+        const prNext = document.getElementById('prNext')
+        const prReplay = document.getElementById('prReplay')
+        const prTheme = document.getElementById('prTheme')
+        const prThemeWord = document.getElementById('prThemeWord')
+        const prOpenAudience = document.getElementById('prOpenAudience')
+        const prCurViewport = document.getElementById('prCurViewport')
+        const prNextViewport = document.getElementById('prNextViewport')
+        const prCurMeta = document.getElementById('prCurMeta')
+        const prNextMeta = document.getElementById('prNextMeta')
+        const prNotes = document.getElementById('prNotes')
 
-        // ?still shows every slide as its settled final frame, with every step in place.
-        const still = new URLSearchParams(location.search).has('still')
+        // ?still shows settled frames; ?presenter opens synced speaker console; ?stage=native hides web fullscreen chrome.
+        const params = new URLSearchParams(location.search)
+        const still = params.has('still')
+        const isPresenter = params.has('presenter') || Boolean(window.__DECKSTAGE_PRESENTER__)
+        const isNativeStage = params.get('stage') === 'native' || Boolean(window.__DECKSTAGE__)
+        if (isNativeStage) {
+          document.documentElement.classList.add('is-native-stage')
+          if (ovFull) ovFull.hidden = true
+          if (prOpenAudience) prOpenAudience.hidden = true
+        }
+        if (isPresenter) {
+          document.documentElement.classList.add('is-presenter')
+          presenterShell.hidden = false
+          prCurViewport.appendChild(deck)
+          document.title = 'Presenter: ' + document.title
+        }
         const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+
+        // Cross-window sync (BroadcastChannel + localStorage fallback + native WKWebView bridge)
+        const tabId = Math.random().toString(36).slice(2)
+        const SYNC_KEY = 'qcon26DeckSync'
+        const bc = typeof BroadcastChannel === 'function' ? new BroadcastChannel('qcon26-deck-v1') : null
+        let applyingRemote = false
+        let peerSeen = false
+
+        function markSynced() {
+          peerSeen = true
+          if (prSync) {
+            prSync.textContent = 'Synced'
+            prSync.classList.add('is-linked')
+          }
+        }
+
+        function postSync(payload) {
+          if (applyingRemote) return
+          const msg = { ...payload, sender: tabId, ts: Date.now() }
+          try { bc?.postMessage(msg) } catch {}
+          try { localStorage.setItem(SYNC_KEY, JSON.stringify(msg)) } catch {}
+          try { window.webkit?.messageHandlers?.deckSync?.postMessage(msg) } catch {}
+        }
+
+        function handleSyncMessage(msg) {
+          if (!msg || msg.sender === tabId) return
+          markSynced()
+          if (msg.type === 'hello') {
+            postSync({
+              type: 'state',
+              index,
+              step,
+              cause: 'jump',
+              theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
+            })
+            return
+          }
+          if (msg.type === 'theme' && (msg.theme === 'dark' || msg.theme === 'light')) {
+            applyingRemote = true
+            setTheme(msg.theme)
+            applyingRemote = false
+            return
+          }
+          if (msg.type === 'state' && Number.isInteger(msg.index)) {
+            applyingRemote = true
+            if (msg.theme === 'dark' || msg.theme === 'light') setTheme(msg.theme)
+            index = Math.max(0, Math.min(slides.length - 1, msg.index))
+            const maxStep = steps[index].length
+            step = Math.max(0, Math.min(maxStep, Number.isInteger(msg.step) ? msg.step : 0))
+            render(msg.cause || 'jump')
+            applyingRemote = false
+          }
+        }
+
+        if (bc) bc.addEventListener('message', (e) => handleSyncMessage(e.data))
+        window.addEventListener('storage', (e) => {
+          if (e.key !== SYNC_KEY || !e.newValue) return
+          try { handleSyncMessage(JSON.parse(e.newValue)) } catch {}
+        })
+        window.__deckSyncReceive = (msg) => handleSyncMessage(msg)
+
+        function openCompanionWindow(asPresenter) {
+          const url = new URL(location.href)
+          url.searchParams.delete('still')
+          if (asPresenter) url.searchParams.set('presenter', '1')
+          else url.searchParams.delete('presenter')
+          url.hash = `#${index + 1}`
+          window.open(url.toString(), asPresenter ? 'qcon26-presenter' : 'qcon26-audience', 'popup=yes,width=1280,height=820')
+        }
 
         // Click steps: every .fragment.fN in a slide belongs to step N, so one step can mark
         // layers in the figure and in the text at once.
@@ -4894,7 +5195,7 @@
         }
 
         function syncVideos() {
-          const live = overview.open ? -1 : index
+          const live = overview.open || isPresenter ? -1 : index
           videos.forEach((v, i) => {
             if (v && i !== live && !v.paused) v.pause()
           })
@@ -5076,9 +5377,11 @@
           const dark = next === 'dark'
           document.documentElement.dataset.theme = dark ? 'dark' : 'light'
           ovThemeWord.textContent = dark ? 'Light' : 'Dark'
+          if (prThemeWord) prThemeWord.textContent = dark ? 'Light' : 'Dark'
           try {
             localStorage.qcon26SlideTheme = dark ? 'dark' : 'light'
           } catch {}
+          postSync({ type: 'theme', theme: dark ? 'dark' : 'light' })
         }
 
         function toggleTheme() {
@@ -5092,15 +5395,116 @@
         function toggleFullscreen() {
           const el = document.documentElement
           if (!isFullscreen()) {
-            if (el.requestFullscreen) {
-              el.requestFullscreen({ navigationUI: 'hide' }).catch(() => el.requestFullscreen().catch(() => {}))
-            } else if (el.webkitRequestFullscreen) {
-              el.webkitRequestFullscreen()
-            }
+            if (el.requestFullscreen) el.requestFullscreen().catch(() => {})
+            else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen()
           } else {
             if (document.exitFullscreen) document.exitFullscreen().catch(() => {})
             else if (document.webkitExitFullscreen) document.webkitExitFullscreen()
           }
+        }
+
+        // Presenter view layout, next-slide preview, and stopwatch
+        let prNextRendered = -2
+        function layoutPresenter() {
+          if (!isPresenter) return
+          const curBox = prCurViewport.getBoundingClientRect()
+          if (curBox.width > 0 && curBox.height > 0) {
+            const s = Math.min(curBox.width / 1280, curBox.height / 720)
+            prCurViewport.style.setProperty('--pr-cur-scale', String(s))
+          }
+          const nextBox = prNextViewport.getBoundingClientRect()
+          if (nextBox.width > 0 && nextBox.height > 0) {
+            const s = Math.min(nextBox.width / 1280, nextBox.height / 720)
+            prNextViewport.style.setProperty('--pr-scale', String(s))
+          }
+        }
+
+        function updatePresenter() {
+          if (!isPresenter) return
+          const cur = slides[index]
+          const totalSteps = steps[index].length
+          prPos.textContent = `Slide ${index + 1} of ${slides.length}`
+          prStep.textContent = totalSteps ? `(${step}/${totalSteps})` : ''
+          prTitle.textContent = cur.dataset.title || cur.dataset.part || ''
+          prCurMeta.textContent = cur.dataset.part || ''
+          prNotes.textContent = cur.dataset.notes || 'No speaker notes for this slide.'
+          const nextIdx = index + 1
+          if (nextIdx !== prNextRendered) {
+            prNextRendered = nextIdx
+            prNextViewport.innerHTML = ''
+            if (nextIdx < slides.length) {
+              const nextSlide = slides[nextIdx]
+              prNextMeta.textContent = `${nextIdx + 1}. ${nextSlide.dataset.part || nextSlide.dataset.title || ''}`
+              const frame = document.createElement('div')
+              frame.className = 'pr-frame'
+              frame.setAttribute('aria-hidden', 'true')
+              frame.inert = true
+              const clone = nextSlide.querySelector('video') ? inertClone(nextSlide) : nextSlide.cloneNode(true)
+              clone.classList.remove('is-active')
+              clone.classList.add('is-settled')
+              clone.removeAttribute('aria-hidden')
+              clone.querySelectorAll('.is-pending, .is-live').forEach((el) => el.classList.remove('is-pending', 'is-live'))
+              clone.querySelectorAll('[id]').forEach((el) => { el.id = `${el.id}-pr` })
+              clone.querySelectorAll('*').forEach((el) => {
+                for (const attr of Array.from(el.attributes)) {
+                  if (attr.value.includes('url(#')) {
+                    el.setAttribute(attr.name, attr.value.replace(/url\(#([^)]+)\)/g, 'url(#$1-pr)'))
+                  }
+                }
+              })
+              frame.appendChild(clone)
+              prNextViewport.appendChild(frame)
+            } else {
+              prNextMeta.textContent = 'End of deck'
+              const end = document.createElement('div')
+              end.className = 'pr-end'
+              end.textContent = 'End of deck'
+              prNextViewport.appendChild(end)
+            }
+          }
+          layoutPresenter()
+        }
+
+        let timerRunning = false
+        let timerElapsedMs = 0
+        let timerStartedAt = 0
+        function formatClock(ms) {
+          const total = Math.floor(ms / 1000)
+          const m = String(Math.floor(total / 60)).padStart(2, '0')
+          const s = String(total % 60).padStart(2, '0')
+          return `${m}:${s}`
+        }
+        function tickClock() {
+          if (!prClock) return
+          const ms = timerRunning ? timerElapsedMs + (Date.now() - timerStartedAt) : timerElapsedMs
+          prClock.textContent = formatClock(ms)
+        }
+        if (isPresenter) {
+          setInterval(tickClock, 500)
+          prTimerToggle.addEventListener('click', () => {
+            if (timerRunning) {
+              timerElapsedMs += Date.now() - timerStartedAt
+              timerRunning = false
+              prTimerToggle.textContent = 'Start'
+            } else {
+              timerStartedAt = Date.now()
+              timerRunning = true
+              prTimerToggle.textContent = 'Pause'
+            }
+            tickClock()
+          })
+          prTimerReset.addEventListener('click', () => {
+            timerRunning = false
+            timerElapsedMs = 0
+            prTimerToggle.textContent = 'Start'
+            tickClock()
+          })
+          prPrev.addEventListener('click', prev)
+          prNext.addEventListener('click', next)
+          prReplay.addEventListener('click', replay)
+          prTheme.addEventListener('click', toggleTheme)
+          prOpenAudience.addEventListener('click', () => openCompanionWindow(false))
+          new ResizeObserver(layoutPresenter).observe(presenterShell)
         }
 
         // cause: 'enter' (moved forward onto the slide, or replay), 'step' (a click revealed a step),
@@ -5142,6 +5546,14 @@
           const hash = `#${index + 1}`
           if (location.hash !== hash) history.replaceState(null, '', hash)
           syncVideos()
+          updatePresenter()
+          postSync({
+            type: 'state',
+            index,
+            step,
+            cause,
+            theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
+          })
         }
 
         function go(nextIndex, { atEnd = false, cause = 'jump' } = {}) {
@@ -5178,6 +5590,10 @@
           return Number.isFinite(n) && n >= 1 && n <= slides.length ? n - 1 : -1
         }
 
+        ovPresenter.addEventListener('click', () => {
+          setOverview(false)
+          openCompanionWindow(true)
+        })
         ovNotes.addEventListener('click', () => setNotes(notesDrawer.hidden))
         ovTheme.addEventListener('click', toggleTheme)
         ovFull.addEventListener('click', toggleFullscreen)
@@ -5219,7 +5635,13 @@
             toggleTheme()
             return
           }
+          if (k === 'w' || k === 'W' || (k === 'P' && e.shiftKey)) {
+            e.preventDefault()
+            openCompanionWindow(!isPresenter)
+            return
+          }
           if (k === 'f' || k === 'F') {
+            if (isNativeStage || isPresenter) return
             e.preventDefault()
             toggleFullscreen()
             return
@@ -5306,9 +5728,14 @@
           if (localStorage.qcon26SlideTheme === 'dark') setTheme('dark')
         } catch {}
         // A deep link lands on the settled final frame; a cold open enters Slide 1.
+        // Suppress initial broadcast so opening a second window never resets an active audience window.
+        applyingRemote = true
         const start = hashIndex()
         if (start >= 0) go(start, { atEnd: true })
         else go(0, { cause: 'enter' })
+        applyingRemote = false
+        // Announce presence so an already-open Audience or Presenter window syncs immediately.
+        postSync({ type: 'hello' })
       })()
     </script>
   </body>
